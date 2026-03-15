@@ -1,0 +1,98 @@
+package com.icesi.activity.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true, nullable = false, length = 200)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 200)
+    private String passwordHash;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(name = "registration_date", nullable = false)
+    private LocalDateTime registrationDate;
+
+    @Column(nullable = false)
+    private Boolean active = true;
+
+    @Column(name = "last_access")
+    private LocalDateTime lastAccess;
+
+    @Column(name = "profile_picture", length = 200)
+    private String profilePicture;
+
+    // Relaciones
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<UserRole> userRoles = new ArrayList<>();
+
+    @OneToMany(mappedBy = "createdBy")
+    private List<Exercise> createdExercises = new ArrayList<>();
+
+    @OneToMany(mappedBy = "owner")
+    private List<Routine> ownedRoutines = new ArrayList<>();
+
+    @OneToMany(mappedBy = "createdBy")
+    private List<Routine> createdRoutines = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<WorkoutSession> workoutSessions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<Progress> progresses = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<EventRegistration> eventRegistrations = new ArrayList<>();
+
+    @OneToMany(mappedBy = "recipient")
+    private List<Notification> receivedNotifications = new ArrayList<>();
+
+    @OneToMany(mappedBy = "sender")
+    private List<Notification> sentNotifications = new ArrayList<>();
+
+    @OneToMany(mappedBy = "sender")
+    private List<Message> sentMessages = new ArrayList<>();
+
+    @OneToMany(mappedBy = "receiver")
+    private List<Message> receivedMessages = new ArrayList<>();
+
+    @OneToMany(mappedBy = "trainer")
+    private List<TrainerAssignment> trainerAssignments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<TrainerAssignment> userAssignments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "trainer")
+    private List<Recommendation> trainerRecommendations = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<Recommendation> userRecommendations = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private List<Report> reports = new ArrayList<>();
+
+    @OneToMany(mappedBy = "createdBy")
+    private List<Report> generatedReports = new ArrayList<>();
+
+    @OneToMany(mappedBy = "createdBy")
+    private List<Event> createdEvents = new ArrayList<>();
+}
