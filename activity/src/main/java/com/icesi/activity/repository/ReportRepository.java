@@ -11,7 +11,7 @@ public interface ReportRepository extends JpaRepository<Report, Long> {
 
     List<Report> findByUserIdOrderByGenerationDateDesc(Long userId);
 
-    List<Report> findByGeneratedById(Long generatedById);
+    List<Report> findByCreatedById(Long generatedById);
 
     List<Report> findByReportType(String reportType);
 }
