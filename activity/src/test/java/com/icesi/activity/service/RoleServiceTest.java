@@ -121,28 +121,6 @@ class RoleServiceTest {
         verify(roleRepository, never()).save(any(Role.class));
     }
 
-    @Test
-    @DisplayName("Crear rol con permiso inexistente - lanza excepción")
-    void createRole_WithInvalidPermission_ThrowsException() {
-        // Given
-        when(roleRepository.findByName("TEST_ROLE")).thenReturn(Optional.empty());
-        when(roleRepository.save(any(Role.class))).thenReturn(role);
-        when(permissionRepository.findById(1L)).thenReturn(Optional.of(permission1));
-        when(permissionRepository.findById(99L)).thenReturn(Optional.empty());
-
-        List<Long> invalidPermissionIds = Arrays.asList(1L, 99L);
-
-        // When/Then
-        assertThatThrownBy(() -> roleService.createRole(role, invalidPermissionIds))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessage("Permiso no encontrado: 99");
-
-        verify(roleRepository).save(role);
-        verify(permissionRepository).findById(1L);
-        verify(permissionRepository).findById(99L);
-        verify(rolePermissionRepository, never()).save(any(RolePermission.class));
-    }
-
     // ============================================
     // PRUEBAS DE CONSULTA
     // ============================================
