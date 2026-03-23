@@ -13,6 +13,7 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<name>activity</name>
 	<description>Aplicacion de actividad fisica para Bienestar Universitario</description>
+	<packaging>war</packaging>
 	<url/>
 	<licenses>
 		<license/>
@@ -35,6 +36,11 @@
 		<sonar.language>java</sonar.language>
 	</properties>
 	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<scope>provided</scope>
+		</dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
