@@ -244,12 +244,7 @@ xdg-open target/site/jacoco/index.html # Linux
 
 ### Resultados de Cobertura
 
-| Clase | Líneas | Métodos | Ramas | Estado |
-|-------|--------|---------|-------|--------|
-| UserServiceImpl | 96% | 100% | 100% | ✅ |
-| RoleServiceImpl | 97% | 93% | 87% | ✅ |
-| PermissionServiceImpl | 100% | 100% | 100% | ✅ |
-| **Total** | **97%** | **95%** | **93%** | **✅** |
+<img width="2056" height="330" alt="image" src="https://github.com/user-attachments/assets/09652ba1-d027-43ff-b2ed-e092478792ed" />
 
 ## 📊 Base de Datos
 
