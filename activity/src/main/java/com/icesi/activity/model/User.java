@@ -1,5 +1,6 @@
 package com.icesi.activity.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -42,57 +43,75 @@ public class User {
     private String profilePicture;
 
     // Relaciones
+    @JsonIgnore
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<UserRole> userRoles = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "createdBy")
     private List<Exercise> createdExercises = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "owner")
     private List<Routine> ownedRoutines = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "createdBy")
     private List<Routine> createdRoutines = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<WorkoutSession> workoutSessions = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Progress> progresses = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<EventRegistration> eventRegistrations = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "recipient")
     private List<Notification> receivedNotifications = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "sender")
     private List<Notification> sentNotifications = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "sender")
     private List<Message> sentMessages = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "receiver")
     private List<Message> receivedMessages = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "trainer")
     private List<TrainerAssignment> trainerAssignments = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<TrainerAssignment> userAssignments = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "trainer")
     private List<Recommendation> trainerRecommendations = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Recommendation> userRecommendations = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Report> reports = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "createdBy")
     private List<Report> generatedReports = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "createdBy")
     private List<Event> createdEvents = new ArrayList<>();
 }

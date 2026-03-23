@@ -1,5 +1,6 @@
 package com.icesi.activity.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -32,6 +33,7 @@ public class SystemPermission {
     private String descriptionText;
 
     // Relaciones
+    @JsonIgnore
     @OneToMany(mappedBy = "permission", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<RolePermission> rolePermissions = new ArrayList<>();
 }
