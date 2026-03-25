@@ -140,6 +140,6 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public boolean hasRole(Long userId, String roleName) {
-        return userRepository.hasRole(userId, roleName);
+        return userRepository.existsByUserRoles_User_IdAndUserRoles_Role_NameAndUserRoles_IsActiveTrue(userId, roleName);
     }
 }

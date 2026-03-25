@@ -13,7 +13,6 @@ public interface RoleRepository extends JpaRepository<Role, Long> {
 
     Optional<Role> findByName(String name);
 
-    @Query("SELECT CASE WHEN COUNT(rp) > 0 THEN true ELSE false END " +
-            "FROM RolePermission rp WHERE rp.role.id = :roleId")
-    boolean hasPermissions(@Param("roleId") Long roleId);
+    boolean existsByRolePermissionsIsNotEmpty();
+    boolean existsByRolePermissions_Role_Id(Long roleId);
 }

@@ -16,8 +16,5 @@ public interface ProgressRepository extends JpaRepository<Progress, Long> {
 
     List<Progress> findByWorkoutSessionId(Long workoutSessionId);
 
-    @Query("SELECT p FROM Progress p WHERE p.user.id = :userId AND p.workoutSession.sessionDate BETWEEN :startDate AND :endDate")
-    List<Progress> findProgressByUserAndDateRange(@Param("userId") Long userId,
-                                                  @Param("startDate") LocalDate startDate,
-                                                  @Param("endDate") LocalDate endDate);
+    List<Progress> findByUserIdAndWorkoutSessionSessionDateBetween(Long userId, LocalDate startDate, LocalDate endDate);
 }

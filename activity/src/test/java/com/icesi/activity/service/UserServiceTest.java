@@ -208,7 +208,7 @@ class UserServiceTest {
     @DisplayName("Verificar si usuario tiene rol específico")
     void hasRole_ReturnsTrue() {
         // Given
-        when(userRepository.hasRole(1L, "STUDENT")).thenReturn(true);
+        when(userRepository.existsByUserRoles_User_IdAndUserRoles_Role_NameAndUserRoles_IsActiveTrue(1L, "STUDENT")).thenReturn(true);
 
         // When
         boolean hasRole = userService.hasRole(1L, "STUDENT");
@@ -216,7 +216,7 @@ class UserServiceTest {
         // Then
         assertThat(hasRole).isTrue();
 
-        verify(userRepository).hasRole(1L, "STUDENT");
+        verify(userRepository).existsByUserRoles_User_IdAndUserRoles_Role_NameAndUserRoles_IsActiveTrue(1L, "STUDENT");
     }
 
     // ============================================

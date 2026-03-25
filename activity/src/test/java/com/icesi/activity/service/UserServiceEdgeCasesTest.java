@@ -93,14 +93,14 @@ public class UserServiceEdgeCasesTest {
     @DisplayName("Verificar rol en usuario inexistente - retorna false")
     void hasRole_UserNotFound_ReturnsFalse() {
         // Given
-        when(userRepository.hasRole(99L, "STUDENT")).thenReturn(false);
+        when(userRepository.existsByUserRoles_User_IdAndUserRoles_Role_NameAndUserRoles_IsActiveTrue(99L, "STUDENT")).thenReturn(false);
 
         // When
         boolean hasRole = userService.hasRole(99L, "STUDENT");
 
         // Then
         assertThat(hasRole).isFalse();
-        verify(userRepository).hasRole(99L, "STUDENT");
+        verify(userRepository).existsByUserRoles_User_IdAndUserRoles_Role_NameAndUserRoles_IsActiveTrue(99L, "STUDENT");
     }
 
 }
