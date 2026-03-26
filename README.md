@@ -1,5 +1,7 @@
 # 🏋️ Aplicación de Actividad Física - Universidad Icesi
 
+### Samuel Jose Rengifo A00404150
+
 ## 📋 Descripción del Proyecto
 
 Aplicación web para la gestión de actividad física en la Universidad Icesi, que permite a estudiantes y colaboradores crear rutinas de entrenamiento, registrar progreso, recibir retroalimentación de entrenadores certificados y estar informados sobre eventos y espacios disponibles en tiempo real.
@@ -154,6 +156,10 @@ Una vez iniciada, accede a:
 
 ## 📡 API REST Endpoints
 
+A pesar de que el taller no completaba necesariamente implementar los controladores, se implementaron 3 controladores para las clases principales de este taller, Permission, Role y User, probando lo ya confirmado con los tests unitarios.
+
+Al final del readme adjunto una coleccion de Postman (.json) para probar los endpoints.
+
 ### Usuarios (`/api/users`)
 
 | Método | Endpoint | Descripción |
@@ -250,6 +256,271 @@ xdg-open target/site/jacoco/index.html # Linux
 
 ### Modelo de Datos
 
+El modelo se adapto y se corrigio en bases a la retroalimentacion dada por el profe, es decir se agrego la tabla WORKOUT_SESSION para agrupar entradas de PROGRESS por sesión.
+
+Tambien se agrego flag is_predefined en EXERCISE. Igualmente se agrego la tabla SPACE para gestionar espacios físicos y vincular EVENT a SPACE.
+
+Se agrego el campo order_no en ROUTINE_DETAIL y por ultimo, se aumento el límite de MESSAGE.content a 2000+ caracteres.
+
+
+```mermaid
+erDiagram
+    USERS {
+        NUMBER id PK
+        VARCHAR email
+        VARCHAR password_hash
+        VARCHAR name
+        TIMESTAMP registration_date
+        NUMBER active
+        TIMESTAMP last_access
+        VARCHAR profile_picture
+    }
+
+    ROLES {
+        NUMBER id PK
+        VARCHAR name
+        VARCHAR description
+        NUMBER active
+    }
+
+    SYSTEM_PERMISSIONS {
+        NUMBER id PK
+        VARCHAR permission_name
+        VARCHAR resource_name
+        VARCHAR action_name
+        VARCHAR description_text
+    }
+
+    SPACES {
+        NUMBER id PK
+        VARCHAR space_name
+        VARCHAR space_type
+        VARCHAR space_location
+        NUMBER capacity_num
+        VARCHAR equipment_desc
+        TIMESTAMP opening_time
+        TIMESTAMP closing_time
+        NUMBER is_active
+        NUMBER requires_booking
+    }
+
+    USER_ROLES {
+        NUMBER user_id PK
+        NUMBER role_id PK
+        TIMESTAMP assigned_date
+        NUMBER is_active
+    }
+
+    ROLE_PERMISSIONS {
+        NUMBER role_id PK
+        NUMBER permission_id PK
+    }
+
+    EXERCISES {
+        NUMBER id PK
+        VARCHAR exercise_name
+        VARCHAR exercise_type
+        VARCHAR exercise_desc
+        NUMBER estimated_duration
+        VARCHAR difficulty_level
+        VARCHAR video_url
+        VARCHAR image_url
+        NUMBER is_active
+        NUMBER is_predefined
+        NUMBER created_by_user_id FK
+    }
+
+    ROUTINES {
+        NUMBER id PK
+        VARCHAR routine_name
+        VARCHAR routine_desc
+        NUMBER is_template
+        TIMESTAMP creation_date
+        DATE start_date
+        DATE end_date
+        NUMBER is_active
+        NUMBER weekly_frequency
+        NUMBER owner_user_id FK
+        NUMBER created_by_user_id FK
+    }
+
+    ROUTINE_DETAILS {
+        NUMBER id PK
+        NUMBER order_number
+        NUMBER repetitions
+        NUMBER sets_number
+        VARCHAR week_day
+        NUMBER rest_seconds
+        NUMBER weight_value
+        VARCHAR notes_text
+        NUMBER routine_id FK
+        NUMBER exercise_id FK
+    }
+
+    WORKOUT_SESSIONS {
+        NUMBER id PK
+        DATE session_date
+        TIMESTAMP start_time
+        TIMESTAMP end_time
+        VARCHAR notes_text
+        NUMBER user_id FK
+        NUMBER routine_id FK
+    }
+
+    PROGRESS {
+        NUMBER id PK
+        NUMBER completed_sets
+        NUMBER completed_reps
+        NUMBER completed_time
+        NUMBER weight_used
+        NUMBER effort_level
+        VARCHAR notes_text
+        NUMBER is_completed
+        NUMBER heart_rate
+        NUMBER distance_value
+        NUMBER user_id FK
+        NUMBER exercise_id FK
+        NUMBER workout_session_id FK
+    }
+
+    EVENTS {
+        NUMBER id PK
+        VARCHAR event_name
+        VARCHAR event_desc
+        VARCHAR event_type
+        TIMESTAMP event_date
+        NUMBER duration_minutes
+        NUMBER max_capacity
+        NUMBER current_enrolled
+        VARCHAR event_status
+        NUMBER requires_registration
+        TIMESTAMP creation_date
+        VARCHAR image_url
+        NUMBER price_amount
+        NUMBER created_by_user_id FK
+        NUMBER space_id FK
+    }
+
+    EVENT_REGISTRATIONS {
+        NUMBER id PK
+        TIMESTAMP registration_date
+        NUMBER attended_flag
+        NUMBER notification_sent
+        NUMBER cancelled_flag
+        TIMESTAMP cancellation_date
+        NUMBER event_id FK
+        NUMBER user_id FK
+    }
+
+    NOTIFICATIONS {
+        NUMBER id PK
+        VARCHAR notification_type
+        VARCHAR notification_title
+        VARCHAR notification_content
+        TIMESTAMP send_date
+        NUMBER read_flag
+        TIMESTAMP read_date
+        NUMBER reference_id
+        VARCHAR reference_type
+        VARCHAR priority_level
+        NUMBER recipient_user_id FK
+        NUMBER sender_user_id FK
+    }
+
+    MESSAGES {
+        NUMBER id PK
+        VARCHAR message_content
+        TIMESTAMP send_date
+        NUMBER read_flag
+        TIMESTAMP read_date
+        NUMBER sender_user_id FK
+        NUMBER receiver_user_id FK
+        NUMBER parent_message_id FK
+    }
+
+    TRAINER_ASSIGNMENTS {
+        NUMBER id PK
+        TIMESTAMP assignment_date
+        TIMESTAMP end_date
+        NUMBER is_active
+        VARCHAR notes_text
+        NUMBER trainer_user_id FK
+        NUMBER user_id FK
+    }
+
+    RECOMMENDATIONS {
+        NUMBER id PK
+        VARCHAR recommendation_title
+        TIMESTAMP recommendation_date
+        VARCHAR recommendation_type
+        VARCHAR recommendation_content
+        NUMBER read_flag
+        TIMESTAMP read_date
+        DATE valid_until_date
+        NUMBER trainer_user_id FK
+        NUMBER user_id FK
+    }
+
+    REPORTS {
+        NUMBER id PK
+        TIMESTAMP generation_date
+        VARCHAR report_type
+        VARCHAR report_format
+        DATE start_date
+        DATE end_date
+        VARCHAR report_title
+        VARCHAR file_url
+        NUMBER include_charts
+        NUMBER user_id FK
+        NUMBER generated_by_user_id FK
+    }
+
+    %% RELACIONES
+
+    USERS ||--o{ USER_ROLES : user_id
+    ROLES ||--o{ USER_ROLES : role_id
+
+    ROLES ||--o{ ROLE_PERMISSIONS : role_id
+    SYSTEM_PERMISSIONS ||--o{ ROLE_PERMISSIONS : permission_id
+
+    USERS ||--o{ EXERCISES : created_by_user_id
+
+    USERS ||--o{ ROUTINES : owner_user_id
+    USERS ||--o{ ROUTINES : created_by_user_id
+
+    ROUTINES ||--o{ ROUTINE_DETAILS : routine_id
+    EXERCISES ||--o{ ROUTINE_DETAILS : exercise_id
+
+    USERS ||--o{ WORKOUT_SESSIONS : user_id
+    ROUTINES ||--o{ WORKOUT_SESSIONS : routine_id
+
+    USERS ||--o{ PROGRESS : user_id
+    EXERCISES ||--o{ PROGRESS : exercise_id
+    WORKOUT_SESSIONS ||--o{ PROGRESS : workout_session_id
+
+    USERS ||--o{ EVENTS : created_by_user_id
+    SPACES ||--o{ EVENTS : space_id
+
+    EVENTS ||--o{ EVENT_REGISTRATIONS : event_id
+    USERS ||--o{ EVENT_REGISTRATIONS : user_id
+
+    USERS ||--o{ NOTIFICATIONS : recipient_user_id
+    USERS ||--o{ NOTIFICATIONS : sender_user_id
+
+    USERS ||--o{ MESSAGES : sender_user_id
+    USERS ||--o{ MESSAGES : receiver_user_id
+    MESSAGES ||--o{ MESSAGES : parent_message_id
+
+    USERS ||--o{ TRAINER_ASSIGNMENTS : trainer_user_id
+    USERS ||--o{ TRAINER_ASSIGNMENTS : user_id
+
+    USERS ||--o{ RECOMMENDATIONS : trainer_user_id
+    USERS ||--o{ RECOMMENDATIONS : user_id
+
+    USERS ||--o{ REPORTS : user_id
+    USERS ||--o{ REPORTS : generated_by_user_id
+```
+
 El modelo incluye 18 tablas principales:
 
 | Tabla | Descripción |
@@ -279,11 +550,13 @@ La aplicación carga automáticamente datos iniciales desde `data.sql`:
 
 - 24 permisos del sistema
 - 4 roles predefinidos
-- 4 usuarios de prueba
+- 8 usuarios de prueba
 - 5 espacios deportivos
-- 10 ejercicios predefinidos
-- 2 rutinas prediseñadas
-- 3 eventos de ejemplo
+- 22 ejercicios predefinidos
+- 5 rutinas prediseñadas
+- 6 eventos de ejemplo
+
+Entre otros datos para que cada tabla tenga al menos registros.
 
 ### Acceso a H2 Console
 
@@ -294,7 +567,11 @@ Usuario: sa
 Contraseña: (vacío)
 ```
 
-## 📦 Despliegue en Producción
+## 📦 Despliegue
+
+Como lo solicito el profe, al final solamente se tomo el .war de esta version y se guardo en el directorio /deploy en la raiz del repositorio.
+
+Pero igualmente aqui quedan las instrucciones de despliegue para probar los endpoints en la red local.
 
 ### Despliegue en Tomcat
 
@@ -367,3 +644,317 @@ open target/site/jacoco/index.html
 ```
 
 Este README.md proporciona toda la documentación necesaria para que cualquier desarrollador pueda instalar, configurar, ejecutar y probar la aplicación ;)
+
+## **Coleccion para probar endpoints en Postman**
+
+La colección incluye los controladores para permisos, roles y usuarios.
+
+### Instrucciones para usar
+
+1. **Importar la colección de Postman:**
+
+    * Importa la colección directamente en Postman o arrastra el .json al workspace de Postman.
+
+2. **Configuración:**
+
+    * Asegúrate de tener tu servidor corriendo en `http://localhost:8080`.
+
+3. **EndPoints:**
+
+    * La colección contiene los siguientes controladores y sus respectivos métodos:
+
+```json
+{
+  "info": {
+    "name": "API App Bienestar",
+    "description": "Colección de pruebas para la API de actividad física",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Permission Controller",
+      "item": [
+        {
+          "name": "POST - Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"permissionName\": \"CREATE_REPORT\",\n    \"resourceName\": \"REPORT\",\n    \"actionName\": \"CREATE\",\n    \"descriptionText\": \"Permiso para generar reportes PDF\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/permissions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions"]
+            }
+          }
+        },
+        {
+          "name": "GET - All Permissions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/permissions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions"]
+            }
+          }
+        },
+        {
+          "name": "GET - Permission by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/permissions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions", "1"]
+            }
+          }
+        },
+        {
+          "name": "GET - Permission by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/permissions/name/CREATE_REPORT",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions", "name", "CREATE_REPORT"]
+            }
+          }
+        },
+        {
+          "name": "PUT - Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"descriptionText\": \"Permiso actualizado para generar reportes en PDF con gráficos\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/permissions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/permissions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "permissions", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Role Controller",
+      "item": [
+        {
+          "name": "POST - Create Role with Permissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"COORDINATOR\",\n    \"description\": \"Coordinador de actividades deportivas\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/roles?permissionIds=1,2,3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles"],
+              "query": [
+                {
+                  "key": "permissionIds",
+                  "value": "1,2,3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - All Roles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles"]
+            }
+          }
+        },
+        {
+          "name": "GET - Role by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "GET - Role by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/name/STUDENT",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "name", "STUDENT"]
+            }
+          }
+        },
+        {
+          "name": "PUT - Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Estudiante universitario - actualizado con nuevos permisos\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Deactivate Role",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "POST - Add Permission to Role",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1/permissions/5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1", "permissions", "5"]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Remove Permission from Role",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1/permissions/5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1", "permissions", "5"]
+            }
+          }
+        },
+        {
+          "name": "GET - Get Role Permissions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/roles/1/permissions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "roles", "1", "permissions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Controller",
+      "item": [
+        {
+          "name": "PUT - Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Juan Carlos Estudiante Actualizado\",\n    \"profilePicture\": \"https://storage.icesi.edu.co/profiles/juan-2025.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": [ "api", "users", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Recomendaciones
+
+* **Prueba las rutas**: Usa Postman para probar cada uno de los endpoints de la colección.
+* **Asegúrate de que el servidor esté en ejecución**: Antes de hacer las peticiones, verifica que el servidor esté disponible en `localhost:8080`.

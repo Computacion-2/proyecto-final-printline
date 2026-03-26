@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @ActiveProfiles("test")
 @Transactional
 class UserServiceIntegrationTest {
+    // Obviar Test de Integracion :)
 
     @Autowired
     private UserRepository userRepository;
