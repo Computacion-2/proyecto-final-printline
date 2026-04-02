@@ -82,12 +82,25 @@ public class RoleServiceImpl implements IRoleService {
     }
 
     @Override
+    public List<Role> getActiveRoles() {
+        return roleRepository.findAll().stream()
+                .filter(Role::getActive)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public void deactivateRole(Long id) {
         Role role = roleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Rol no encontrado"));
         role.setActive(false);
         roleRepository.save(role);
+    }
+
+    @Override
+    @Transactional
+    public void deleteRolePermanently(Long id) {
+        roleRepository.deleteById(id);
     }
 
     @Override
@@ -99,11 +112,15 @@ public class RoleServiceImpl implements IRoleService {
         SystemPermission permission = permissionRepository.findById(permissionId)
                 .orElseThrow(() -> new RuntimeException("Permiso no encontrado"));
 
-        RolePermission rolePermission = new RolePermission();
-        rolePermission.setId(new RolePermission.RolePermissionId(roleId, permissionId));
-        rolePermission.setRole(role);
-        rolePermission.setPermission(permission);
-        rolePermissionRepository.save(rolePermission);
+        RolePermission.RolePermissionId id = new RolePermission.RolePermissionId(roleId, permissionId);
+
+        if (!rolePermissionRepository.existsById(id)) {
+            RolePermission rolePermission = new RolePermission();
+            rolePermission.setId(id);
+            rolePermission.setRole(role);
+            rolePermission.setPermission(permission);
+            rolePermissionRepository.save(rolePermission);
+        }
 
         return role;
     }
@@ -123,5 +140,10 @@ public class RoleServiceImpl implements IRoleService {
         return role.getRolePermissions().stream()
                 .map(RolePermission::getPermission)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public boolean hasPermissions(Long roleId) {
+        return roleRepository.existsByRolePermissions_Role_Id(roleId);
     }
 }

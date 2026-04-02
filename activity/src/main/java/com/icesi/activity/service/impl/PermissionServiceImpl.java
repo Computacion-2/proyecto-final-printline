@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -51,6 +52,20 @@ public class PermissionServiceImpl implements IPermissionService {
     @Override
     public List<SystemPermission> getAllPermissions() {
         return permissionRepository.findAll();
+    }
+
+    @Override
+    public List<SystemPermission> getPermissionsByResource(String resource) {
+        return permissionRepository.findAll().stream()
+                .filter(p -> p.getResourceName().equals(resource))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<SystemPermission> getPermissionsByAction(String action) {
+        return permissionRepository.findAll().stream()
+                .filter(p -> p.getActionName().equals(action))
+                .collect(Collectors.toList());
     }
 
     @Override

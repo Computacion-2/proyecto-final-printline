@@ -16,5 +16,9 @@ public interface IPermissionService {
 
     List<SystemPermission> getAllPermissions();
 
+    List<SystemPermission> getPermissionsByResource(String resource);
+
+    List<SystemPermission> getPermissionsByAction(String action);
+
     void deletePermission(Long id);
 }
