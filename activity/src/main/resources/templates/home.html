@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Actividad Física Icesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+<nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <span class="text-xl font-bold text-gray-800">🏋️ Icesi Activa</span>
+            <a th:href="@{/home}" class="text-gray-600 hover:text-blue-600">Inicio</a>
+            <a th:href="@{/users}" class="text-gray-600 hover:text-blue-600" sec:authorize="hasAnyRole('ADMIN', 'TRAINER')">Usuarios</a>
+            <a th:href="@{/roles}" class="text-gray-600 hover:text-blue-600" sec:authorize="hasRole('ADMIN')">Roles</a>
+            <a th:href="@{/permissions}" class="text-gray-600 hover:text-blue-600" sec:authorize="hasRole('ADMIN')">Permisos</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-600">Hola, <span th:text="${username}" class="font-medium"></span></span>
+            <form th:action="@{/logout}" method="post" class="inline">
+                <button type="submit" class="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-700">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<main class="container mx-auto px-4 py-8">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Bienvenido a tu plataforma de actividad física</h1>
+        <p class="text-gray-600 mb-4">Gestiona tus rutinas, registra tu progreso y alcanza tus metas deportivas.</p>
+
+        <div th:if="${isAdmin}" class="bg-blue-50 p-4 rounded-lg mt-4">
+            <p class="text-blue-800">✅ Tienes permisos de <strong>ADMINISTRADOR</strong>. Puedes gestionar usuarios, roles y permisos.</p>
+        </div>
+        <div th:if="${isTrainer and not isAdmin}" class="bg-green-50 p-4 rounded-lg mt-4">
+            <p class="text-green-800">✅ Tienes permisos de <strong>ENTRENADOR</strong>. Puedes ver el progreso de tus asignados.</p>
+        </div>
+    </div>
+</main>
+</body>
+</html>
