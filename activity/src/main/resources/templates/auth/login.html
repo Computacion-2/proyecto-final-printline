@@ -1,62 +1,211 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión - Actividad Física Icesi</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar Sesión – Icesi Activa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0f14; --surface: #161920; --card: #1e2230;
+      --border: #2a2f3f; --accent: #4ade80; --danger: #f87171;
+      --text: #e8eaf0; --muted: #6b7280;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── LEFT HERO ───────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0d1f14 0%, #0d1a2e 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 30% 50%, rgba(74,222,128,.12) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(74,222,128,.1);
+      border: 1px solid rgba(74,222,128,.3);
+      color: #86efac;
+      padding: .4rem 1rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 380px; }
+    .hero-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .8rem; }
+    .hero-feat {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .9rem; color: #9ca3af;
+    }
+    .feat-icon {
+      width: 32px; height: 32px;
+      background: rgba(74,222,128,.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+
+    /* ── RIGHT FORM ──────────────────────────── */
+    .form-side {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 3rem 2rem;
+    }
+    .form-box {
+      width: 100%; max-width: 420px;
+    }
+    .form-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .form-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      margin-bottom: .4rem;
+    }
+    .form-box .sub {
+      color: var(--muted); font-size: .9rem; margin-bottom: 2rem;
+    }
+
+    /* alerts */
+    .alert {
+      padding: .9rem 1.1rem; border-radius: 10px;
+      margin-bottom: 1.25rem; font-size: .875rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .alert-error   { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.3); color: #fca5a5; }
+    .alert-success { background: rgba(74,222,128,.08);  border: 1px solid rgba(74,222,128,.3);  color: #86efac; }
+
+    /* form controls */
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block; font-size: .78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .06em;
+      color: var(--muted); margin-bottom: .45rem;
+    }
+    .form-control {
+      width: 100%; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); padding: .75rem 1rem;
+      font-size: .9rem; font-family: 'DM Sans', sans-serif;
+      outline: none; transition: border-color .2s;
+    }
+    .form-control:focus { border-color: var(--accent); }
+    .form-control::placeholder { color: var(--muted); }
+
+    .remember-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem; font-size: .875rem;
+    }
+    .remember-row label { display: flex; align-items: center; gap: .5rem; color: var(--muted); cursor: pointer; }
+    .remember-row input { accent-color: var(--accent); }
+
+    .btn-submit {
+      width: 100%; background: var(--accent); color: #0d0f14;
+      border: none; border-radius: 10px; padding: .85rem;
+      font-size: 1rem; font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer; transition: opacity .2s, transform .1s;
+    }
+    .btn-submit:hover { opacity: .9; }
+    .btn-submit:active { transform: scale(.98); }
+
+    .form-footer {
+      text-align: center; margin-top: 1.5rem;
+      font-size: .875rem; color: var(--muted);
+    }
+    .form-footer a { color: var(--accent); text-decoration: none; }
+    .form-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; }
+      .hero { display: none; }
+      .form-side { padding: 2rem 1.25rem; }
+    }
+  </style>
 </head>
-<body class="bg-gray-100">
-<div class="min-h-screen flex items-center justify-center">
-  <div class="bg-white p-8 rounded-lg shadow-md w-96">
-    <div class="text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800">🏋️ Actividad Física Icesi</h1>
-      <p class="text-gray-600 mt-2">Inicia sesión en tu cuenta</p>
-    </div>
+<body>
 
-    <!-- Mensaje de error -->
-    <div th:if="${error}" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-      <span th:text="${error}"></span>
-    </div>
-
-    <!-- Mensaje de éxito -->
-    <div th:if="${message}" class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-      <span th:text="${message}"></span>
-    </div>
-
-    <form th:action="@{/auth/login}" method="post">
-      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-
-      <div class="mb-4">
-        <label for="username" class="block text-gray-700 font-medium mb-2">Correo Electrónico</label>
-        <input type="email" id="username" name="username" required
-               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-      </div>
-
-      <div class="mb-4">
-        <label for="password" class="block text-gray-700 font-medium mb-2">Contraseña</label>
-        <input type="password" id="password" name="password" required
-               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-      </div>
-
-      <div class="mb-4 flex items-center">
-        <input type="checkbox" id="remember-me" name="remember-me"
-               class="mr-2">
-        <label for="remember-me" class="text-gray-600">Recordarme</label>
-      </div>
-
-      <button type="submit"
-              class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-200">
-        Iniciar Sesión
-      </button>
-    </form>
-
-    <div class="mt-4 text-center">
-      <p class="text-gray-600">¿No tienes cuenta?
-        <a th:href="@{/auth/register}" class="text-blue-600 hover:underline">Regístrate aquí</a>
-      </p>
-    </div>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏫 Universidad Icesi</div>
+  <h1>Tu plataforma de <span>actividad física</span> universitaria</h1>
+  <p>Gestiona rutinas, registra tu progreso y conéctate con entrenadores certificados.</p>
+  <div class="hero-features">
+    <div class="hero-feat"><div class="feat-icon">📊</div> Seguimiento de progreso en tiempo real</div>
+    <div class="hero-feat"><div class="feat-icon">🤝</div> Entrenadores certificados a tu disposición</div>
+    <div class="hero-feat"><div class="feat-icon">📅</div> Eventos y espacios disponibles al instante</div>
   </div>
 </div>
+
+<!-- FORM SIDE -->
+<div class="form-side">
+  <div class="form-box">
+    <div class="form-logo">🏋️ Icesi Activa</div>
+    <h2>Bienvenido de vuelta</h2>
+    <p class="sub">Inicia sesión con tu cuenta institucional</p>
+
+    <!-- Flash alerts -->
+    <div th:if="${error}" class="alert alert-error">⚠️ <span th:text="${error}"></span></div>
+    <div th:if="${message}" class="alert alert-success">✅ <span th:text="${message}"></span></div>
+    <div th:if="${param.registered}" class="alert alert-success">✅ Registro exitoso. Ya puedes iniciar sesión.</div>
+
+    <form th:action="@{/auth/login}" method="post">
+      <div class="form-group">
+        <label class="form-label" for="username">Correo institucional</label>
+        <input id="username" name="username" type="email"
+               class="form-control" placeholder="usuario@icesi.edu.co" required autofocus/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Contraseña</label>
+        <input id="password" name="password" type="password"
+               class="form-control" placeholder="••••••••" required/>
+      </div>
+
+      <div class="remember-row">
+        <label>
+          <input type="checkbox" name="remember-me"/> Recordarme
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">Iniciar sesión →</button>
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    </form>
+
+    <p class="form-footer">
+      ¿No tienes cuenta? <a th:href="@{/auth/register}">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
+
 </body>
 </html>
