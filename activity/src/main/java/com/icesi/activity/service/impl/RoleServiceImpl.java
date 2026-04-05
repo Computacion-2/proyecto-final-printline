@@ -8,6 +8,8 @@ import com.icesi.activity.repository.SystemPermissionRepository;
 import com.icesi.activity.repository.RolePermissionRepository;
 import com.icesi.activity.service.IRoleService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -128,18 +130,38 @@ public class RoleServiceImpl implements IRoleService {
     @Override
     @Transactional
     public void removePermissionFromRole(Long roleId, Long permissionId) {
+        // Metodo 1: Usar deleteById
         RolePermission.RolePermissionId id = new RolePermission.RolePermissionId(roleId, permissionId);
-        rolePermissionRepository.deleteById(id);
+
+        if (rolePermissionRepository.existsById(id)) {
+            rolePermissionRepository.deleteById(id);
+            rolePermissionRepository.flush();
+        } else {
+            throw new RuntimeException("La asignación de permiso no existe");
+        }
+
+        // Verificar eliminación
+        boolean exists = rolePermissionRepository.existsById(id);
+        if (exists) {
+
+            // Metodo 2: Usar delete nativo como respaldo
+            rolePermissionRepository.deleteByRoleIdAndPermissionId(roleId, permissionId);
+            rolePermissionRepository.flush();
+
+            exists = rolePermissionRepository.existsById(id);
+            if (exists) {
+                throw new RuntimeException("No se pudo eliminar el permiso");
+            }
+        }
+
     }
 
     @Override
     public List<SystemPermission> getPermissionsByRole(Long roleId) {
-        Role role = roleRepository.findById(roleId)
-                .orElseThrow(() -> new RuntimeException("Rol no encontrado"));
+        // Usar el metodo del repositorio que trae SOLO los permisos asignados
+        List<SystemPermission> permissions = rolePermissionRepository.findPermissionsByRoleId(roleId);
 
-        return role.getRolePermissions().stream()
-                .map(RolePermission::getPermission)
-                .collect(Collectors.toList());
+        return permissions;
     }
 
     @Override

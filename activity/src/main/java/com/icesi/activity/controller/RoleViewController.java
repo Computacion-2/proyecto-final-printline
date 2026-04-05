@@ -73,12 +73,20 @@ public class RoleViewController {
     @GetMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String viewRole(@PathVariable Long id, Model model, RedirectAttributes ra) {
+
         return roleService.getRoleById(id).map(role -> {
             List<SystemPermission> allPermissions = permissionService.getAllPermissions();
             List<SystemPermission> rolePermissions = roleService.getPermissionsByRole(id);
+
+            // Crear un set de IDs de permisos asignados para fácil comparación
+            java.util.Set<Long> assignedPermissionIds = rolePermissions.stream()
+                    .map(SystemPermission::getId)
+                    .collect(java.util.stream.Collectors.toSet());
+
             model.addAttribute("role", role);
             model.addAttribute("allPermissions", allPermissions);
             model.addAttribute("rolePermissions", rolePermissions);
+            model.addAttribute("assignedPermissionIds", assignedPermissionIds); // Nuevo atributo
             addAuthAttributes(model);
             return "roles/detail";
         }).orElseGet(() -> {
@@ -109,10 +117,13 @@ public class RoleViewController {
         try {
             roleService.removePermissionFromRole(roleId, permissionId);
             ra.addFlashAttribute("success", "Permiso eliminado del rol");
+
+            // Forzar una redirección limpia
+            return "redirect:/roles/" + roleId;
         } catch (RuntimeException e) {
             ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/roles/" + roleId;
         }
-        return "redirect:/roles/" + roleId;
     }
 
     // ─── DEACTIVATE ROLE ──────────────────────────────────────────────────────
