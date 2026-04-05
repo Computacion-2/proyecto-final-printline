@@ -28,8 +28,18 @@ public class UserViewController {
     @PreAuthorize("hasAnyRole('ADMIN', 'TRAINER')")
     public String listUsers(Model model) {
         List<User> users = userService.getAllUsers();
+
+        // Calcular estadísticas
+        long totalUsers = users.size();
+        long activeUsers = users.stream().filter(User::getActive).count();
+        long inactiveUsers = totalUsers - activeUsers;
+
         model.addAttribute("users", users);
+        model.addAttribute("totalUsers", totalUsers);
+        model.addAttribute("activeUsers", activeUsers);
+        model.addAttribute("inactiveUsers", inactiveUsers);
         addAuthAttributes(model);
+
         return "users/list";
     }
 
