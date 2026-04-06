@@ -8,12 +8,15 @@ import com.icesi.activity.repository.RoleRepository;
 import com.icesi.activity.repository.UserRoleRepository;
 import com.icesi.activity.service.IUserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +25,7 @@ public class UserServiceImpl implements IUserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final UserRoleRepository userRoleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -67,6 +71,16 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
+    @Transactional
+    public User updateUserPassword(Long id, String newPassword) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        return userRepository.save(user);
+    }
+
+    @Override
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
     }
@@ -82,12 +96,49 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
+    public List<User> getUsersByRole(String roleName) {
+        return userRepository.findAll().stream()
+                .filter(user -> user.getUserRoles().stream()
+                        .anyMatch(ur -> ur.getRole().getName().equals(roleName) && ur.getIsActive()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> getUserRoles(Long userId) {
+        return userRoleRepository.findByUserIdAndIsActiveTrue(userId).stream()
+                .map(ur -> ur.getRole().getName())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<User> getActiveUsers() {
+        return userRepository.findAll().stream()
+                .filter(User::getActive)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public void deactivateUser(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         user.setActive(false);
         userRepository.save(user);
+    }
+
+    @Override
+    @Transactional
+    public void deleteUserPermanently(Long id) {
+        userRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public User activateUser(Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        user.setActive(true);
+        return userRepository.save(user);
     }
 
     @Override

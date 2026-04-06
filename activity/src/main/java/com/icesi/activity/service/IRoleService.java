@@ -17,11 +17,17 @@ public interface IRoleService {
 
     List<Role> getAllRoles();
 
+    List<Role> getActiveRoles();
+
     void deactivateRole(Long id);
+
+    void deleteRolePermanently(Long id);
 
     Role addPermissionToRole(Long roleId, Long permissionId);
 
     void removePermissionFromRole(Long roleId, Long permissionId);
 
     List<SystemPermission> getPermissionsByRole(Long roleId);
+
+    boolean hasPermissions(Long roleId);
 }
