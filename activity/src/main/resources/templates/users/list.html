@@ -21,8 +21,7 @@
             display:flex; align-items:center; justify-content:space-between; height:64px;
             position:sticky; top:0; z-index:100; }
         .nav-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem;
-            color:var(--accent); text-decoration:none; display:flex; align-items:center; gap:.4rem; }
-        .nav-brand span { color:var(--text); }
+            color:var(--accent); text-decoration:none; }
         .nav-links { display:flex; gap:.25rem; }
         .nav-links a { color:var(--muted); text-decoration:none; padding:.5rem .9rem;
             border-radius:8px; font-size:.875rem; font-weight:500; transition:.2s; }
@@ -148,15 +147,15 @@
     <!-- Stats -->
     <div class="stats">
         <div class="stat-card">
-            <div class="num" th:text="${users.size()}">0</div>
+            <div class="num" th:text="${totalUsers}">0</div>
             <div class="lbl">Total usuarios</div>
         </div>
         <div class="stat-card">
-            <div class="num" th:text="${users.stream().filter(u -> u.active).count()}">0</div>
+            <div class="num" th:text="${activeUsers}">0</div>
             <div class="lbl">Activos</div>
         </div>
         <div class="stat-card">
-            <div class="num" th:text="${users.stream().filter(u -> !u.active).count()}">0</div>
+            <div class="num" th:text="${inactiveUsers}">0</div>
             <div class="lbl">Inactivos</div>
         </div>
     </div>
@@ -213,7 +212,7 @@
                     <span th:if="${user.active}"  class="badge badge-green">● Activo</span>
                     <span th:unless="${user.active}" class="badge badge-red">● Inactivo</span>
                 </td>
-                <td th:text="${#temporals.format(user.registrationDate, 'dd/MM/yyyy')}"
+                <td th:text="${user.registrationDate != null ? #temporals.format(user.registrationDate, 'yyyy-MM-dd') : 'No registrado'}"
                     style="color:var(--muted); font-size:.8rem;">--</td>
                 <td sec:authorize="hasRole('ADMIN')">
                     <div class="action-cell">

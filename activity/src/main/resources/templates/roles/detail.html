@@ -188,13 +188,14 @@
 
             <div th:each="perm : ${allPermissions}">
                 <div class="add-perm-item"
-                     th:classappend="${#lists.contains(rolePermissions, perm)} ? 'already'">
+                     th:classappend="${assignedPermissionIds.contains(perm.id)} ? 'already'">
                     <div style="flex:1">
                         <div class="perm-name" th:text="${perm.permissionName}">PERMISO</div>
                         <div class="perm-meta"
                              th:text="${perm.resourceName + ' › ' + perm.actionName}">recurso › acción</div>
                     </div>
-                    <form th:action="@{/roles/{rid}/permissions/{pid}/add(rid=${role.id},pid=${perm.id})}"
+                    <form th:unless="${assignedPermissionIds.contains(perm.id)}"
+                          th:action="@{/roles/{rid}/permissions/{pid}/add(rid=${role.id},pid=${perm.id})}"
                           method="post">
                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                         <button type="submit" class="btn btn-success btn-sm">＋ Añadir</button>
