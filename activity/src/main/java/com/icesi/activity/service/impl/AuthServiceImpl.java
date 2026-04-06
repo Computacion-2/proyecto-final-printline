@@ -76,9 +76,11 @@ public class AuthServiceImpl implements IAuthService {
         }
 
         // Validar que las contraseñas coincidan
+        /*
         if (!registerRequest.getPassword().equals(registerRequest.getConfirmPassword())) {
             throw new RuntimeException("Las contraseñas no coinciden");
         }
+         */
 
         // Crear nuevo usuario
         User user = new User();
