@@ -75,6 +75,7 @@ public class SecurityConfig {
                         .requestMatchers("/users/**").hasAnyRole("ADMIN", "TRAINER")
                         .requestMatchers("/roles/**").hasRole("ADMIN")
                         .requestMatchers("/permissions/**").hasRole("ADMIN")
+                        .requestMatchers("/events/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 // Config formulario de login personalizado
