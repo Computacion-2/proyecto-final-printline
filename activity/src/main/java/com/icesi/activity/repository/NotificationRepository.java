@@ -14,4 +14,8 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
     List<Notification> findByRecipientIdAndReadFlagFalseOrderBySendDateDesc(Long recipientId);
 
     List<Notification> findBySenderId(Long senderId);
+
+    List<Notification> findByNotificationType(String type);
+
+    long countByRecipientIdAndReadFlagFalse(Long recipientId);
 }

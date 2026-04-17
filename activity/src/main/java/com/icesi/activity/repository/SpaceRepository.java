@@ -12,4 +12,6 @@ public interface SpaceRepository extends JpaRepository<Space, Long> {
     List<Space> findByIsActiveTrue();
 
     List<Space> findBySpaceType(String spaceType);
+
+    List<Space> findByRequiresBookingFalseAndIsActiveTrue();
 }

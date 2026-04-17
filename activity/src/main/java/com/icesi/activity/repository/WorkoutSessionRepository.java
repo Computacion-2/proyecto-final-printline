@@ -1,7 +1,11 @@
 package com.icesi.activity.repository;
 
 import com.icesi.activity.model.WorkoutSession;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -12,7 +16,18 @@ public interface WorkoutSessionRepository extends JpaRepository<WorkoutSession, 
 
     List<WorkoutSession> findByUserId(Long userId);
 
-    List<WorkoutSession> findByUserIdAndSessionDateBetween(Long userId, LocalDate startDate, LocalDate endDate);
+    List<WorkoutSession> findByUserIdOrderBySessionDateDesc(Long userId);
+
+    List<WorkoutSession> findByUserIdAndSessionDateBetween(Long userId, LocalDate start, LocalDate end);
+
+    List<WorkoutSession> findByUserIdAndSessionDateBetweenOrderBySessionDateDesc(
+            Long userId, LocalDate start, LocalDate end);
+
+    List<WorkoutSession> findByRoutineId(Long routineId);
 
     List<WorkoutSession> findBySessionDate(LocalDate sessionDate);
+
+    long countByUserId(Long userId);
+
+    Page<WorkoutSession> findByUserIdOrderBySessionDateDesc(Long userId, Pageable pageable);
 }
