@@ -2,6 +2,7 @@ package com.icesi.activity.repository;
 
 import com.icesi.activity.model.WorkoutSession;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,4 +31,6 @@ public interface WorkoutSessionRepository extends JpaRepository<WorkoutSession, 
     long countByUserId(Long userId);
 
     Page<WorkoutSession> findByUserIdOrderBySessionDateDesc(Long userId, Pageable pageable);
+
+    List<WorkoutSession> findLatestByUserId(Long userId, PageRequest of);
 }
