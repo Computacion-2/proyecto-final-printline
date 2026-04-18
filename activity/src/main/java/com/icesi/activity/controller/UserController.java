@@ -1,6 +1,6 @@
 package com.icesi.activity.controller;
 
-import ccom.icesi.activity.model.User;
+import com.icesi.activity.model.User;
 import com.icesi.activity.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
