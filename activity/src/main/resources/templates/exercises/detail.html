@@ -6,143 +6,53 @@
     <title th:text="${exercise.exerciseName} + ' – Icesi Activa'">Ejercicio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-    <style>
-        :root{--bg:#0d0f14;--surface:#161920;--card:#1e2230;--border:#2a2f3f;
-            --accent:#4ade80;--accent2:#22d3ee;--danger:#f87171;--warn:#fbbf24;
-            --text:#e8eaf0;--muted:#6b7280;}
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-        nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;
-            display:flex;align-items:center;justify-content:space-between;height:64px;
-            position:sticky;top:0;z-index:100;}
-        .nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--accent);text-decoration:none;}
-        .nav-links{display:flex;gap:.25rem;}
-        .nav-links a{color:var(--muted);text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.875rem;transition:.2s;}
-        .nav-links a:hover{color:var(--text);background:var(--card);}
-        .nav-right{display:flex;align-items:center;gap:1rem;}
-        .nav-user{font-size:.875rem;color:var(--muted);}
-        .nav-user strong{color:var(--text);}
-        .btn-logout{background:transparent;border:1px solid var(--border);color:var(--danger);
-            padding:.4rem 1rem;border-radius:8px;cursor:pointer;font-size:.875rem;
-            font-family:'DM Sans',sans-serif;transition:.2s;}
-        .btn-logout:hover{background:rgba(248,113,113,.1);}
-
-        .page{max-width:860px;margin:0 auto;padding:2.5rem 1.5rem;}
-        .back-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);
-            text-decoration:none;font-size:.875rem;margin-bottom:1.5rem;transition:.2s;}
-        .back-link:hover{color:var(--text);}
-
-        .detail-header{background:var(--card);border:1px solid var(--border);border-radius:16px;
-            padding:2rem;margin-bottom:1.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;}
-        .type-icon-lg{width:80px;height:80px;border-radius:16px;display:flex;align-items:center;
-            justify-content:center;font-size:2.5rem;flex-shrink:0;}
-        .icon-cardio{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);}
-        .icon-fuerza{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);}
-        .icon-movilidad{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.2);}
-        .icon-default{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);}
-
-        .detail-info h1{font-family:'Syne',sans-serif;font-weight:800;font-size:1.85rem;margin-bottom:.5rem;}
-        .meta-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.75rem;}
-        .badge{display:inline-flex;align-items:center;padding:.25rem .7rem;border-radius:999px;font-size:.75rem;font-weight:600;}
-        .badge-green{background:rgba(74,222,128,.12);color:#86efac;}
-        .badge-red{background:rgba(248,113,113,.12);color:#fca5a5;}
-        .badge-yellow{background:rgba(251,191,36,.12);color:#fde68a;}
-        .badge-blue{background:rgba(34,211,238,.12);color:#67e8f9;}
-        .badge-purple{background:rgba(167,139,250,.12);color:#c4b5fd;}
-
-        .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.25rem;}
-        .card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--muted);
-            text-transform:uppercase;letter-spacing:.06em;}
-        .desc-text{font-size:.95rem;line-height:1.75;color:var(--text);}
-
-        .video-wrapper{position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;background:var(--surface);}
-        .video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
-        .video-link{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent2);
-            text-decoration:none;font-size:.9rem;padding:.6rem 1.1rem;
-            background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);
-            border-radius:8px;transition:.2s;}
-        .video-link:hover{background:rgba(34,211,238,.15);}
-
-        .actions-row{display:flex;gap:.6rem;flex-wrap:wrap;}
-        .btn{display:inline-flex;align-items:center;gap:.3rem;padding:.55rem 1.2rem;border-radius:8px;
-            font-size:.875rem;font-weight:500;cursor:pointer;border:none;
-            font-family:'DM Sans',sans-serif;text-decoration:none;transition:.2s;}
-        .btn-primary{background:var(--accent);color:#0d0f14;font-weight:700;}
-        .btn-info{background:rgba(34,211,238,.12);color:var(--accent2);border:1px solid rgba(34,211,238,.25);}
-        .btn-danger{background:rgba(248,113,113,.12);color:var(--danger);border:1px solid rgba(248,113,113,.25);}
-        .btn:hover{opacity:.8;}
-    </style>
+    <link rel="stylesheet" th:href="@{/css/base.css}"/>
+    <link rel="stylesheet" th:href="@{/css/features.css}"/>
 </head>
 <body>
-<nav>
-    <a class="nav-brand" th:href="@{/home}">🏋️ Icesi Activa</a>
-    <div class="nav-links">
-        <a th:href="@{/home}">Inicio</a>
-        <a th:href="@{/exercises}">Ejercicios</a>
-        <a th:href="@{/routines}">Rutinas</a>
-        <a th:href="@{/events}">Eventos</a>
-    </div>
+<nav class="main-nav">
+    <a class="nav-brand" th:href="@{/home}">🏋️&nbsp;<span>Icesi Activa</span></a>
+    <div class="nav-links"><a th:href="@{/home}">Inicio</a><a th:href="@{/exercises}">Ejercicios</a><a th:href="@{/routines}">Rutinas</a></div>
     <div class="nav-right">
         <span class="nav-user">Hola, <strong th:text="${currentUser}">u</strong></span>
-        <form th:action="@{/logout}" method="post" style="display:inline">
+        <form th:action="@{/logout}" method="post">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-            <button type="submit" class="btn-logout">Cerrar sesión</button>
+            <button type="submit" class="btn btn-logout btn-sm">Cerrar sesión</button>
         </form>
     </div>
 </nav>
-
-<div class="page">
+<div class="page page-mid">
     <a class="back-link" th:href="@{/exercises}">← Volver al catálogo</a>
-
-    <!-- Header -->
-    <div class="detail-header">
-        <div class="type-icon-lg"
-             th:classappend="${exercise.exerciseType == 'CARDIO'}    ? 'icon-cardio'    :
-                           (${exercise.exerciseType == 'FUERZA'}    ? 'icon-fuerza'    :
-                           (${exercise.exerciseType == 'MOVILIDAD'} ? 'icon-movilidad' : 'icon-default'))">
-      <span th:text="${exercise.exerciseType == 'CARDIO'}    ? '❤️' :
-                       (${exercise.exerciseType == 'FUERZA'}    ? '💪' :
-                       (${exercise.exerciseType == 'MOVILIDAD'} ? '🧘' : '🏋️'))">🏋️</span>
+    <div class="ex-detail-header">
+        <div class="ex-type-icon-lg"
+             th:classappend="${exercise.exerciseType == 'CARDIO'} ? 'icon-cardio' : (${exercise.exerciseType == 'FUERZA'} ? 'icon-fuerza' : (${exercise.exerciseType == 'MOVILIDAD'} ? 'icon-movilidad' : 'icon-default'))">
+            <span th:text="${exercise.exerciseType == 'CARDIO'} ? '❤️' : (${exercise.exerciseType == 'FUERZA'} ? '💪' : (${exercise.exerciseType == 'MOVILIDAD'} ? '🧘' : '🏋️'))">🏋️</span>
         </div>
-        <div class="detail-info" style="flex:1">
+        <div class="ex-detail-info" style="flex:1">
             <h1 th:text="${exercise.exerciseName}">Nombre</h1>
-            <div style="color:var(--muted);font-size:.9rem;" th:text="${'Creado por ' + exercise.createdBy.name}">Por</div>
-            <div class="meta-row">
-                <span class="badge badge-blue"    th:text="${exercise.exerciseType}">TIPO</span>
-                <span class="badge"
-                      th:classappend="${exercise.difficultyLevel == 'PRINCIPIANTE'} ? 'badge-green' :
-                               (${exercise.difficultyLevel == 'INTERMEDIO'}  ? 'badge-yellow' : 'badge-red')"
-                      th:text="${exercise.difficultyLevel}">NIVEL</span>
-                <span class="badge badge-purple"  th:if="${exercise.estimatedDuration != null}"
-                      th:text="${exercise.estimatedDuration + ' min'}">30 min</span>
-                <span class="badge badge-yellow"  th:if="${exercise.isPredefined}">⭐ Predefinido</span>
-                <span class="badge badge-red"     th:unless="${exercise.isActive}">Inactivo</span>
+            <div class="creator" th:text="${'Por: ' + exercise.createdBy.name}">Creador</div>
+            <div class="ex-meta-row">
+                <span class="badge badge-blue" th:text="${exercise.exerciseType}">TIPO</span>
+                <span class="badge" th:classappend="${exercise.difficultyLevel == 'PRINCIPIANTE'} ? 'badge-green' : (${exercise.difficultyLevel == 'INTERMEDIO'} ? 'badge-yellow' : 'badge-red')" th:text="${exercise.difficultyLevel}">NIVEL</span>
+                <span class="badge badge-purple" th:if="${exercise.estimatedDuration != null}" th:text="${exercise.estimatedDuration + ' min'}">30 min</span>
+                <span class="badge badge-yellow" th:if="${exercise.isPredefined}">⭐ Predefinido</span>
             </div>
-
-            <div class="actions-row" style="margin-top:1rem;" sec:authorize="hasAnyRole('ADMIN','TRAINER')">
-                <a th:href="@{/exercises/{id}/edit(id=${exercise.id})}" class="btn btn-info">✏️ Editar</a>
-                <form th:action="@{/exercises/{id}/delete(id=${exercise.id})}" method="post" style="display:inline"
-                      sec:authorize="hasRole('ADMIN')">
+            <div class="ex-actions-row" sec:authorize="hasAnyRole('ADMIN','TRAINER')">
+                <a th:href="@{/exercises/{id}/edit(id=${exercise.id})}" class="btn btn-info btn-sm">✏️ Editar</a>
+                <form th:action="@{/exercises/{id}/delete(id=${exercise.id})}" method="post" style="display:inline" sec:authorize="hasRole('ADMIN')">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                    <button type="submit" class="btn btn-danger"
-                            onclick="return confirm('¿Desactivar este ejercicio?')">Desactivar</button>
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Desactivar?')">Desactivar</button>
                 </form>
             </div>
         </div>
     </div>
-
-    <!-- Description -->
-    <div class="card">
-        <div class="card-title">📋 Descripción</div>
-        <p class="desc-text" th:text="${exercise.exerciseDesc}">Descripción detallada</p>
+    <div class="card" style="margin-bottom:1.25rem">
+        <h3 class="card-title" style="margin-bottom:1rem">📋 Descripción</h3>
+        <p style="font-size:.95rem;line-height:1.75" th:text="${exercise.exerciseDesc}">desc</p>
     </div>
-
-    <!-- Video -->
     <div class="card" th:if="${exercise.videoUrl != null and !#strings.isEmpty(exercise.videoUrl)}">
-        <div class="card-title">🎥 Video demostrativo</div>
-        <a th:href="${exercise.videoUrl}" target="_blank" rel="noopener" class="video-link">
-            ▶ Ver video en nueva pestaña
-        </a>
+        <h3 class="card-title" style="margin-bottom:1rem">🎥 Video demostrativo</h3>
+        <a th:href="${exercise.videoUrl}" target="_blank" rel="noopener" class="video-link">▶ Ver video en nueva pestaña</a>
     </div>
 </div>
 </body>
