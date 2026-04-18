@@ -1,0 +1,27 @@
+/* home.css - Estilos específicos del dashboard */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: .5rem;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+}
+
+.stat-card .num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.stat-card .lbl {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .15rem;
+}
