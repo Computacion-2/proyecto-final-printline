@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════
+   admin.css  —  Users / Roles / Permissions  |  Icesi Activa
+═══════════════════════════════════════════════════════ */
+
+/* ── USER LIST ──────────────────────────────────────── */
+.roles-cell { display: flex; gap: .35rem; flex-wrap: wrap; }
+
+/* ── USER DETAIL PROFILE ────────────────────────────── */
+.profile-header {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem;
+    margin-bottom: 1.75rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.profile-info h1   { font-size: 1.75rem; }
+.profile-info .email { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+.profile-meta { display: flex; gap: 1rem; margin-top: .9rem; flex-wrap: wrap; }
+.profile-meta .meta-item { font-size: .8rem; color: var(--muted); }
+.profile-meta .meta-item span { color: var(--text); font-weight: 500; }
+
+/* role items in user detail */
+.role-item {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: .75rem 1rem; margin-bottom: .6rem;
+}
+.role-item:last-child { margin-bottom: 0; }
+.role-item-name { font-weight: 500; font-size: .9rem; }
+.role-item-desc { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+
+/* assign role options */
+.role-option {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: .85rem 1rem; margin-bottom: .55rem; transition: .2s;
+}
+.role-option:last-child { margin-bottom: 0; }
+.role-option:hover { border-color: rgba(74,222,128,.3); }
+.role-option-name { font-size: .875rem; font-weight: 500; }
+.role-option-desc { font-size: .75rem; color: var(--muted); }
+
+/* ── ROLE GRID ──────────────────────────────────────── */
+.role-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    display: flex; flex-direction: column; transition: border-color .2s;
+}
+.role-card:hover { border-color: rgba(74,222,128,.3); }
+.role-card.inactive { opacity: .55; }
+
+.role-card-header {
+    display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;
+}
+.role-type-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+}
+.role-card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: .3rem; }
+.role-card-desc { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.role-permissions { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.perm-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: .2rem .55rem; font-size: .72rem; color: var(--muted);
+}
+.role-card-actions { margin-top: auto; display: flex; gap: .5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+/* ── ROLE DETAIL ────────────────────────────────────── */
+.role-detail-header {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 1.75rem;
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.role-icon-lg {
+    width: 72px; height: 72px; border-radius: 14px; flex-shrink: 0;
+    background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.2);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+}
+.role-detail-meta { display: flex; gap: .6rem; margin-top: .85rem; flex-wrap: wrap; }
+.card-count {
+    font-size: .78rem; background: rgba(74,222,128,.1); color: var(--accent);
+    padding: .2rem .6rem; border-radius: 999px; font-weight: 600;
+}
+
+/* permission items in role detail */
+.perm-item {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: .85rem 1rem; margin-bottom: .6rem; gap: .75rem;
+}
+.perm-item:last-child { margin-bottom: 0; }
+.perm-name { font-size: .875rem; font-weight: 600; }
+.perm-meta { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+.perm-resource-chip {
+    background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.2);
+    border-radius: 5px; padding: .15rem .45rem; font-size: .72rem; color: var(--accent2);
+}
+
+.add-perm-item {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: .85rem 1rem; margin-bottom: .55rem; gap: .75rem; transition: .2s;
+}
+.add-perm-item:last-child { margin-bottom: 0; }
+.add-perm-item:hover { border-color: rgba(74,222,128,.3); }
+.add-perm-item.already { opacity: .4; pointer-events: none; }
+
+/* ── ROLE CREATE — checkbox counter ────────────────── */
+.perm-counter { font-size: .78rem; color: var(--muted); margin-top: .75rem; }
+.perm-counter span { color: var(--accent); font-weight: 600; }
+
+/* ── PERMISSIONS LIST ───────────────────────────────── */
+.action-chip {
+    display: inline-flex; align-items: center; padding: .2rem .55rem;
+    background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.2);
+    border-radius: 6px; font-size: .75rem; color: var(--accent); font-weight: 600;
+}
+
+/* ── PERMISSION CREATE — preview ────────────────────── */
+.preview-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem;
+}
+.preview-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+.preview-chip {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25);
+    border-radius: 8px; padding: .4rem .85rem;
+    font-size: .875rem; font-weight: 600; color: var(--accent);
+}

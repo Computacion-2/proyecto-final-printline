@@ -1,160 +1,71 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>Crear Rol – Icesi Activa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-    <style>
-        :root {
-            --bg:#0d0f14; --surface:#161920; --card:#1e2230; --border:#2a2f3f;
-            --accent:#4ade80; --accent2:#22d3ee; --danger:#f87171;
-            --text:#e8eaf0; --muted:#6b7280;
-        }
-        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-        body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
-        nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0 2rem;
-            display:flex; align-items:center; justify-content:space-between; height:64px;
-            position:sticky; top:0; z-index:100; }
-        .nav-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem;
-            color:var(--accent); text-decoration:none; }
-        .nav-links { display:flex; gap:.25rem; }
-        .nav-links a { color:var(--muted); text-decoration:none; padding:.5rem .9rem;
-            border-radius:8px; font-size:.875rem; transition:.2s; }
-        .nav-links a:hover { color:var(--text); background:var(--card); }
-        .nav-right { display:flex; align-items:center; gap:1rem; }
-        .nav-user { font-size:.875rem; color:var(--muted); }
-        .nav-user strong { color:var(--text); }
-        .btn-logout { background:transparent; border:1px solid var(--border); color:var(--danger);
-            padding:.4rem 1rem; border-radius:8px; cursor:pointer; font-size:.875rem;
-            font-family:'DM Sans',sans-serif; transition:.2s; }
-        .btn-logout:hover { background:rgba(248,113,113,.1); }
-
-        .page { max-width:760px; margin:0 auto; padding:2.5rem 1.5rem; }
-        .back-link { display:inline-flex; align-items:center; gap:.4rem; color:var(--muted);
-            text-decoration:none; font-size:.875rem; margin-bottom:1.5rem; transition:.2s; }
-        .back-link:hover { color:var(--text); }
-
-        .alert { padding:.9rem 1.1rem; border-radius:10px; margin-bottom:1.25rem;
-            font-size:.875rem; display:flex; align-items:center; gap:.6rem; }
-        .alert-error { background:rgba(248,113,113,.08); border:1px solid rgba(248,113,113,.3); color:#fca5a5; }
-
-        .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:2rem; }
-        .card-title { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; margin-bottom:.4rem; }
-        .card-sub { color:var(--muted); font-size:.9rem; margin-bottom:2rem; }
-
-        .form-group { margin-bottom:1.25rem; }
-        .form-label { display:block; font-size:.78rem; font-weight:600; text-transform:uppercase;
-            letter-spacing:.06em; color:var(--muted); margin-bottom:.45rem; }
-        .form-control { width:100%; background:var(--surface); border:1px solid var(--border);
-            border-radius:10px; color:var(--text); padding:.75rem 1rem;
-            font-size:.9rem; font-family:'DM Sans',sans-serif; outline:none; transition:.2s; }
-        .form-control:focus { border-color:var(--accent); }
-        .form-control::placeholder { color:var(--muted); }
-        textarea.form-control { min-height:90px; resize:vertical; }
-
-        .section-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem;
-            margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
-        .hint { font-size:.78rem; color:var(--muted); margin-bottom:1rem; }
-
-        .checkbox-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.6rem; }
-        .checkbox-item { display:flex; align-items:flex-start; gap:.65rem;
-            background:var(--surface); border:1px solid var(--border);
-            border-radius:10px; padding:.8rem 1rem; cursor:pointer; transition:.2s; }
-        .checkbox-item:has(input:checked) { border-color:var(--accent); background:rgba(74,222,128,.05); }
-        .checkbox-item:hover { border-color: rgba(74,222,128,.4); }
-        .checkbox-item input { accent-color:var(--accent); margin-top:2px; flex-shrink:0; }
-        .cb-name { font-size:.875rem; font-weight:500; }
-        .cb-resource { font-size:.75rem; color:var(--muted); margin-top:.15rem; }
-
-        .divider { border:none; border-top:1px solid var(--border); margin:1.75rem 0; }
-
-        .form-actions { display:flex; gap:.75rem; justify-content:flex-end; }
-        .btn { display:inline-flex; align-items:center; gap:.3rem; padding:.6rem 1.3rem;
-            border-radius:9px; font-size:.9rem; font-weight:500; cursor:pointer; border:none;
-            font-family:'DM Sans',sans-serif; text-decoration:none; transition:.2s; }
-        .btn:active { transform:scale(.97); }
-        .btn-primary   { background:var(--accent); color:#0d0f14; font-weight:700; }
-        .btn-secondary { background:var(--surface); border:1px solid var(--border); color:var(--text); }
-        .btn:hover { opacity:.85; }
-
-        /* counter */
-        .counter { font-size:.78rem; color:var(--muted); margin-top:.75rem; }
-        .counter span { color:var(--accent); font-weight:600; }
-
-        .no-perms { text-align:center; padding:2rem; color:var(--muted); font-size:.875rem;
-            background:var(--surface); border-radius:10px; border:1px dashed var(--border); }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/base.css}"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
 </head>
 <body>
-<nav>
-    <a class="nav-brand" th:href="@{/home}">🏋️ Icesi Activa</a>
+<nav class="main-nav">
+    <a class="nav-brand" th:href="@{/home}">🏋️&nbsp;<span>Icesi Activa</span></a>
     <div class="nav-links">
-        <a th:href="@{/home}">Inicio</a>
-        <a th:href="@{/users}">Usuarios</a>
-        <a th:href="@{/roles}">Roles</a>
-        <a th:href="@{/permissions}">Permisos</a>
+        <a th:href="@{/home}">Inicio</a><a th:href="@{/roles}">Roles</a><a th:href="@{/permissions}">Permisos</a>
     </div>
     <div class="nav-right">
         <span class="nav-user">Hola, <strong th:text="${currentUser}">admin</strong></span>
-        <form th:action="@{/logout}" method="post" style="display:inline">
+        <form th:action="@{/logout}" method="post">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-            <button type="submit" class="btn-logout">Cerrar sesión</button>
+            <button type="submit" class="btn btn-logout btn-sm">Cerrar sesión</button>
         </form>
     </div>
 </nav>
 
-<div class="page">
+<div class="page page-narrow">
     <a class="back-link" th:href="@{/roles}">← Volver a roles</a>
-
     <div th:if="${error}" class="alert alert-error">⚠️ <span th:text="${error}"></span></div>
 
     <div class="card">
-        <div class="card-title">Crear nuevo rol</div>
-        <div class="card-sub">Define el nombre, descripción y permisos del nuevo rol</div>
+        <h2 class="card-title" style="margin-bottom:.35rem">Crear nuevo rol</h2>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:2rem">Define nombre, descripción y permisos</p>
 
-        <form th:action="@{/roles/create}" method="post" th:object="${role}" id="createRoleForm">
+        <form th:action="@{/roles/create}" method="post" th:object="${role}" id="roleForm">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
             <div class="form-group">
                 <label class="form-label" for="name">Nombre del rol *</label>
                 <input id="name" th:field="*{name}" type="text" class="form-control"
-                       placeholder="Ej: TRAINER, STUDENT, ADMIN" required
-                       style="text-transform:uppercase"
+                       placeholder="Ej: TRAINER, STUDENT" required
                        oninput="this.value=this.value.toUpperCase().replace(/\s/g,'_')"/>
             </div>
-
             <div class="form-group">
                 <label class="form-label" for="description">Descripción</label>
                 <textarea id="description" th:field="*{description}" class="form-control"
-                          placeholder="Describe brevemente el propósito de este rol..."></textarea>
+                          placeholder="Propósito de este rol..."></textarea>
             </div>
 
-            <hr class="divider"/>
+            <hr class="form-divider"/>
+            <p class="form-label" style="margin-bottom:.75rem">Permisos del rol *</p>
 
-            <div class="section-title">🔒 Permisos del rol</div>
-            <div class="hint">Selecciona al menos un permiso para el rol. Los permisos determinan lo que el usuario puede hacer.</div>
-
-            <div th:if="${allPermissions.isEmpty()}" class="no-perms">
-                ⚠️ No hay permisos creados aún.
-                <a th:href="@{/permissions/create}" style="color:var(--accent);">Crear permisos primero</a>
+            <div th:if="${#lists.isEmpty(allPermissions)}" style="text-align:center;padding:2rem;color:var(--muted);background:var(--surface);border-radius:10px;border:1px dashed var(--border)">
+                ⚠️ No hay permisos creados. <a th:href="@{/permissions/create}" style="color:var(--accent)">Créalos primero</a>
             </div>
 
-            <div class="checkbox-grid" th:unless="${allPermissions.isEmpty()}">
+            <div class="checkbox-grid" th:unless="${#lists.isEmpty(allPermissions)}">
                 <label class="checkbox-item" th:each="perm : ${allPermissions}">
                     <input type="checkbox" name="permissionIds" th:value="${perm.id}"/>
                     <div>
                         <div class="cb-name" th:text="${perm.permissionName}">PERMISO</div>
-                        <div class="cb-resource"
-                             th:text="${perm.resourceName + ' › ' + perm.actionName}">recurso › acción</div>
+                        <div class="cb-sub" th:text="${perm.resourceName + ' › ' + perm.actionName}">recurso › acción</div>
                     </div>
                 </label>
             </div>
 
-            <div class="counter">Permisos seleccionados: <span id="count">0</span></div>
+            <div class="perm-counter">Permisos seleccionados: <span id="count">0</span></div>
 
-            <hr class="divider"/>
+            <hr class="form-divider"/>
             <div class="form-actions">
                 <a th:href="@{/roles}" class="btn btn-secondary">Cancelar</a>
                 <button type="submit" class="btn btn-primary">Crear rol →</button>
@@ -164,12 +75,10 @@
 </div>
 
 <script>
-    const checkboxes = document.querySelectorAll('input[name="permissionIds"]');
-    const countEl = document.getElementById('count');
-    function updateCount() {
-        countEl.textContent = [...checkboxes].filter(c => c.checked).length;
-    }
-    checkboxes.forEach(cb => cb.addEventListener('change', updateCount));
+    const cbs = document.querySelectorAll('input[name="permissionIds"]');
+    const cnt = document.getElementById('count');
+    function upd(){ cnt.textContent = [...cbs].filter(c=>c.checked).length; }
+    cbs.forEach(c => c.addEventListener('change', upd));
 </script>
 </body>
 </html>
