@@ -1,0 +1,34 @@
+/* base.css - Variables y estilos base */
+:root {
+    --bg:        #0d0f14;
+    --surface:   #161920;
+    --card:      #1e2230;
+    --border:    #2a2f3f;
+    --accent:    #4ade80;
+    --accent2:   #22d3ee;
+    --accent3:   #a78bfa;
+    --accent4:   #fb923c;
+    --danger:    #f87171;
+    --warn:      #fbbf24;
+    --text:      #e8eaf0;
+    --muted:     #6b7280;
+    --radius:    14px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Tipografías */
+h1, h2, h3, .nav-brand, .module-title, .section-title {
+    font-family: 'Syne', sans-serif;
+}
