@@ -1,267 +1,228 @@
-# 🏋️ Aplicación de Actividad Física - Universidad Icesi
+# 🏋️ Icesi Activa — Plataforma de Actividad Física Universitaria
 
-### Samuel Jose Rengifo A00404150
+### Samuel Rengifo A00404150
 
-## 📋 Descripción del Proyecto
+> Aplicación web desarrollada con **Spring Boot + Spring MVC + Thymeleaf** para la Universidad Icesi, orientada al fomento de hábitos saludables mediante la gestión de rutinas de ejercicio, seguimiento de progreso y comunicación entre estudiantes y entrenadores certificados.
 
-Aplicación web para la gestión de actividad física en la Universidad Icesi, que permite a estudiantes y colaboradores crear rutinas de entrenamiento, registrar progreso, recibir retroalimentación de entrenadores certificados y estar informados sobre eventos y espacios disponibles en tiempo real.
+---
 
-## 🎯 Funcionalidades Principales
+## 🎬 Demo — Despliegue en Apache Tomcat (IAsLab)
 
-- ✅ Sistema de autenticación y autorización
-- ✅ Gestión de usuarios con roles (Estudiante, Empleado, Entrenador, Administrador)
-- ✅ Creación y edición de rutinas de ejercicio
-- ✅ Base de datos de ejercicios predefinidos
-- ✅ Registro de progreso diario/semanal
-- ✅ Asignación de entrenadores a usuarios
-- ✅ Recomendaciones personalizadas
-- ✅ Gestión de eventos y espacios deportivos
-- ✅ Notificaciones y mensajería
-- ✅ Reportes de progreso
-- ✅ API REST completa
+> Demostración en vivo del despliegue de la aplicación en un PC del lab de IAsLab corriendo en Apache Tomcat.
 
-## 🛠️ Tecnologías Utilizadas
-
-| Tecnología | Descripción |
-|------------|-------------|
-| Java | Lenguaje de programación |
-| Spring Boot | Framework principal |
-| Spring Data JPA | ORM y persistencia |
-| H2 Database | Base de datos en memoria |
-| Maven | Gestor de dependencias |
-| JUnit 5 | Pruebas unitarias     |
-| Mockito | Mocking para pruebas  |
-| JaCoCo | Cobertura de código   |
-| Tomcat | Servidor de aplicaciones |
-
-## 📁 Estructura del Proyecto
+**📺 Ver video en YouTube:**
 
 ```
-activity/
-├── src/
-│   ├── main/
-│   │   ├── java/com/icesi/activity/
-│   │   │   ├── ActivityApplication.java      # Clase principal
-│   │   │   ├── config/                       # Configuración
-│   │   │   ├── controller/                   # Controladores REST
-│   │   │   ├── model/                        # Entidades JPA
-│   │   │   ├── repository/                   # Repositorios JPA
-│   │   │   └── service/                      # Servicios
-│   │   │       ├── IUserService.java
-│   │   │       ├── IRoleService.java
-│   │   │       ├── IPermissionService.java
-│   │   │       └── impl/                     # Implementaciones
-│   │   └── resources/
-│   │       ├── application.properties        # Configuración
-│   │       └── data.sql                      # Datos iniciales
-│   └── test/
-│       └── java/com/icesi/activity/
-│           └── service/                      # Pruebas unitarias
-└── pom.xml                                   # Dependencias Maven
+https://youtu.be/L9sOJW3-GYQ
 ```
 
-## 🚀 Instalación y Configuración
+El video cubre:
+- Demostración de flujos principales: login, rutinas, ejercicios y eventos
+- Acceso con distintos roles
 
-### Prerrequisitos
+---
 
-- Java 11 o superior
-- Maven 3.8+
-- Tomcat 10/11 (para despliegue WAR)
+## 📋 Tabla de Contenidos
 
-### 1. Clonar el Repositorio
+- [Descripción General](#descripción-general)
+- [Tecnologías Utilizadas](#tecnologías-utilizadas)
+- [Arquitectura del Proyecto](#arquitectura-del-proyecto)
+- [Estructura de Carpetas](#estructura-de-carpetas)
+- [Modelos de Datos](#modelos-de-datos)
+- [Roles y Control de Acceso](#roles-y-control-de-acceso)
+- [API REST — Endpoints Completos](#api-rest--endpoints-completos)
+- [Módulos MVC — Vistas Thymeleaf](#módulos-mvc--vistas-thymeleaf)
+- [Servicios — Cobertura Completa](#servicios--cobertura-completa)
+- [Arquitectura CSS](#arquitectura-css)
+- [Seguridad con Spring Security](#seguridad-con-spring-security)
+- [Pruebas Unitarias y Cobertura JaCoCo](#pruebas-unitarias-y-cobertura-jacoco)
+- [Datos de Prueba (Seed)](#datos-de-prueba-seed)
+- [Instalación y Ejecución](#instalación-y-ejecución)
+- [Despliegue en Apache Tomcat](#despliegue-en-apache-tomcat)
+- [Usuarios de Prueba](#usuarios-de-prueba)
+- [Requerimientos Cubiertos](#requerimientos-cubiertos)
 
-```bash
-git clone https://github.com/Computacion-2/proyecto-final-printline.git
-cd activity
+---
+
+## Descripción General
+
+**Icesi Activa** es una plataforma web que centraliza la gestión de actividad física dentro de la Universidad Icesi. Permite a estudiantes y colaboradores crear rutinas de ejercicio personalizadas, consultar un catálogo de ejercicios, registrarse en eventos deportivos y recibir orientación de entrenadores certificados.
+
+El proyecto está completamente implementado en su **capa backend**, incluyendo:
+
+- **Capa MVC completa** con controladores Thymeleaf, vistas con CSS dedicado y navegación por roles.
+- **API REST completa** con `@RestController` para todos los módulos, lista para ser consumida por un frontend independiente (React en lo que falta del curso).
+- **15 servicios** con lógica de negocio robusta y cobertura de pruebas del **95%** según JaCoCo.
+- **Capa de seguridad** con Spring Security 6, BCrypt y control de acceso granular por rol y permiso.
+
+---
+
+## Tecnologías Utilizadas
+
+| Categoría | Tecnología                                      |
+|---|-------------------------------------------------|
+| Lenguaje | Java 21                                         |
+| Framework principal | Spring Boot 4.0.3                               |
+| Capa web MVC | Spring MVC + Thymeleaf 3.1.3                    |
+| Seguridad | Spring Security 7.0.3                           |
+| Persistencia | Spring Data JPA + Hibernate 7.2.4                    |
+| Base de datos | H2 (en memoria, desarrollo) 2.4.240                    |
+| Build | Maven 3.8+                                          |
+| Pruebas | JUnit 5 + Mockito 6.0.3 / 5.20.0                              |
+| Cobertura | JaCoCo 0.8.10                                   |
+| Servidor de despliegue | Apache Tomcat 10                                |
+| Tipografías | Google Fonts — Syne + DM Sans                   |
+| Estilos | CSS externo modular (dark theme, variables CSS) |
+| Lombok | Reducción de boilerplate 1.18.42                       |
+
+---
+
+## Arquitectura del Proyecto
+
+```
+Cliente (Thymeleaf / Frontend externo)
+          │
+          ▼
+  @Controller (MVC)          @RestController (API)
+          │                          │
+          └──────────┬───────────────┘
+                     ▼
+             Service (Interface + Impl)
+                     │
+                     ▼
+             Repository (Spring Data JPA)
+                     │
+                     ▼
+               Base de Datos (H2)
 ```
 
-### 2. Configurar la Base de Datos
+**Patrones aplicados:**
+- **MVC** — separación Modelo / Vista / Controlador
+- **Repository Pattern** — acceso a datos desacoplado
+- **Service Layer** — lógica de negocio en interfaces e implementaciones
+- **DTO** — `LoginRequest`, `RegisterRequest`, `AuthResponse`
+- **Soft Delete** — registros desactivados lógicamente (`isActive = false`)
 
-Editar `src/main/resources/application.properties`:
+---
 
-```properties
-# Para desarrollo (H2 en memoria)
-spring.datasource.url=jdbc:h2:mem:activitydb
-spring.datasource.driverClassName=org.h2.Driver
-spring.datasource.username=sa
-spring.datasource.password=
+## Estructura de Carpetas
 
-# Para producción (H2 con persistencia)
-spring.datasource.url=jdbc:h2:file:./data/activitydb;AUTO_SERVER=TRUE
+```
+src/
+├── main/
+│   ├── java/com/icesi/activity/
+│   │   ├── ActivityApplication.java
+│   │   ├── ServletInitializer.java           ← para WAR / Tomcat
+│   │   ├── config/
+│   │   │   └── SecurityConfig.java
+│   │   ├── controller/                       ← MVC (@Controller)
+│   │   │   ├── AuthController.java
+│   │   │   ├── HomeController.java
+│   │   │   ├── UserViewController.java
+│   │   │   ├── RoleViewController.java
+│   │   │   ├── PermissionViewController.java
+│   │   │   ├── ExerciseViewController.java
+│   │   │   ├── RoutineViewController.java
+│   │   │   └── EventViewController.java
+│   │   ├── controller/api/                   ← REST (@RestController)
+│   │   │   ├── WorkoutSessionApiController.java
+│   │   │   ├── ProgressApiController.java
+│   │   │   ├── TrainerAssignmentApiController.java
+│   │   │   ├── RecommendationApiController.java
+│   │   │   ├── MessageApiController.java
+│   │   │   ├── NotificationApiController.java
+│   │   │   ├── SpaceApiController.java
+│   │   │   └── ReportApiController.java
+│   │   ├── dto/
+│   │   │   ├── AuthResponse.java
+│   │   │   ├── LoginRequest.java
+│   │   │   └── RegisterRequest.java
+│   │   ├── model/                            ← 15 entidades JPA
+│   │   │   ├── User.java / Role.java / UserRole.java
+│   │   │   ├── SystemPermission.java / RolePermission.java
+│   │   │   ├── Exercise.java / Routine.java / RoutineDetail.java
+│   │   │   ├── WorkoutSession.java / Progress.java
+│   │   │   ├── Event.java / EventRegistration.java / Space.java
+│   │   │   ├── TrainerAssignment.java / Recommendation.java
+│   │   │   ├── Message.java / Notification.java / Report.java
+│   │   ├── repository/                       ← 16 repositorios JPA
+│   │   ├── security/
+│   │   │   ├── CustomUserDetails.java
+│   │   │   └── CustomUserDetailsService.java
+│   │   └── service/
+│   │       ├── IAuthService.java / IUserService.java / IRoleService.java
+│   │       ├── IPermissionService.java / IExerciseService.java
+│   │       ├── IRoutineService.java / IEventService.java
+│   │       ├── IWorkoutSessionService.java / IProgressService.java
+│   │       ├── ITrainerAssignmentService.java / IRecommendationService.java
+│   │       ├── IMessageService.java / INotificationService.java
+│   │       ├── ISpaceService.java / IReportService.java
+│   │       └── impl/                         ← 15 implementaciones
+│   └── resources/
+│       ├── application.properties
+│       ├── data.sql
+│       ├── static/css/
+│       │   ├── base.css
+│       │   ├── auth.css
+│       │   ├── home.css
+│       │   ├── features.css
+│       │   └── admin.css
+│       └── templates/
+│           ├── home.html
+│           ├── auth/{login,register}.html
+│           ├── users/{list,detail}.html
+│           ├── roles/{list,create,detail}.html
+│           ├── permissions/{list,create,edit}.html
+│           ├── exercises/{list,form,detail}.html
+│           ├── routines/{list,form,detail}.html
+│           └── events/{list,detail,form}.html
+└── test/
+    └── java/com/icesi/activity/
+        ├── ActivityApplicationTests.java
+        ├── security/
+        │   └── SecurityLayerTest.java
+        └── service/
+            ├── AuthServiceTest.java
+            ├── UserServiceTest.java / UserServiceEdgeCasesTest.java
+            ├── UserServiceIntegrationTest.java
+            ├── UserServiceCoverageTest.java
+            ├── RoleServiceTest.java / RoleServiceEdgeCasesTest.java
+            ├── PermissionServiceTest.java
+            ├── ExerciseServiceTest.java
+            ├── RoutineServiceTest.java
+            ├── EventServiceTest.java
+            ├── WorkoutSessionServiceTest.java
+            ├── ProgressServiceTest.java
+            ├── TrainerAssignmentRecommendationServiceTests.java
+            ├── MessageNotificationServiceTests.java
+            ├── SpaceReportServiceTests.java
+            └── RolePermissionServiceCoverageTest.java
 ```
 
-### 3. Compilar el Proyecto
+---
 
-```bash
-# Limpiar y compilar
-mvn clean compile
+## Modelos de Datos
 
-# Ejecutar pruebas
-mvn test
-
-# Empaquetar
-mvn package
-```
-
-## 🏃 Ejecutar la Aplicación
-
-### Opción 1: Ejecutar con Maven (Desarrollo)
-
-```bash
-mvn spring-boot:run
-```
-
-### Opción 2: Ejecutar JAR (Producción)
-
-```bash
-# Construir JAR
-mvn clean package
-
-# Ejecutar JAR
-java -jar target/activity-1.0.0.jar
-```
-
-### Opción 3: Desplegar en Tomcat (WAR)
-
-```bash
-# 1. Construir WAR
-mvn clean package
-
-# 2. Copiar WAR a Tomcat
-cp target/activity-1.0.0.war $TOMCAT_HOME/webapps/activity.war
-
-# 3. Iniciar Tomcat
-cd $TOMCAT_HOME/bin
-./startup.sh    # Linux/Mac
-# startup.bat   # Windows
-```
-
-## 🌐 Acceso a la Aplicación
-
-Una vez iniciada, accede a:
-
-| Recurso | URL | Descripción |
-|---------|-----|-------------|
-| API | http://localhost:8080/api | Endpoints REST |
-| H2 Console | http://localhost:8080/h2-console | Consola de base de datos |
-
-### Credenciales por Defecto
-
-| Email | Rol | Contraseña |
-|-------|-----|------------|
-| estudiante@icesi.edu.co | STUDENT | password123 |
-| empleado@icesi.edu.co | EMPLOYEE | password123 |
-| entrenador@icesi.edu.co | TRAINER | password123 |
-| admin@icesi.edu.co | ADMIN | password123 |
-
-## 📡 API REST Endpoints
-
-A pesar de que el taller no completaba necesariamente implementar los controladores, se implementaron 3 controladores para las clases principales de este taller, Permission, Role y User, probando lo ya confirmado con los tests unitarios.
-
-Al final del readme adjunto una coleccion de Postman (.json) para probar los endpoints.
-
-### Usuarios (`/api/users`)
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/api/users?roleName=STUDENT` | Crear usuario |
-| GET | `/api/users` | Listar todos |
-| GET | `/api/users/{id}` | Obtener por ID |
-| GET | `/api/users/email/{email}` | Obtener por email |
-| PUT | `/api/users/{id}` | Actualizar usuario |
-| DELETE | `/api/users/{id}` | Desactivar usuario |
-| POST | `/api/users/{userId}/roles/{roleId}` | Asignar rol |
-| DELETE | `/api/users/{userId}/roles/{roleId}` | Remover rol |
-
-### Roles (`/api/roles`)
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/api/roles?permissionIds=1,2,3` | Crear rol con permisos |
-| GET | `/api/roles` | Listar roles |
-| GET | `/api/roles/{id}` | Obtener por ID |
-| GET | `/api/roles/name/{name}` | Obtener por nombre |
-| PUT | `/api/roles/{id}` | Actualizar rol |
-| DELETE | `/api/roles/{id}` | Desactivar rol |
-| GET | `/api/roles/{roleId}/permissions` | Obtener permisos |
-| POST | `/api/roles/{roleId}/permissions/{permissionId}` | Agregar permiso |
-| DELETE | `/api/roles/{roleId}/permissions/{permissionId}` | Remover permiso |
-
-### Permisos (`/api/permissions`)
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/api/permissions` | Crear permiso |
-| GET | `/api/permissions` | Listar permisos |
-| GET | `/api/permissions/{id}` | Obtener por ID |
-| GET | `/api/permissions/name/{name}` | Obtener por nombre |
-| PUT | `/api/permissions/{id}` | Actualizar permiso |
-| DELETE | `/api/permissions/{id}` | Eliminar permiso |
-
-### Ejemplos de Peticiones
-
-```bash
-# Crear usuario
-curl -X POST "http://localhost:8080/api/users?roleName=STUDENT" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "nuevo@icesi.edu.co",
-    "passwordHash": "password123",
-    "name": "Nuevo Usuario"
-  }'
-
-# Listar usuarios
-curl http://localhost:8080/api/users
-
-# Crear rol con permisos
-curl -X POST "http://localhost:8080/api/roles?permissionIds=1,2,3" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "COORDINATOR",
-    "description": "Coordinador de actividades"
-  }'
-```
-
-## 🧪 Pruebas
-
-### Ejecutar Pruebas Unitarias
-
-```bash
-# Todas las pruebas
-mvn test
-
-# Pruebas específicas
-mvn test -Dtest=UserServiceTest
-mvn test -Dtest=RoleServiceTest
-mvn test -Dtest=PermissionServiceTest
-```
-
-### Reporte de Cobertura con JaCoCo
-
-```bash
-# Generar reporte
-mvn clean test jacoco:report
-
-# Ver reporte
-open target/site/jacoco/index.html   # Mac
-start target/site/jacoco/index.html  # Windows
-xdg-open target/site/jacoco/index.html # Linux
-```
-
-### Resultados de Cobertura
-
-<img width="2056" height="330" alt="image" src="https://github.com/user-attachments/assets/09652ba1-d027-43ff-b2ed-e092478792ed" />
-
-## 📊 Base de Datos
-
-### Modelo de Datos
-
-El modelo se adapto y se corrigio en bases a la retroalimentacion dada por el profe, es decir se agrego la tabla WORKOUT_SESSION para agrupar entradas de PROGRESS por sesión.
-
-Tambien se agrego flag is_predefined en EXERCISE. Igualmente se agrego la tabla SPACE para gestionar espacios físicos y vincular EVENT a SPACE.
-
-Se agrego el campo order_no en ROUTINE_DETAIL y por ultimo, se aumento el límite de MESSAGE.content a 2000+ caracteres.
-
+| Entidad | Tabla | Descripción |
+|---|---|---|
+| `User` | `users` | Estudiantes, colaboradores, entrenadores y admins |
+| `Role` | `roles` | Roles del sistema |
+| `UserRole` | `user_roles` | Relación M:M usuario-rol con estado activo |
+| `SystemPermission` | `system_permissions` | Permisos atómicos |
+| `RolePermission` | `role_permissions` | Relación M:M rol-permiso |
+| `Exercise` | `exercises` | Catálogo de ejercicios |
+| `Routine` | `routines` | Rutinas personales o plantillas |
+| `RoutineDetail` | `routine_details` | Ejercicios dentro de una rutina |
+| `WorkoutSession` | `workout_sessions` | Sesiones de entrenamiento |
+| `Progress` | `progress` | Progreso registrado por sesión |
+| `Event` | `events` | Eventos y clases |
+| `EventRegistration` | `event_registrations` | Inscripciones a eventos |
+| `Space` | `spaces` | Espacios físicos del campus |
+| `TrainerAssignment` | `trainer_assignments` | Relación entrenador-usuario |
+| `Recommendation` | `recommendations` | Recomendaciones del entrenador |
+| `Message` | `messages` | Mensajería directa entre usuarios |
+| `Notification` | `notifications` | Notificaciones del sistema |
+| `Report` | `reports` | Reportes de progreso en PDF |
 
 ```mermaid
 erDiagram
@@ -521,440 +482,468 @@ erDiagram
     USERS ||--o{ REPORTS : generated_by_user_id
 ```
 
-El modelo incluye 18 tablas principales:
-
-| Tabla | Descripción |
-|-------|-------------|
-| users | Usuarios del sistema |
-| roles | Roles (STUDENT, TRAINER, ADMIN) |
-| system_permissions | Permisos del sistema |
-| user_roles | Asignación de roles a usuarios |
-| role_permissions | Asignación de permisos a roles |
-| spaces | Espacios deportivos |
-| exercises | Ejercicios (predefinidos y personalizados) |
-| routines | Rutinas de entrenamiento |
-| routine_details | Detalles de rutinas (ejercicios) |
-| workout_sessions | Sesiones de entrenamiento |
-| progress | Progreso por sesión |
-| events | Eventos deportivos |
-| event_registrations | Inscripciones a eventos |
-| notifications | Notificaciones |
-| messages | Mensajes entre usuarios |
-| trainer_assignments | Asignación entrenador-usuario |
-| recommendations | Recomendaciones de entrenadores |
-| reports | Reportes generados |
-
-### Datos Iniciales
-
-La aplicación carga automáticamente datos iniciales desde `data.sql`:
-
-- 24 permisos del sistema
-- 4 roles predefinidos
-- 8 usuarios de prueba
-- 5 espacios deportivos
-- 22 ejercicios predefinidos
-- 5 rutinas prediseñadas
-- 6 eventos de ejemplo
-
-Entre otros datos para que cada tabla tenga al menos registros.
-
-### Acceso a H2 Console
-
-```
-URL: http://localhost:8080/h2-console
-JDBC URL: jdbc:h2:mem:activitydb  (o jdbc:h2:file:./data/activitydb)
-Usuario: sa
-Contraseña: (vacío)
-```
-
-## 📦 Despliegue
-
-Como lo solicito el profe, al final solamente se tomo el .war de esta version y se guardo en el directorio /deploy en la raiz del repositorio.
-
-Pero igualmente aqui quedan las instrucciones de despliegue para probar los endpoints en la red local.
-
-### Despliegue en Tomcat
-
-```bash
-# 1. Configurar application.properties para producción
-# Usar: spring.datasource.url=jdbc:h2:file:./data/activitydb;AUTO_SERVER=TRUE
-
-# 2. Construir WAR
-mvn clean package
-
-# 3. Copiar a Tomcat en el nodo y ubicacion donde se descomprimio Tomcat
-cp target/activity-1.0.0.war $TOMCAT_HOME/webapps/activity.war
-
-# 4. Iniciar Tomcat
-cd $TOMCAT_HOME/bin
-./startup.sh
-
-# 5. Verificar despliegue, se recomienda renombrar el .war
-# para que al momento de descomprimirse sea mas facil de acceder
-curl http://localhost:8080/activity/api/users
-```
-
-## 🐛 Resolución de Problemas Comunes
-
-### Error: Puerto 8080 ya en uso
-```bash
-# Encontrar proceso usando puerto
-lsof -i :8080   # Linux/Mac
-netstat -ano | findstr :8080  # Windows
-
-# Matar proceso
-kill -9 <PID>   # Linux/Mac
-taskkill /PID <PID> /F  # Windows
-```
-
-## 📊 Métricas de Calidad
-
-| Métrica | Valor | Estado |
-|---------|-------|--------|
-| Cobertura de código | 97% | ✅ Excelente |
-| Pruebas unitarias | 33+ | ✅ Completas |
-| Endpoints API | 20+ | ✅ Documentados |
-| Entidades JPA | 18 | ✅ Implementadas |
-| Repositorios | 18 | ✅ Implementados |
 ---
 
-## 🎯 **Resumen de Comandos Rápidos**
+## Roles y Control de Acceso
+
+| Rol | Acceso |
+|---|---|
+| `ADMIN` | Gestión completa del sistema |
+| `TRAINER` | Crear ejercicios/eventos, ver usuarios asignados, plantillas |
+| `STUDENT` | Rutinas, ejercicios, eventos, inscripciones |
+| `EMPLOYEE` | Igual que STUDENT |
+
+---
+
+## API REST — Endpoints Completos
+
+Todos los endpoints REST están disponibles bajo el prefijo `/api/` y retornan JSON. Están diseñados para ser consumidos por cualquier cliente frontend.
+
+### Autenticación y Usuarios existentes
+| Ruta | Métodos | Descripción |
+|---|---|---|
+| `/api/users` | GET, POST | Listar / crear usuarios |
+| `/api/users/{id}` | GET, PUT | Obtener / actualizar usuario |
+| `/api/users/{id}/roles/{roleId}` | POST, DELETE | Asignar / quitar rol |
+| `/api/roles` | GET, POST | Listar / crear roles |
+| `/api/roles/{id}/permissions/{pid}` | POST, DELETE | Gestionar permisos del rol |
+| `/api/permissions` | GET, POST, PUT, DELETE | CRUD de permisos |
+
+### Nuevos endpoints — API completa
+
+#### 🏋️ Sesiones de Entrenamiento `/api/sessions`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/sessions` | GET | ADMIN | Listar todas |
+| `/api/sessions/{id}` | GET | Auth | Obtener por ID |
+| `/api/sessions/my` | GET | Auth | Mis sesiones |
+| `/api/sessions/my/recent?limit=5` | GET | Auth | Últimas N sesiones |
+| `/api/sessions/my/stats` | GET | Auth | Estadísticas del usuario |
+| `/api/sessions/user/{userId}` | GET | ADMIN/TRAINER | Sesiones de un usuario |
+| `/api/sessions/user/{userId}/range` | GET | ADMIN/TRAINER | Por rango de fechas |
+| `/api/sessions/start?routineId=` | POST | Auth | Iniciar sesión |
+| `/api/sessions/{id}/end` | POST | Auth | Finalizar sesión |
+| `/api/sessions/{id}` | PUT | Auth | Actualizar notas |
+| `/api/sessions/{id}` | DELETE | ADMIN | Eliminar sesión |
+
+#### 📊 Progreso `/api/progress`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/progress/my` | GET | Auth | Mi progreso |
+| `/api/progress/my/stats` | GET | Auth | Estadísticas generales |
+| `/api/progress/my/weekly` | GET | Auth | Desglose semanal por día |
+| `/api/progress/my/range` | GET | Auth | Por rango de fechas |
+| `/api/progress/user/{userId}/stats` | GET | ADMIN/TRAINER | Stats de un usuario |
+| `/api/progress/user/{userId}/weekly` | GET | ADMIN/TRAINER | Weekly de un usuario |
+| `/api/progress/session/{sessionId}` | GET | Auth | Por sesión |
+| `/api/progress` | POST | Auth | Registrar progreso |
+| `/api/progress/{id}` | PUT | Auth | Actualizar registro |
+
+#### 🤝 Asignaciones de Entrenador `/api/assignments`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/assignments` | GET | ADMIN | Listar todas |
+| `/api/assignments/trainer/{trainerId}` | GET | ADMIN/TRAINER | Por entrenador |
+| `/api/assignments/user/{userId}` | GET | ADMIN/TRAINER | Del usuario |
+| `/api/assignments` | POST | ADMIN | Asignar entrenador |
+| `/api/assignments/{id}` | PUT | ADMIN | Actualizar notas |
+| `/api/assignments/{id}` | DELETE | ADMIN | Desasignar |
+| `/api/assignments/check` | GET | ADMIN/TRAINER | Verificar asignación |
+
+#### 💡 Recomendaciones `/api/recommendations`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/recommendations/my` | GET | Auth | Mis recomendaciones |
+| `/api/recommendations/my/unread` | GET | Auth | No leídas |
+| `/api/recommendations/my/unread/count` | GET | Auth | Contador no leídas |
+| `/api/recommendations/user/{userId}` | GET | ADMIN/TRAINER | Del usuario |
+| `/api/recommendations` | POST | ADMIN/TRAINER | Crear recomendación |
+| `/api/recommendations/{id}` | PUT | ADMIN/TRAINER | Actualizar |
+| `/api/recommendations/{id}/read` | POST | Auth | Marcar como leída |
+
+#### 💬 Mensajes `/api/messages`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/messages/inbox` | GET | Auth | Mensajes recibidos |
+| `/api/messages/sent` | GET | Auth | Mensajes enviados |
+| `/api/messages/unread/count` | GET | Auth | Contador no leídos |
+| `/api/messages/conversation/{otherUserId}` | GET | Auth | Conversación completa |
+| `/api/messages/contacts` | GET | Auth | IDs de contactos |
+| `/api/messages/{id}/replies` | GET | Auth | Respuestas de un mensaje |
+| `/api/messages` | POST | Auth | Enviar mensaje |
+| `/api/messages/{id}/reply` | POST | Auth | Responder mensaje |
+| `/api/messages/{id}/read` | POST | Auth | Marcar como leído |
+
+#### 🔔 Notificaciones `/api/notifications`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/notifications/my` | GET | Auth | Mis notificaciones |
+| `/api/notifications/my/unread` | GET | Auth | No leídas |
+| `/api/notifications/my/unread/count` | GET | Auth | Contador |
+| `/api/notifications/my/read-all` | POST | Auth | Marcar todas como leídas |
+| `/api/notifications/{id}/read` | POST | Auth | Marcar una como leída |
+| `/api/notifications` | POST | ADMIN/TRAINER | Enviar a un usuario |
+| `/api/notifications/broadcast` | POST | ADMIN | Enviar a todos |
+
+#### 🏢 Espacios `/api/spaces`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/spaces` | GET | Auth | Listar (filtros: type, activeOnly, openAccess) |
+| `/api/spaces/{id}` | GET | Auth | Por ID |
+| `/api/spaces` | POST | ADMIN | Crear espacio |
+| `/api/spaces/{id}` | PUT | ADMIN | Actualizar |
+| `/api/spaces/{id}` | DELETE | ADMIN | Desactivar |
+
+#### 📄 Reportes `/api/reports`
+| Ruta | Método | Acceso | Descripción |
+|---|---|---|---|
+| `/api/reports/my` | GET | Auth | Mis reportes |
+| `/api/reports/my/since?from=` | GET | Auth | Reportes desde fecha |
+| `/api/reports/user/{userId}` | GET | ADMIN/TRAINER | Reportes de un usuario |
+| `/api/reports/generate` | POST | Auth | Generar reporte (WEEKLY/MONTHLY/EXERCISE/PROGRESS) |
+| `/api/reports/{id}` | DELETE | ADMIN | Eliminar reporte |
+
+---
+
+## Módulos MVC — Vistas Thymeleaf
+
+| Módulo | Rutas | Descripción |
+|---|---|---|
+| **Auth** | `/auth/login`, `/auth/register` | Login split-screen y registro |
+| **Home** | `/home` | Dashboard personalizado por rol con módulos visibles según permisos |
+| **Usuarios** | `/users`, `/users/{id}` | Lista con búsqueda en tiempo real, detalle con asignación de roles |
+| **Roles** | `/roles`, `/roles/create`, `/roles/{id}` | Grid de tarjetas, formulario con selección visual de permisos |
+| **Permisos** | `/permissions`, `/permissions/create`, `/permissions/{id}/edit` | Tabla, formulario con nombre auto-generado |
+| **Ejercicios** | `/exercises`, `/exercises/{id}`, `/exercises/create` | Catálogo con filtros por tipo, formulario unificado, detalle con video |
+| **Rutinas** | `/routines`, `/routines/{id}`, `/routines/create` | Mis rutinas + plantillas adoptables, detalle con agregar/quitar ejercicios |
+| **Eventos** | `/events`, `/events/{id}`, `/events/create` | Grilla con barra de capacidad, inscripción, lista de asistentes |
+
+---
+
+## Servicios — Cobertura Completa
+
+El proyecto implementa **15 servicios** que cubren todos los requerimientos funcionales:
+
+| Servicio | Módulo | Operaciones clave |
+|---|---|---|
+| `AuthServiceImpl` | Autenticación | login, register, logout, isAuthenticated |
+| `UserServiceImpl` | Usuarios | CRUD + asignar/quitar roles, filtrar por rol/estado |
+| `RoleServiceImpl` | Roles | CRUD + gestión de permisos, roles activos |
+| `PermissionServiceImpl` | Permisos | CRUD + filtros por recurso y acción |
+| `ExerciseServiceImpl` | Ejercicios | CRUD + predefinidos, filtro por tipo/creador |
+| `RoutineServiceImpl` | Rutinas | CRUD + agregar ejercicios, adoptar plantillas |
+| `EventServiceImpl` | Eventos | CRUD + inscripción/cancelación con control de cupo |
+| `WorkoutSessionServiceImpl` | Sesiones | Iniciar/finalizar sesiones, historial, conteo |
+| `ProgressServiceImpl` | Progreso | Registrar progreso, estadísticas, desglose semanal por día |
+| `TrainerAssignmentServiceImpl` | Asignaciones | Asignar entrenador con validación de rol, desasignar |
+| `RecommendationServiceImpl` | Recomendaciones | Crear (solo trainers), marcar como leída, conteo no leídas |
+| `MessageServiceImpl` | Mensajes | Enviar, responder, conversaciones, marcar como leído |
+| `NotificationServiceImpl` | Notificaciones | Enviar, broadcast a todos, marcar todas como leídas |
+| `SpaceServiceImpl` | Espacios | CRUD + acceso libre vs. reserva |
+| `ReportServiceImpl` | Reportes | Generar reportes por tipo con título dinámico y fileUrl |
+
+---
+
+## Arquitectura CSS
+
+Los estilos están organizados en **5 archivos CSS externos** ubicados en `src/main/resources/static/css/`. Ningún HTML contiene estilos inline.
+
+| Archivo | Contenido |
+|---|---|
+| `base.css` | Sistema de diseño completo: variables CSS, reset, tipografía, navbar, cards, alerts, buttons (12 variantes), badges, forms, toggles, checkboxes, tables, stats, search bar, filter tabs, avatares, grids responsivos, media queries |
+| `auth.css` | Split-screen hero+form (login), wrapper centrado (register), botón de submit, remember-me row |
+| `home.css` | Greeting hero con gradiente radial, role badges por tipo, section headings, module cards con `--mc-accent` por color, badge `soon` |
+| `features.css` | Tarjetas de ejercicios (con íconos por tipo), detalle de ejercicio, tarjetas de rutinas, exercise items, tarjetas y detalle completo de eventos con barra de capacidad |
+| `admin.css` | Tabla de usuarios, perfil de usuario, role cards, gestión de permisos en roles, preview chip de permiso, action chips |
+
+Cada HTML carga únicamente los CSS que necesita:
+- Login/Register → `base.css` + `auth.css`
+- Home → `base.css` + `home.css`
+- Ejercicios/Rutinas/Eventos → `base.css` + `features.css`
+- Usuarios/Roles/Permisos → `base.css` + `admin.css`
+
+---
+
+## Seguridad con Spring Security
+
+### Configuración (`SecurityConfig.java`)
+
+Dos `SecurityFilterChain` con `@Order`:
+
+1. **Cadena H2** (`@Order(1)`) — acceso libre a `/h2-console/**` solo en desarrollo.
+2. **Cadena principal** (`@Order(2)`) — control de acceso completo:
+
+```java
+.requestMatchers("/admin/**").hasRole("ADMIN")
+.requestMatchers("/trainer/**").hasRole("TRAINER")
+.requestMatchers("/users/**").hasAnyRole("ADMIN", "TRAINER")
+.requestMatchers("/roles/**", "/permissions/**").hasRole("ADMIN")
+.requestMatchers("/api/sessions/**").authenticated()
+.requestMatchers("/api/progress/**").authenticated()
+.requestMatchers("/api/assignments/**").hasAnyRole("ADMIN","TRAINER")
+.requestMatchers("/api/recommendations/**").authenticated()
+.requestMatchers("/api/messages/**").authenticated()
+.requestMatchers("/api/notifications/**").authenticated()
+.requestMatchers("/api/spaces/**").authenticated()
+.requestMatchers("/api/reports/**").authenticated()
+.requestMatchers("/exercises/**", "/routines/**", "/events/**").authenticated()
+```
+
+### Componentes de seguridad
+
+| Componente | Descripción |
+|---|---|
+| `CustomUserDetailsService` | Carga el usuario por email, rechaza usuarios inactivos |
+| `CustomUserDetails` | Expone email, hash, `isEnabled`, y construye authorities combinando roles (`ROLE_X`) y permisos atómicos |
+| `DaoAuthenticationProvider` | Valida credenciales con BCrypt |
+| `BCryptPasswordEncoder(strength=12)` | Encriptación de contraseñas |
+
+---
+
+## Pruebas Unitarias y Cobertura JaCoCo
+
+### Resultado Final JaCoCo
+
+```
+Total: 95% instrucciones | 77% branches
+com.icesi.activity.security: 100% instrucciones | 100% branches  ✅
+com.icesi.activity.service.impl: 95% instrucciones | 77% branches ✅
+```
+
+### Detalle por servicio
+
+| Clase | Instrucciones | Branches |
+|---|---|---|
+| `AuthServiceImpl` | 100% | 100% |
+| `ExerciseServiceImpl` | 100% | 100% |
+| `ReportServiceImpl` | 100% | 100% |
+| `PermissionServiceImpl` | 100% | 100% |
+| `CustomUserDetails` | 100% | n/a |
+| `CustomUserDetailsService` | 100% | 100% |
+| `RoutineServiceImpl` | 100% | 75% |
+| `NotificationServiceImpl` | 95% | 91% |
+| `WorkoutSessionServiceImpl` | 95% | 75% |
+| `ProgressServiceImpl` | 94% | 77% |
+| `MessageServiceImpl` | 93% | 78% |
+| `TrainerAssignmentServiceImpl` | 93% | 66% |
+| `RecommendationServiceImpl` | 93% | 65% |
+| `RoleServiceImpl` | 92% | 75% |
+| `SpaceServiceImpl` | 91% | 77% |
+| `UserServiceImpl` | 91% | 90% |
+| `EventServiceImpl` | 96% | 65% |
+
+### Clases de test (17 archivos, ~250+ pruebas)
+
+| Archivo | Servicio(s) cubierto(s) |
+|---|---|
+| `SecurityLayerTest.java` | `CustomUserDetails`, `CustomUserDetailsService` |
+| `AuthServiceTest.java` | `AuthServiceImpl` |
+| `UserServiceTest.java` + `EdgeCases` + `Integration` + `Coverage` | `UserServiceImpl` |
+| `RoleServiceTest.java` + `EdgeCases` | `RoleServiceImpl` |
+| `PermissionServiceTest.java` | `PermissionServiceImpl` |
+| `ExerciseServiceTest.java` | `ExerciseServiceImpl` |
+| `RoutineServiceTest.java` | `RoutineServiceImpl` |
+| `EventServiceTest.java` | `EventServiceImpl` |
+| `WorkoutSessionServiceTest.java` | `WorkoutSessionServiceImpl` |
+| `ProgressServiceTest.java` | `ProgressServiceImpl` |
+| `TrainerAssignmentRecommendationServiceTests.java` | `TrainerAssignmentServiceImpl`, `RecommendationServiceImpl` |
+| `MessageNotificationServiceTests.java` | `MessageServiceImpl`, `NotificationServiceImpl` |
+| `SpaceReportServiceTests.java` | `SpaceServiceImpl`, `ReportServiceImpl` |
+| `RolePermissionServiceCoverageTest.java` | Gaps de `RoleServiceImpl`, `PermissionServiceImpl`, `RecommendationServiceImpl`, `SpaceServiceImpl` |
+| `UserServiceCoverageTest.java` | Gaps de `UserServiceImpl` |
+| `ActivityApplicationTests.java` | Context load |
+
+### Ejecutar pruebas con reporte JaCoCo
 
 ```bash
-# ============================================
-# COMANDOS ÚTILES PARA EL PROYECTO
-# ============================================
-
-# Compilar y probar
-mvn clean compile          # Compilar
-mvn test                   # Ejecutar pruebas
-mvn package                # Crear JAR/WAR
-
-# Ejecutar
-mvn spring-boot:run        # Desarrollo
-java -jar target/activity-1.0.0.jar  # Producción
-
-# Reporte de cobertura
+# Ejecutar tests y generar reporte de cobertura
 mvn clean test jacoco:report
-open target/site/jacoco/index.html
 
-# Tomcat
-./startup.sh               # Iniciar Tomcat
-./shutdown.sh              # Detener Tomcat
+# El reporte HTML queda en:
+# target/site/jacoco/index.html
+
+# Solo ejecutar tests
+mvn test
+
+# Ejecutar una clase específica
+mvn test -Dtest=EventServiceTest
+```
+### Resultados de Cobertura
+
+
+
+---
+
+## Datos de Prueba (Seed)
+
+El archivo `src/main/resources/data.sql` se carga automáticamente con H2. Incluye 24 permisos, 4 roles, 8 usuarios de prueba, ejercicios, rutinas, sesiones, progreso, eventos, notificaciones y mensajes de ejemplo.
+
+---
+
+## Instalación y Ejecución
+
+### Prerrequisitos
+
+- Java 21 o superior
+- Maven 3.8+
+
+### Ejecución en modo desarrollo
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/Computacion-2/proyecto-final-printline/
+cd activity
+
+# Compilar
+mvn clean compile
+
+# Ejecutar tests con cobertura
+mvn test jacoco:report
+
+# Levantar la aplicación
+mvn spring-boot:run
 ```
 
-Este README.md proporciona toda la documentación necesaria para que cualquier desarrollador pueda instalar, configurar, ejecutar y probar la aplicación ;)
+- **Aplicación:** http://localhost:8080
+- **Consola H2:** http://localhost:8080/h2-console
+   - JDBC URL: `jdbc:h2:mem:testdb` | Usuario: `sa` | Contraseña: *(vacía)*
 
-## **Coleccion para probar endpoints en Postman**
+### Dependencias Maven clave
 
-La colección incluye los controladores para permisos, roles y usuarios.
-
-### Instrucciones para usar
-
-1. **Importar la colección de Postman:**
-
-    * Importa la colección directamente en Postman o arrastra el .json al workspace de Postman.
-
-2. **Configuración:**
-
-    * Asegúrate de tener tu servidor corriendo en `http://localhost:8080`.
-
-3. **EndPoints:**
-
-    * La colección contiene los siguientes controladores y sus respectivos métodos:
-
-```json
-{
-  "info": {
-    "name": "API App Bienestar",
-    "description": "Colección de pruebas para la API de actividad física",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "item": [
-    {
-      "name": "Permission Controller",
-      "item": [
-        {
-          "name": "POST - Create Permission",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"permissionName\": \"CREATE_REPORT\",\n    \"resourceName\": \"REPORT\",\n    \"actionName\": \"CREATE\",\n    \"descriptionText\": \"Permiso para generar reportes PDF\"\n}"
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/permissions",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions"]
-            }
-          }
-        },
-        {
-          "name": "GET - All Permissions",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/permissions",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions"]
-            }
-          }
-        },
-        {
-          "name": "GET - Permission by ID",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/permissions/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions", "1"]
-            }
-          }
-        },
-        {
-          "name": "GET - Permission by Name",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/permissions/name/CREATE_REPORT",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions", "name", "CREATE_REPORT"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Update Permission",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"descriptionText\": \"Permiso actualizado para generar reportes en PDF con gráficos\"\n}"
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/permissions/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions", "1"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Delete Permission",
-          "request": {
-            "method": "DELETE",
-            "url": {
-              "raw": "http://localhost:8080/api/permissions/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "permissions", "1"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Role Controller",
-      "item": [
-        {
-          "name": "POST - Create Role with Permissions",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"name\": \"COORDINATOR\",\n    \"description\": \"Coordinador de actividades deportivas\"\n}"
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/roles?permissionIds=1,2,3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles"],
-              "query": [
-                {
-                  "key": "permissionIds",
-                  "value": "1,2,3"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "GET - All Roles",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/roles",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles"]
-            }
-          }
-        },
-        {
-          "name": "GET - Role by ID",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1"]
-            }
-          }
-        },
-        {
-          "name": "GET - Role by Name",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/name/STUDENT",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "name", "STUDENT"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Update Role",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"description\": \"Estudiante universitario - actualizado con nuevos permisos\"\n}"
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Deactivate Role",
-          "request": {
-            "method": "DELETE",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1"]
-            }
-          }
-        },
-        {
-          "name": "POST - Add Permission to Role",
-          "request": {
-            "method": "POST",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1/permissions/5",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1", "permissions", "5"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Remove Permission from Role",
-          "request": {
-            "method": "DELETE",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1/permissions/5",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1", "permissions", "5"]
-            }
-          }
-        },
-        {
-          "name": "GET - Get Role Permissions",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "http://localhost:8080/api/roles/1/permissions",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "roles", "1", "permissions"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "User Controller",
-      "item": [
-        {
-          "name": "PUT - Update User",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"name\": \"Juan Carlos Estudiante Actualizado\",\n    \"profilePicture\": \"https://storage.icesi.edu.co/profiles/juan-2025.jpg\"\n}"
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/users/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "8080",
-              "path": [ "api", "users", "1"]
-            }
-          }
-        }
-      ]
-    }
-  ]
-}
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.thymeleaf.extras</groupId>
+    <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+</dependency>
+<dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <scope>runtime</scope>
+</dependency>
 ```
 
-### Recomendaciones
+---
 
-* **Prueba las rutas**: Usa Postman para probar cada uno de los endpoints de la colección.
-* **Asegúrate de que el servidor esté en ejecución**: Antes de hacer las peticiones, verifica que el servidor esté disponible en `localhost:8080`.
+## Despliegue en Apache Tomcat
+
+### 1. Empaquetar como WAR
+
+El proyecto incluye `ServletInitializer.java` que extiende `SpringBootServletInitializer`, lo que permite desplegar como `.war` en cualquier servidor de aplicaciones compatible con Jakarta EE.
+
+```bash
+# Generar el archivo WAR
+mvn clean package -DskipTests
+
+# El archivo generado estará en:
+# target/activity-0.0.1-SNAPSHOT.war
+```
+
+### 2. Configurar `pom.xml`
+
+Asegúrate de tener `<packaging>war</packaging>` y el starter de Tomcat marcado como `provided`:
+
+```xml
+<packaging>war</packaging>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-tomcat</artifactId>
+    <scope>provided</scope>
+</dependency>
+```
+
+### 3. Desplegar en Apache Tomcat
+
+```bash
+# Copiar el WAR al directorio webapps de Tomcat
+cp target/activity-0.0.1-SNAPSHOT.war $TOMCAT_HOME/webapps/icesi-activa.war
+
+# Iniciar Tomcat
+$TOMCAT_HOME/bin/startup.sh        # Linux/Mac
+$TOMCAT_HOME\bin\startup.bat       # Windows
+```
+
+La aplicación estará disponible en:
+```
+http://localhost:8080/icesi-activa
+```
+
+### 4. Acceso en IAsLab
+
+En el entorno del laboratorio IAsLab de la Universidad Icesi, la aplicación fue desplegada en el servidor Apache Tomcat del laboratorio. Ver la demostración completa en el video de YouTube indicado al inicio de este documento.
+
+---
+
+## Usuarios de Prueba
+
+Contraseña para todos: **`password123`**
+
+| Email | Rol | Acceso |
+|---|---|---|
+| `admin@icesi.edu.co` | ADMIN | Panel completo |
+| `entrenador@icesi.edu.co` | TRAINER | Ejercicios, rutinas, eventos, usuarios |
+| `estudiante@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `empleado@icesi.edu.co` | EMPLOYEE | Igual que STUDENT |
+| `pedro@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `laura@icesi.edu.co` | EMPLOYEE | Rutinas, ejercicios, eventos |
+| `andres@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `sofia@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+
+---
+
+## Requerimientos Cubiertos
+
+### Implementados ✅
+
+| RF | Descripción | Capa |
+|---|---|---|
+| RF1 | Login con cuenta institucional, Spring Security + BCrypt | MVC + Security |
+| RF2 | Crear y editar rutinas, elegir ejercicios predefinidos o personalizados | MVC + API |
+| RF3 | Base de datos de ejercicios con tipo, descripción, duración, dificultad y video | MVC + API |
+| RF4 | Registrar progreso diario/semanal (reps, tiempo, esfuerzo) | API REST |
+| RF5 | Entrenadores visualizan rutinas y progreso de usuarios asignados | API REST |
+| RF6 | Entrenadores generan recomendaciones personalizadas | API REST |
+| RF7 | Entrenadores suben rutinas prediseñadas (plantillas adoptables) | MVC + API |
+| RF8 | Sección de eventos y espacios con inscripción y control de cupo | MVC + API |
+| RF9 | Panel administrativo: gestión de entrenadores, ejercicios y eventos | MVC + API |
+| RF12 | Control de acceso por rol (ADMIN, TRAINER, STUDENT, EMPLOYEE) | Spring Security |
+| RF13 | Interfaz responsiva con CSS modular y dark theme | Thymeleaf + CSS |
+
+### Con servicio y API implementados, pendiente de vistas ⚙️
+
+| RF | Descripción |
+|---|---|
+| RF10 | Historial de actividades — API disponible en `/api/progress/my` y `/api/sessions/my` |
+| RF11 | Estadísticas de rendimiento — API disponible en `/api/progress/my/stats` y `/api/progress/my/weekly` |
+| RF14 | Descarga de reportes PDF — API disponible en `/api/reports/generate`, vista pendiente |
+
+### Pendientes de vista / WebSocket
+
+| RF | Descripción |
+|---|---|
+| RF15 | Notificaciones en tiempo real (WebSockets) — servicio y broadcast implementados |
+| RF16 | Mensajes instantáneos entrenador-usuario — servicio y API completos, WebSocket pendiente |
+
+---
+
+## Créditos
+
+Desarrollado en el marco del curso de Desarrollo de Software de la **Universidad Icesi** — Cali, Colombia.
+
+Proyecto: Plataforma de Actividad Física Universitaria — **Icesi Activa**
