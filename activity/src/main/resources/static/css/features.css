@@ -1,0 +1,204 @@
+/* ═══════════════════════════════════════════════════════
+   exercises.css  |  Icesi Activa
+═══════════════════════════════════════════════════════ */
+
+/* ── EXERCISE GRID ──────────────────────────────────── */
+.ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .2s, transform .15s;
+}
+.ex-card:hover { border-color: rgba(74,222,128,.3); transform: translateY(-2px); }
+
+.ex-card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 1rem;
+}
+
+.ex-type-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+}
+.icon-cardio    { background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.2); }
+.icon-fuerza    { background: rgba(251,191,36,.1);  border: 1px solid rgba(251,191,36,.2); }
+.icon-movilidad { background: rgba(34,211,238,.1);  border: 1px solid rgba(34,211,238,.2); }
+.icon-default   { background: rgba(74,222,128,.1);  border: 1px solid rgba(74,222,128,.2); }
+
+.predefined-star { color: var(--warn); font-size: .85rem; }
+
+.ex-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+.ex-desc { font-size: .82rem; color: var(--muted); line-height: 1.55; flex: 1; margin-bottom: 1rem; }
+.ex-meta { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.ex-actions { display: flex; gap: .4rem; margin-top: auto; }
+
+/* ── EXERCISE DETAIL ────────────────────────────────── */
+.ex-detail-header {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 1.5rem;
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+}
+.ex-type-icon-lg {
+    width: 80px; height: 80px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; flex-shrink: 0;
+}
+.ex-detail-info h1 { font-size: 1.85rem; margin-bottom: .5rem; }
+.ex-detail-info .creator { color: var(--muted); font-size: .9rem; }
+.ex-meta-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem; }
+.ex-actions-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+
+.video-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    color: var(--accent2);
+    padding: .6rem 1.1rem;
+    background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.25);
+    border-radius: 8px; transition: .2s;
+}
+.video-link:hover { background: rgba(34,211,238,.15); }
+
+/* ═══════════════════════════════════════════════════════
+   routines.css  |  Icesi Activa
+═══════════════════════════════════════════════════════ */
+
+/* ── ROUTINE CARD ───────────────────────────────────── */
+.r-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    display: flex; flex-direction: column; transition: .2s;
+}
+.r-card:hover { border-color: rgba(74,222,128,.25); }
+.r-card.template { border-color: rgba(167,139,250,.2); }
+.r-card.template:hover { border-color: rgba(167,139,250,.5); }
+
+.r-card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: .85rem;
+}
+.r-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.icon-user { background: rgba(74,222,128,.1);  border: 1px solid rgba(74,222,128,.2); }
+.icon-tmpl { background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.2); }
+
+.r-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .3rem; }
+.r-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; flex: 1; margin-bottom: .85rem; }
+.r-meta { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .85rem; }
+.r-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: auto; }
+
+/* ── ROUTINE DETAIL ─────────────────────────────────── */
+.r-header {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem;
+    margin-bottom: 1.75rem; display: flex; gap: 1.5rem; flex-wrap: wrap;
+}
+.r-icon-lg {
+    width: 72px; height: 72px; border-radius: 14px;
+    background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.2);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0;
+}
+.r-title { font-size: 1.75rem; }
+.r-desc-text { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
+.r-meta-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .85rem; }
+.r-actions-top { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+
+/* exercise items in routine */
+.ex-item {
+    display: flex; align-items: flex-start; gap: .75rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: .85rem 1rem; margin-bottom: .6rem;
+}
+.ex-item:last-child { margin-bottom: 0; }
+.ex-order {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; color: var(--accent); flex-shrink: 0;
+}
+.ex-info-name { font-weight: 600; font-size: .9rem; }
+.ex-info-meta { font-size: .75rem; color: var(--muted); margin-top: .2rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.empty-ex { text-align: center; padding: 1.5rem; color: var(--muted); font-size: .875rem; }
+
+/* ═══════════════════════════════════════════════════════
+   events.css  |  Icesi Activa
+═══════════════════════════════════════════════════════ */
+
+/* ── EVENT CARD ─────────────────────────────────────── */
+.ev-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column; transition: .2s;
+}
+.ev-card:hover { border-color: rgba(34,211,238,.3); transform: translateY(-2px); }
+.ev-card.registered { border-color: rgba(74,222,128,.3); }
+
+.ev-card-img {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #161920, #1e2230);
+}
+.ev-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+.ev-type-row  { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.ev-name      { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+.ev-desc      { font-size: .82rem; color: var(--muted); line-height: 1.5; flex: 1; margin-bottom: .9rem; }
+.ev-meta      { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .9rem; }
+.ev-meta-item { font-size: .78rem; color: var(--muted); display: flex; align-items: center; gap: .3rem; }
+.ev-meta-item strong { color: var(--text); }
+.ev-footer    { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: auto; }
+
+/* ── MY EVENTS BANNER ───────────────────────────────── */
+.my-events-section {
+    background: var(--card); border: 1px solid rgba(74,222,128,.2);
+    border-radius: var(--radius); padding: 1.25rem; margin-bottom: 2rem;
+}
+.my-events-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; margin-bottom: .85rem; color: var(--accent); }
+.my-ev-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+.my-ev-chip {
+    background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25);
+    border-radius: 8px; padding: .4rem .85rem; font-size: .8rem; color: var(--text); transition: .2s;
+}
+.my-ev-chip:hover { background: rgba(74,222,128,.15); }
+
+/* ── EVENT DETAIL HERO ──────────────────────────────── */
+.ev-hero {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2.25rem; margin-bottom: 1.75rem;
+    background-image: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(34,211,238,.06) 0%, transparent 70%);
+}
+.ev-hero-top   { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.ev-icon       { width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.2); }
+.ev-title      { font-size: 2rem; margin-bottom: .4rem; }
+.ev-desc-full  { color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 680px; }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+
+/* action card for register/cancel */
+.action-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem;
+}
+.action-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 1rem; }
+.registered-banner {
+    background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.3);
+    border-radius: 10px; padding: 1rem 1.25rem; font-size: .9rem; color: #86efac; margin-bottom: 1rem;
+}
+.action-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+
+/* attendees */
+.attendees-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.attendees-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;
+}
+.att-item { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid rgba(42,47,63,.5); }
+.att-item:last-child { border-bottom: none; }
+.att-name { font-size: .875rem; font-weight: 500; }
+.att-date { font-size: .75rem; color: var(--muted); }
+.cancelled-label { font-size: .72rem; color: var(--danger); margin-left: auto; }

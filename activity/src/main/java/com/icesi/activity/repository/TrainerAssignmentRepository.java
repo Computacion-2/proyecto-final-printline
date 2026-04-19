@@ -17,4 +17,6 @@ public interface TrainerAssignmentRepository extends JpaRepository<TrainerAssign
     Optional<TrainerAssignment> findByUserIdAndIsActiveTrue(Long userId);
 
     List<TrainerAssignment> findByTrainerIdAndIsActiveTrue(Long trainerId);
+
+    boolean existsByTrainerIdAndUserIdAndIsActiveTrue(Long trainerId, Long userId);
 }

@@ -14,4 +14,8 @@ public interface RecommendationRepository extends JpaRepository<Recommendation, 
     List<Recommendation> findByTrainerIdOrderByRecommendationDateDesc(Long trainerId);
 
     List<Recommendation> findByUserIdAndReadFlagFalse(Long userId);
+
+    long countByUserIdAndReadFlagFalse(Long userId);
+
+    List<Recommendation> findByRecommendationType(String type);
 }

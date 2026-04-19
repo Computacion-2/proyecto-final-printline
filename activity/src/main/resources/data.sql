@@ -90,15 +90,15 @@ WHERE r.name = 'ADMIN';
 -- En produccion se usara BCrypt para passwords
 -- Password para todos: "password123"
 INSERT INTO users (email, password_hash, name, registration_date, active) VALUES
-                                                                              ('estudiante@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Juan Estudiante', CURRENT_TIMESTAMP(), 1),
-                                                                              ('empleado@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Maria Empleada', CURRENT_TIMESTAMP(), 1),
-                                                                              ('entrenador@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Carlos Entrenador', CURRENT_TIMESTAMP(), 1),
-                                                                              ('admin@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Ana Administradora', CURRENT_TIMESTAMP(), 1);
+                                                                              ('estudiante@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Juan Estudiante', CURRENT_TIMESTAMP(), 1),
+                                                                              ('empleado@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Maria Empleada', CURRENT_TIMESTAMP(), 1),
+                                                                              ('entrenador@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Carlos Entrenador', CURRENT_TIMESTAMP(), 1),
+                                                                              ('admin@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Ana Administradora', CURRENT_TIMESTAMP(), 1);
 INSERT INTO users (email, password_hash, name, registration_date, active) VALUES
-                                                                              ('pedro@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Pedro Martínez', CURRENT_TIMESTAMP(), 1),
-                                                                              ('laura@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Laura Gómez', CURRENT_TIMESTAMP(), 1),
-                                                                              ('andres@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Andrés Rodríguez', CURRENT_TIMESTAMP(), 1),
-                                                                              ('sofia@icesi.edu.co', '$2a$12$LE5wWF2zJKLfE98E4KgJPO.buVfS0xHlSg2F2ciQMnk5kdgEBx506', 'Sofía Fernández', CURRENT_TIMESTAMP(), 1);
+                                                                              ('pedro@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Pedro Martínez', CURRENT_TIMESTAMP(), 1),
+                                                                              ('laura@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Laura Gómez', CURRENT_TIMESTAMP(), 1),
+                                                                              ('andres@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Andrés Rodríguez', CURRENT_TIMESTAMP(), 1),
+                                                                              ('sofia@icesi.edu.co', '$2a$12$a7018Z4O5CWQUanVpR/69uNBnWG2gu9VTB9D8RkmH83FEeaTbDhgW', 'Sofía Fernández', CURRENT_TIMESTAMP(), 1);
 
 
 -- ============================================
