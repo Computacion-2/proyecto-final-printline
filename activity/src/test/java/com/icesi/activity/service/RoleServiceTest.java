@@ -198,25 +198,32 @@ class RoleServiceTest {
     @DisplayName("Obtener permisos de un rol")
     void getPermissionsByRole_Success() {
         // Given
-        RolePermission rp1 = new RolePermission();
-        rp1.setPermission(permission1);
+        Long roleId = 1L;
 
-        RolePermission rp2 = new RolePermission();
-        rp2.setPermission(permission2);
+        // Crear permisos de prueba
+        SystemPermission permission1 = new SystemPermission();
+        permission1.setId(1L);
+        permission1.setPermissionName("TEST_PERMISSION_1");
 
-        role.setRolePermissions(Arrays.asList(rp1, rp2));
+        SystemPermission permission2 = new SystemPermission();
+        permission2.setId(2L);
+        permission2.setPermissionName("TEST_PERMISSION_2");
 
-        when(roleRepository.findById(1L)).thenReturn(Optional.of(role));
+        List<SystemPermission> expectedPermissions = List.of(permission1, permission2);
+
+        // Mockear el repositorio que realmente usa el servicio
+        when(rolePermissionRepository.findPermissionsByRoleId(roleId))
+                .thenReturn(expectedPermissions);
 
         // When
-        List<SystemPermission> permissions = roleService.getPermissionsByRole(1L);
+        List<SystemPermission> permissions = roleService.getPermissionsByRole(roleId);
 
         // Then
         assertThat(permissions).hasSize(2);
         assertThat(permissions).extracting(SystemPermission::getPermissionName)
                 .containsExactly("TEST_PERMISSION_1", "TEST_PERMISSION_2");
 
-        verify(roleRepository).findById(1L);
+        verify(rolePermissionRepository).findPermissionsByRoleId(roleId);
     }
 
     // ============================================
@@ -318,12 +325,24 @@ class RoleServiceTest {
     @DisplayName("Remover permiso de rol exitosamente")
     void removePermissionFromRole_Success() {
         // Given
-        doNothing().when(rolePermissionRepository).deleteById(any());
+        Long roleId = 1L;
+        Long permissionId = 1L;
+        RolePermission.RolePermissionId id = new RolePermission.RolePermissionId(roleId, permissionId);
+
+        // Mockear que la asignación que existe inicialmente
+        when(rolePermissionRepository.existsById(id))
+                .thenReturn(true)
+                .thenReturn(false);
+
+        doNothing().when(rolePermissionRepository).deleteById(id);
+        doNothing().when(rolePermissionRepository).flush();
 
         // When
-        roleService.removePermissionFromRole(1L, 1L);
+        roleService.removePermissionFromRole(roleId, permissionId);
 
         // Then
-        verify(rolePermissionRepository).deleteById(any(RolePermission.RolePermissionId.class));
+        verify(rolePermissionRepository, atLeast(2)).existsById(id);
+        verify(rolePermissionRepository).deleteById(id);
+        verify(rolePermissionRepository, atLeast(1)).flush();
     }
 }

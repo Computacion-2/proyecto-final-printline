@@ -54,17 +54,18 @@ class RoleServiceEdgeCasesTest {
     }
 
     @Test
-    @DisplayName("Obtener permisos de rol inexistente - lanza excepción")
-    void getPermissionsByRole_NonExistingRole_ThrowsException() {
+    @DisplayName("Obtener permisos de rol inexistente - retorna lista vacía")
+    void getPermissionsByRole_NonExistingRole_ReturnsEmptyList() {
         // Given
-        when(roleRepository.findById(99L)).thenReturn(Optional.empty());
+        when(rolePermissionRepository.findPermissionsByRoleId(99L)).thenReturn(List.of());
 
-        // When/Then
-        assertThatThrownBy(() -> roleService.getPermissionsByRole(99L))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessage("Rol no encontrado");
+        // When
+        List<SystemPermission> result = roleService.getPermissionsByRole(99L);
 
-        verify(roleRepository).findById(99L);
+        // Then
+        assertThat(result).isEmpty();
+        verify(rolePermissionRepository).findPermissionsByRoleId(99L);
+        verify(roleRepository, never()).findById(99L);
     }
 
     @Test
@@ -97,16 +98,20 @@ class RoleServiceEdgeCasesTest {
     }
 
     @Test
-    @DisplayName("Remover permiso de rol - sin excepciones aunque no exista")
-    void removePermissionFromRole_NonExisting_DoesNothing() {
+    @DisplayName("Remover permiso de rol inexistente - lanza excepción")
+    void removePermissionFromRole_NonExisting_ThrowsException() {
         // Given
-        doNothing().when(rolePermissionRepository).deleteById(any());
+        // Simular que la asignación NO existe en la base de datos
+        when(rolePermissionRepository.existsById(any())).thenReturn(false);
 
-        // When
-        roleService.removePermissionFromRole(1L, 99L);
+        // When/Then
+        assertThatThrownBy(() -> roleService.removePermissionFromRole(1L, 99L))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessage("La asignación de permiso no existe");
 
-        // Then
-        verify(rolePermissionRepository).deleteById(any());
+        // Verificar que NO se intentó eliminar
+        verify(rolePermissionRepository, never()).deleteById(any());
+        verify(rolePermissionRepository, never()).deleteByRoleIdAndPermissionId(any(), any());
     }
 
     @Test
