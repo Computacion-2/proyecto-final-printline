@@ -770,7 +770,11 @@ mvn test -Dtest=EventServiceTest
 ```
 ### Resultados de Cobertura
 
+<img width="1085" height="158" alt="tests" src="https://github.com/user-attachments/assets/d0b9527b-1db7-44bc-bc6a-f0ae7a213c68" />
 
+<img width="1089" height="395" alt="serviceTests" src="https://github.com/user-attachments/assets/990d3633-ed44-46c4-ae56-9d4fd507abe5" />
+
+<img width="1095" height="137" alt="securityTests" src="https://github.com/user-attachments/assets/0287682d-e4bd-4e82-aa52-3b9ba44fe7dd" />
 
 ---
 
