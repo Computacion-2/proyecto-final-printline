@@ -22,7 +22,7 @@ El video cubre:
 
 ##  Detalles de Despliegue en Apache Tomcat
 
-Aqui dettallo el empaquetado, transferencia y despliegue de la aplicación en un servidor con Apache Tomcat 10.
+Aqui detallo el empaquetado, transferencia y despliegue de la aplicación en un servidor con Apache Tomcat 10.
 
 ---
 
