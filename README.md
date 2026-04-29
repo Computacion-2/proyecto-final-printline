@@ -20,6 +20,157 @@ El video cubre:
 - Demostración de flujos principales: login, rutinas, ejercicios y eventos
 - Acceso con distintos roles
 
+##  Detalles de Despliegue en Apache Tomcat
+
+Aqui detallo el empaquetado, transferencia y despliegue de la aplicación en un servidor con Apache Tomcat 10.
+
+---
+
+## 📦 1. Empaquetado de la aplicación
+
+Se genera el archivo `.war` desde Maven:
+
+```bash
+mvn clean package
+````
+
+El artefacto resultante se encuentra en:
+
+```bash
+target/activity-0.0.1-SNAPSHOT.war
+```
+
+---
+
+## 📤 2. Transferencia al servidor (SSH)
+
+El archivo se transfiere al servidor mediante `scp`:
+
+```bash
+scp target/activity-0.0.1-SNAPSHOT.war computacion2@192.168.131.38:/home/computacion2/apache-tomcat-10.1.54/webapps/activity.war
+```
+
+---
+
+## 🗂️ 3. Despliegue automático en Tomcat
+
+Tomcat 10 detecta el archivo `.war` automáticamente y realiza:
+
+* Descompresión del archivo
+* Creación del contexto `/activity`
+* Inicialización de Spring Boot dentro del contenedor
+
+### 📁 Estructura generada:
+
+```bash
+webapps/
+ ├── activity.war
+ └── activity/
+      ├── WEB-INF/
+      ├── META-INF/
+      └── clases compiladas
+```
+
+---
+
+## ▶️ 4. Inicio del servidor
+
+Tomcat se inicia con:
+
+```bash
+cd apache-tomcat-10.1.54/bin
+./startup.sh
+```
+
+---
+
+## 🌐 5. Acceso a la aplicación
+
+La aplicación queda disponible en:
+
+```text
+http://192.168.131.38:8080/activity
+```
+
+### Endpoint de login:
+
+```text
+http://192.168.131.38:8080/activity/auth/login
+```
+---
+
+## Usuarios de Prueba
+
+Contraseña para todos: **`password123`**
+
+| Email | Rol | Acceso |
+|---|---|---|
+| `admin@icesi.edu.co` | ADMIN | Panel completo |
+| `entrenador@icesi.edu.co` | TRAINER | Ejercicios, rutinas, eventos, usuarios |
+| `estudiante@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `empleado@icesi.edu.co` | EMPLOYEE | Igual que STUDENT |
+| `pedro@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `laura@icesi.edu.co` | EMPLOYEE | Rutinas, ejercicios, eventos |
+| `andres@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+| `sofia@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
+
+---
+
+## ⚠️ Troubleshooting básico
+
+### ❌ 1. La aplicación no responde (404 o no carga)
+
+Verifica que Tomcat esté corriendo:
+
+```bash
+ps aux | grep java
+```
+
+o revisa el puerto:
+
+```bash
+netstat -tlnp | grep 8080
+```
+
+---
+
+### ❌ 2. Tomcat no está iniciado
+
+Inicia el servidor:
+
+```bash
+cd apache-tomcat-10.1.54/bin
+./startup.sh
+```
+
+---
+
+### ❌ 3. El WAR no se despliega
+
+Revisa logs de Tomcat:
+
+```bash
+tail -f ../logs/catalina.out
+```
+
+Busca errores de Spring Boot o despliegue.
+
+---
+
+### ❌ 4. El contexto /activity no existe
+
+Verifica que el archivo esté en:
+
+```bash
+webapps/activity.war
+```
+
+y que Tomcat haya creado la carpeta:
+
+```bash
+webapps/activity/
+```
+
 ---
 
 ## 📋 Tabla de Contenidos
@@ -38,7 +189,6 @@ El video cubre:
 - [Pruebas Unitarias y Cobertura JaCoCo](#pruebas-unitarias-y-cobertura-jacoco)
 - [Datos de Prueba (Seed)](#datos-de-prueba-seed)
 - [Instalación y Ejecución](#instalación-y-ejecución)
-- [Despliegue en Apache Tomcat](#despliegue-en-apache-tomcat)
 - [Usuarios de Prueba](#usuarios-de-prueba)
 - [Requerimientos Cubiertos](#requerimientos-cubiertos)
 
@@ -770,7 +920,11 @@ mvn test -Dtest=EventServiceTest
 ```
 ### Resultados de Cobertura
 
+<img width="1085" height="158" alt="tests" src="https://github.com/user-attachments/assets/d0b9527b-1db7-44bc-bc6a-f0ae7a213c68" />
 
+<img width="1089" height="395" alt="serviceTests" src="https://github.com/user-attachments/assets/990d3633-ed44-46c4-ae56-9d4fd507abe5" />
+
+<img width="1095" height="137" alt="securityTests" src="https://github.com/user-attachments/assets/0287682d-e4bd-4e82-aa52-3b9ba44fe7dd" />
 
 ---
 
@@ -837,73 +991,6 @@ mvn spring-boot:run
     <scope>runtime</scope>
 </dependency>
 ```
-
----
-
-## Despliegue en Apache Tomcat
-
-### 1. Empaquetar como WAR
-
-El proyecto incluye `ServletInitializer.java` que extiende `SpringBootServletInitializer`, lo que permite desplegar como `.war` en cualquier servidor de aplicaciones compatible con Jakarta EE.
-
-```bash
-# Generar el archivo WAR
-mvn clean package -DskipTests
-
-# El archivo generado estará en:
-# target/activity-0.0.1-SNAPSHOT.war
-```
-
-### 2. Configurar `pom.xml`
-
-Asegúrate de tener `<packaging>war</packaging>` y el starter de Tomcat marcado como `provided`:
-
-```xml
-<packaging>war</packaging>
-
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-tomcat</artifactId>
-    <scope>provided</scope>
-</dependency>
-```
-
-### 3. Desplegar en Apache Tomcat
-
-```bash
-# Copiar el WAR al directorio webapps de Tomcat
-cp target/activity-0.0.1-SNAPSHOT.war $TOMCAT_HOME/webapps/icesi-activa.war
-
-# Iniciar Tomcat
-$TOMCAT_HOME/bin/startup.sh        # Linux/Mac
-$TOMCAT_HOME\bin\startup.bat       # Windows
-```
-
-La aplicación estará disponible en:
-```
-http://localhost:8080/icesi-activa
-```
-
-### 4. Acceso en IAsLab
-
-En el entorno del laboratorio IAsLab de la Universidad Icesi, la aplicación fue desplegada en el servidor Apache Tomcat del laboratorio. Ver la demostración completa en el video de YouTube indicado al inicio de este documento.
-
----
-
-## Usuarios de Prueba
-
-Contraseña para todos: **`password123`**
-
-| Email | Rol | Acceso |
-|---|---|---|
-| `admin@icesi.edu.co` | ADMIN | Panel completo |
-| `entrenador@icesi.edu.co` | TRAINER | Ejercicios, rutinas, eventos, usuarios |
-| `estudiante@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
-| `empleado@icesi.edu.co` | EMPLOYEE | Igual que STUDENT |
-| `pedro@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
-| `laura@icesi.edu.co` | EMPLOYEE | Rutinas, ejercicios, eventos |
-| `andres@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
-| `sofia@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
 
 ---
 
