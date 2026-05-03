@@ -1,5 +1,6 @@
 package com.icesi.activity.security.jwt;
 
+import com.icesi.activity.security.CustomUserDetails;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
@@ -16,6 +17,18 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Utility class for JWT generation, validation and claims extraction.
+ *
+ * Token payload (claims) includes:
+ *   - sub:         user email (standard)
+ *   - id:          user database ID
+ *   - name:        user display name
+ *   - roles:       list of "ROLE_X" strings (for @PreAuthorize hasRole checks)
+ *   - permissions: list of atomic permission names (e.g. CREATE_ROUTINE)
+ *   - iat:         issued-at timestamp  (standard)
+ *   - exp:         expiration timestamp (standard)
+ */
 @Component
 public class JwtUtils {
 
@@ -24,45 +37,51 @@ public class JwtUtils {
     @Value("${app.jwt.secret}")
     private String jwtSecret;
 
-    @Value("${app.jwt.expiration}")
+    @Value("${app.jwt.expiration:86400000}")
     private long jwtExpirationMs;
 
-    private SecretKey key;
+    private SecretKey signingKey;
 
     @PostConstruct
     public void init() {
-        this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        this.signingKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(Authentication authentication) {
-        com.icesi.activity.security.CustomUserDetails userDetails =
-                (com.icesi.activity.security.CustomUserDetails) authentication.getPrincipal();
+    // ── GENERATION ────────────────────────────────────────────────────────────
 
-        List<String> roles = userDetails.getAuthorities().stream()
+    /**
+     * Builds a signed JWT from an already-authenticated principal.
+     * Roles and permissions are taken from Spring Security authorities.
+     */
+    public String generateToken(Authentication authentication) {
+        CustomUserDetails principal = (CustomUserDetails) authentication.getPrincipal();
+
+        List<String> roles = principal.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .filter(a -> a.startsWith("ROLE_"))
                 .collect(Collectors.toList());
 
+        List<String> permissions = principal.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .filter(a -> !a.startsWith("ROLE_"))
+                .collect(Collectors.toList());
+
+        Date now = new Date();
+        Date expiration = new Date(now.getTime() + jwtExpirationMs);
+
         return Jwts.builder()
-                .subject(userDetails.getUsername())
-                .claim("id",    userDetails.getId())
-                .claim("name",  userDetails.getName())
-                .claim("roles", roles)
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-                .signWith(key)
+                .subject(principal.getUsername())        // email
+                .claim("id",          principal.getId())
+                .claim("name",        principal.getName())
+                .claim("roles",       roles)
+                .claim("permissions", permissions)
+                .issuedAt(now)
+                .expiration(expiration)
+                .signWith(signingKey)
                 .compact();
     }
 
-    public String generateTokenFromEmail(String email) {
-        return Jwts.builder()
-                .subject(email)
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-                .signWith(key)
-                .compact();
-    }
-
+    // ── EXTRACTION ────────────────────────────────────────────────────────────
 
     public String getEmailFromToken(String token) {
         return parseClaims(token).getSubject();
@@ -73,14 +92,37 @@ public class JwtUtils {
         return id != null ? Long.valueOf(id.toString()) : null;
     }
 
-    // Suprime advertencias de conversión de tipos inseguros
-    // Java no puede garantizar que List<?> sea List<String>
+    public String getNameFromToken(String token) {
+        return (String) parseClaims(token).get("name");
+    }
+
     @SuppressWarnings("unchecked")
     public List<String> getRolesFromToken(String token) {
         Object roles = parseClaims(token).get("roles");
         if (roles instanceof List<?> list) return (List<String>) list;
         return List.of();
     }
+
+    @SuppressWarnings("unchecked")
+    public List<String> getPermissionsFromToken(String token) {
+        Object perms = parseClaims(token).get("permissions");
+        if (perms instanceof List<?> list) return (List<String>) list;
+        return List.of();
+    }
+
+    public Date getIssuedAt(String token) {
+        return parseClaims(token).getIssuedAt();
+    }
+
+    public Date getExpiration(String token) {
+        return parseClaims(token).getExpiration();
+    }
+
+    public boolean isTokenExpired(String token) {
+        return getExpiration(token).before(new Date());
+    }
+
+    // ── VALIDATION ────────────────────────────────────────────────────────────
 
     public boolean validateToken(String token) {
         try {
@@ -100,9 +142,11 @@ public class JwtUtils {
         return false;
     }
 
+    // ── PRIVATE ───────────────────────────────────────────────────────────────
+
     private Claims parseClaims(String token) {
         return Jwts.parser()
-                .verifyWith(key)
+                .verifyWith(signingKey)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

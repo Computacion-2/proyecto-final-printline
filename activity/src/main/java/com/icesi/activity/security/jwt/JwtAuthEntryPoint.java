@@ -19,7 +19,7 @@ Content-Type: application/json
 package com.icesi.activity.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.icesi.activity.dto.ApiErrorDto;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
@@ -28,12 +28,24 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
+/**
+ * Returns a 401 JSON error body when a protected /api/** endpoint
+ * is accessed without a valid JWT.
+ * Uses a plain Map to avoid DTO dependency issues.
+ */
 @Component
 public class JwtAuthEntryPoint implements AuthenticationEntryPoint {
 
-    private final ObjectMapper objectMapper = new ObjectMapper()
-            .findAndRegisterModules(); // supports Java 8 date/time
+    private final ObjectMapper objectMapper;
+
+    public JwtAuthEntryPoint() {
+        this.objectMapper = new ObjectMapper();
+        this.objectMapper.registerModule(new JavaTimeModule());
+    }
 
     @Override
     public void commence(HttpServletRequest request,
@@ -43,11 +55,13 @@ public class JwtAuthEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
-        ApiErrorDto error = new ApiErrorDto(
-                401, "Unauthorized",
-                "Acceso denegado: token JWT inválido, expirado o ausente",
-                request.getRequestURI()
-        );
-        objectMapper.writeValue(response.getOutputStream(), error);
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("status",    401);
+        body.put("error",     "Unauthorized");
+        body.put("message",   "Acceso denegado: token JWT inválido, expirado o ausente");
+        body.put("path",      request.getRequestURI());
+        body.put("timestamp", LocalDateTime.now().toString());
+
+        objectMapper.writeValue(response.getOutputStream(), body);
     }
 }

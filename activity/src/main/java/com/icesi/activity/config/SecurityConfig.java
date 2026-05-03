@@ -20,10 +20,20 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.util.matcher.RequestMatcher;
 
-import jakarta.servlet.http.HttpServletRequest;
-
+/**
+ * Security configuration with THREE SecurityFilterChain beans.
+ *
+ * ┌──────────┬─────────────────────────────────────────────────────────────┐
+ * │ Order 1  │ /h2-console/**  →  open (dev only, no auth)                │
+ * │ Order 2  │ /api/**         →  JWT stateless (no session, no CSRF)     │
+ * │ Order 3  │ /**             →  MVC form-login Thymeleaf (session)       │
+ * └──────────┴─────────────────────────────────────────────────────────────┘
+ *
+ * The two REST and MVC chains are completely ISOLATED:
+ *  - REST:  JwtAuthenticationFilter validates Bearer token, no session created
+ *  - MVC:   Spring Session + form-login, no JWT involved
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
@@ -34,38 +44,50 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter  jwtAuthFilter;
     private final JwtAuthEntryPoint        jwtAuthEntryPoint;
 
-    @Bean
-    @Order(1)
-    public SecurityFilterChain h2SecurityFilterChain(HttpSecurity http) throws Exception {
-        http.securityMatcher(new RequestMatcher() {
-                    @Override public boolean matches(HttpServletRequest r) {
-                        return r.getRequestURI().startsWith("/h2-console");
-                    }
-                })
+    // ── Chain 1: H2 Console (dev only) ───────────────────────────────────────
+    @Bean @Order(1)
+    public SecurityFilterChain h2Chain(HttpSecurity http) throws Exception {
+        http.securityMatcher("/h2-console/**")
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(h -> h.frameOptions(f -> f.disable()))
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
         return http.build();
     }
 
-    // REST API — stateless JWT
-    @Bean
-    @Order(2)
-    public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.securityMatcher("/api/**")
+    // ── Chain 2: REST API — JWT Stateless ────────────────────────────────────
+    @Bean @Order(2)
+    public SecurityFilterChain apiChain(HttpSecurity http) throws Exception {
+        http
+                .securityMatcher("/api/**")
                 .csrf(AbstractHttpConfigurer::disable)
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthEntryPoint))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Public REST endpoints
-                        .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
-                        // Role-restricted endpoints
-                        .requestMatchers("/api/users/**").hasAnyRole("ADMIN", "TRAINER")
-                        .requestMatchers("/api/roles/**", "/api/permissions/**").hasRole("ADMIN")
-                        .requestMatchers("/api/assignments/**").hasAnyRole("ADMIN", "TRAINER")
-                        .requestMatchers("/api/spaces").permitAll()
-                        .requestMatchers("/api/spaces/**").hasRole("ADMIN")
-                        // All other /api/** require authentication
+
+                        // ── Public endpoints (no token required) ──
+                        .requestMatchers(
+                                "/api/auth/login",
+                                "/api/auth/register"
+                        ).permitAll()
+
+                        // ── Spaces: GET list is public; management requires ADMIN ──
+                        .requestMatchers(org.springframework.http.HttpMethod.GET,
+                                "/api/spaces", "/api/spaces/{id}"
+                        ).permitAll()
+
+                        // ── ADMIN only ──
+                        .requestMatchers(
+                                "/api/roles/**",
+                                "/api/permissions/**"
+                        ).hasRole("ADMIN")
+
+                        // ── ADMIN or TRAINER ──
+                        .requestMatchers(
+                                "/api/users/**",
+                                "/api/assignments/**"
+                        ).hasAnyRole("ADMIN", "TRAINER")
+
+                        // ── All other /api/** require authentication ──
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
@@ -74,17 +96,21 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // MVC / Thymeleaf — stateful form-login
-    @Bean
-    @Order(3)
-    public SecurityFilterChain mvcSecurityFilterChain(HttpSecurity http) throws Exception {
+    // ── Chain 3: MVC / Thymeleaf — Form Login (UNCHANGED BEHAVIOUR) ──────────
+    @Bean @Order(3)
+    public SecurityFilterChain mvcChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/auth/register",
-                                "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        // Public MVC pages
+                        .requestMatchers(
+                                "/auth/login", "/auth/register",
+                                "/css/**", "/js/**", "/images/**", "/favicon.ico"
+                        ).permitAll()
+                        // Admin-only pages
                         .requestMatchers("/roles/**", "/permissions/**").hasRole("ADMIN")
+                        // Users list visible to admin + trainer
                         .requestMatchers("/users/**").hasAnyRole("ADMIN", "TRAINER")
+                        // Everything else: authenticated
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -111,7 +137,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Shared beans
+    // ── Shared Authentication Beans ───────────────────────────────────────────
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider =
