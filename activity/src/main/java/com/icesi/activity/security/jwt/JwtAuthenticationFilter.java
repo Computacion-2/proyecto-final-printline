@@ -1,5 +1,6 @@
 package com.icesi.activity.security.jwt;
 
+import com.icesi.activity.security.CustomUserDetailsService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,30 +9,34 @@ import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
- * JWT Authentication Filter.
+ * JWT filter — runs only for /api/** requests.
  *
- * Runs ONLY for /api/** requests (MVC Thymeleaf paths skip it via shouldNotFilter).
+ * ═══════════════════════════════════════════════════════════════════
+ * ROOT CAUSE FIX:
+ *   The previous version stored the email (String) as principal:
+ *       auth = new UPAT(email, null, authorities)  ← WRONG
  *
- * Flow:
- *  1. Extract "Bearer <token>" from Authorization header.
- *  2. Validate signature + expiration.
- *  3. Build authorities directly from token claims (stateless, meaning no DB call).
- *     → roles    → granted as-is (e.g. "ROLE_ADMIN")
- *     → permissions → granted as-is (e.g. "CREATE_ROUTINE")
- *  4. Set UsernamePasswordAuthenticationToken in SecurityContextHolder.
+ *   Every REST controller does:
+ *       CustomUserDetails ud = (CustomUserDetails) auth.getPrincipal()
+ *       ud.getId() ...
+ *
+ *   Casting String → CustomUserDetails throws ClassCastException,
+ *   which Spring translates to HTTP 400 Bad Request.
+ *
+ *   Fix: load the full CustomUserDetails from DB via userDetailsService,
+ *   then pass it as the principal:
+ *       auth = new UPAT(userDetails, null, userDetails.getAuthorities())
+ * ═══════════════════════════════════════════════════════════════════
  */
 @Component
 @RequiredArgsConstructor
@@ -39,64 +44,49 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private static final Logger log = LoggerFactory.getLogger(JwtAuthenticationFilter.class);
 
-    private final JwtUtils jwtUtils;
+    private final JwtUtils                 jwtUtils;
+    private final CustomUserDetailsService userDetailsService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
-                                    FilterChain filterChain)
+                                    FilterChain chain)
             throws ServletException, IOException {
 
         try {
-            String token = extractBearerToken(request);
+            String token = extractBearer(request);
 
             if (StringUtils.hasText(token) && jwtUtils.validateToken(token)) {
 
-                // Build authorities from claims (stateless — no DB round-trip)
-                List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-
-                jwtUtils.getRolesFromToken(token).stream()
-                        .map(SimpleGrantedAuthority::new)
-                        .forEach(authorities::add);
-
-                jwtUtils.getPermissionsFromToken(token).stream()
-                        .map(SimpleGrantedAuthority::new)
-                        .forEach(authorities::add);
-
                 String email = jwtUtils.getEmailFromToken(token);
 
-                UsernamePasswordAuthenticationToken auth =
-                        new UsernamePasswordAuthenticationToken(email, null, authorities);
-                auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 
+                UsernamePasswordAuthenticationToken auth =
+                        new UsernamePasswordAuthenticationToken(
+                                userDetails,                    // ← CustomUserDetails principal
+                                null,
+                                userDetails.getAuthorities());
+
+                auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
+
         } catch (Exception e) {
-            log.error("Error procesando autenticación JWT: {}", e.getMessage());
+            log.error("Error autenticación JWT [{}]: {}", request.getRequestURI(), e.getMessage());
         }
 
-        filterChain.doFilter(request, response);
+        chain.doFilter(request, response);
     }
 
-    /**
-     * Extracts the raw JWT from the Authorization header.
-     * Expects: "Authorization: Bearer <token>"
-     */
-    private String extractBearerToken(HttpServletRequest request) {
-        String headerAuth = request.getHeader("Authorization");
-        if (StringUtils.hasText(headerAuth) && headerAuth.startsWith("Bearer ")) {
-            return headerAuth.substring(7);
-        }
-        return null;
+    private String extractBearer(HttpServletRequest req) {
+        String h = req.getHeader("Authorization");
+        return (StringUtils.hasText(h) && h.startsWith("Bearer ")) ? h.substring(7) : null;
     }
 
-    /**
-     * This filter only applies to /api/** requests.
-     * MVC / Thymeleaf routes use Spring Session (form login) instead.
-     */
+    /** Skip this filter for MVC/Thymeleaf routes — they use Spring Session */
     @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return !path.startsWith("/api/");
+    protected boolean shouldNotFilter(HttpServletRequest req) {
+        return !req.getRequestURI().startsWith("/api/");
     }
 }
