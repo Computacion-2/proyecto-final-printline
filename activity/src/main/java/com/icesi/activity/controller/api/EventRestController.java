@@ -63,14 +63,22 @@ public class EventRestController {
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<EventResponseDto> update(@PathVariable Long id,
                                                    @RequestBody EventUpdateDto dto) {
-        Event patch = new Event();
-        patch.setEventName(dto.getEventName()); patch.setEventDesc(dto.getEventDesc());
-        patch.setEventType(dto.getEventType()); patch.setEventDate(dto.getEventDate());
-        patch.setDurationMinutes(dto.getDurationMinutes());
-        patch.setMaxCapacity(dto.getMaxCapacity()); patch.setEventStatus(dto.getEventStatus());
-        patch.setRequiresRegistration(dto.getRequiresRegistration());
-        patch.setImageUrl(dto.getImageUrl()); patch.setPriceAmount(dto.getPriceAmount());
-        return ResponseEntity.ok(eventMapper.toDto(eventService.update(id, patch)));
+        // Fetch existing to preserve non-nullable fields
+        Event existing = eventService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Evento con id " + id + " no encontrado"));
+
+        if (dto.getEventName()          != null) existing.setEventName(dto.getEventName());
+        if (dto.getEventDesc()          != null) existing.setEventDesc(dto.getEventDesc());
+        if (dto.getEventType()          != null) existing.setEventType(dto.getEventType());
+        if (dto.getEventDate()          != null) existing.setEventDate(dto.getEventDate());
+        if (dto.getDurationMinutes()    != null) existing.setDurationMinutes(dto.getDurationMinutes());
+        if (dto.getMaxCapacity()        != null) existing.setMaxCapacity(dto.getMaxCapacity());
+        if (dto.getEventStatus()        != null) existing.setEventStatus(dto.getEventStatus());
+        if (dto.getRequiresRegistration() != null) existing.setRequiresRegistration(dto.getRequiresRegistration());
+        if (dto.getImageUrl()           != null) existing.setImageUrl(dto.getImageUrl());
+        if (dto.getPriceAmount()        != null) existing.setPriceAmount(dto.getPriceAmount());
+
+        return ResponseEntity.ok(eventMapper.toDto(eventService.update(id, existing)));
     }
 
     @DeleteMapping("/{id}")

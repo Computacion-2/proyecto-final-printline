@@ -28,33 +28,27 @@ public class RoleServiceImpl implements IRoleService {
     @Override
     @Transactional
     public Role createRole(Role role, List<Long> permissionIds) {
-        // Validar que tenga al menos un permiso (EVITAR ROLES SIN PERMISOS)
         if (permissionIds == null || permissionIds.isEmpty()) {
             throw new RuntimeException("El rol debe tener al menos un permiso");
         }
-
-        // Verificar que el nombre no exista
         if (roleRepository.findByName(role.getName()).isPresent()) {
             throw new RuntimeException("Ya existe un rol con el nombre: " + role.getName());
         }
-
-        // Guardar rol
         role.setActive(true);
         Role savedRole = roleRepository.save(role);
 
-        // Asignar permisos
         for (Long permissionId : permissionIds) {
             SystemPermission permission = permissionRepository.findById(permissionId)
                     .orElseThrow(() -> new RuntimeException("Permiso no encontrado: " + permissionId));
-
-            RolePermission rolePermission = new RolePermission();
-            rolePermission.setId(new RolePermission.RolePermissionId(savedRole.getId(), permission.getId()));
-            rolePermission.setRole(savedRole);
-            rolePermission.setPermission(permission);
-            rolePermissionRepository.save(rolePermission);
+            RolePermission rp = new RolePermission();
+            rp.setId(new RolePermission.RolePermissionId(savedRole.getId(), permission.getId()));
+            rp.setRole(savedRole);
+            rp.setPermission(permission);
+            rolePermissionRepository.save(rp);
         }
 
-        return savedRole;
+        return roleRepository.findById(savedRole.getId())
+                .orElseThrow(() -> new RuntimeException("Rol no encontrado tras creación"));
     }
 
     @Override

@@ -68,14 +68,19 @@ public class RoutineRestController {
     @PutMapping("/{id}")
     public ResponseEntity<RoutineResponseDto> update(@PathVariable Long id,
                                                      @RequestBody RoutineUpdateDto dto) {
-        Routine patch = new Routine();
-        patch.setRoutineName(dto.getRoutineName());
-        patch.setRoutineDesc(dto.getRoutineDesc());
-        patch.setWeeklyFrequency(dto.getWeeklyFrequency());
-        patch.setStartDate(dto.getStartDate());
-        patch.setEndDate(dto.getEndDate());
-        patch.setIsTemplate(dto.getIsTemplate());
-        return ResponseEntity.ok(routineMapper.toDto(routineService.update(id, patch)));
+        // Fetch existing routine to preserve non-nullable fields
+        Routine existing = routineService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Rutina con id " + id + " no encontrada"));
+
+        // Only update fields that came in the request
+        if (dto.getRoutineName()     != null) existing.setRoutineName(dto.getRoutineName());
+        if (dto.getRoutineDesc()     != null) existing.setRoutineDesc(dto.getRoutineDesc());
+        if (dto.getWeeklyFrequency() != null) existing.setWeeklyFrequency(dto.getWeeklyFrequency());
+        if (dto.getStartDate()       != null) existing.setStartDate(dto.getStartDate());
+        if (dto.getEndDate()         != null) existing.setEndDate(dto.getEndDate());
+        if (dto.getIsTemplate()      != null) existing.setIsTemplate(dto.getIsTemplate());
+
+        return ResponseEntity.ok(routineMapper.toDto(routineService.update(id, existing)));
     }
 
     @DeleteMapping("/{id}")
