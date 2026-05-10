@@ -85,6 +85,6 @@ Automatizar y optimizar las pruebas.
 
 ---
 
-# Documentación de API (+5% Extra)
+# Documentación de API
 
 - Generar la documentación usando la librería Swagger para todos los métodos de cada controlador REST.

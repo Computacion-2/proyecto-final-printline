@@ -16,9 +16,6 @@
     <a class="nav-brand" th:href="@{/home}">🏋️&nbsp;<span>Icesi Activa</span></a>
     <div class="nav-links">
         <a th:href="@{/home}" class="active">Inicio</a>
-        <a th:href="@{/exercises}">Ejercicios</a>
-        <a th:href="@{/routines}">Rutinas</a>
-        <a th:href="@{/events}">Eventos</a>
         <a th:href="@{/users}"       sec:authorize="hasAnyRole('ADMIN','TRAINER')">Usuarios</a>
         <a th:href="@{/roles}"       sec:authorize="hasRole('ADMIN')">Roles</a>
         <a th:href="@{/permissions}" sec:authorize="hasRole('ADMIN')">Permisos</a>
@@ -90,15 +87,15 @@
                 <div class="module-desc">Consulta los perfiles de los usuarios que tienes a cargo.</div>
                 <div class="module-tag">Ver usuarios</div>
             </a>
-            <a th:href="@{/routines}" class="module-card mc-orange">
+            <a href="#" class="module-card mc-orange disabled">
                 <div class="module-icon icon-orange">📋</div>
-                <div class="module-title">Rutinas Prediseñadas</div>
+                <div class="module-title">Rutinas Prediseñadas <span class="soon">Próx.</span></div>
                 <div class="module-desc">Sube y gestiona plantillas de rutinas para tus usuarios.</div>
                 <div class="module-tag">Rutinas · Plantillas</div>
             </a>
-            <a th:href="@{/exercises}" class="module-card mc-green">
+            <a href="#" class="module-card mc-green disabled">
                 <div class="module-icon icon-green">🏋️</div>
-                <div class="module-title">Ejercicios</div>
+                <div class="module-title">Ejercicios <span class="soon">Próx.</span></div>
                 <div class="module-desc">Crea y edita el catálogo de ejercicios de la plataforma.</div>
                 <div class="module-tag">Ejercicios</div>
             </a>
@@ -115,21 +112,21 @@
     <div sec:authorize="hasAnyRole('STUDENT','EMPLOYEE')">
         <div class="dash-section">🎯 Mi espacio de entrenamiento</div>
         <div class="grid-auto-lg">
-            <a th:href="@{/routines}" class="module-card mc-green">
+            <a href="#" class="module-card mc-green disabled">
                 <div class="module-icon icon-green">📋</div>
-                <div class="module-title">Mis Rutinas</div>
+                <div class="module-title">Mis Rutinas <span class="soon">Próx.</span></div>
                 <div class="module-desc">Crea, edita y consulta tus rutinas de entrenamiento.</div>
                 <div class="module-tag">Rutinas · Ejercicios</div>
             </a>
-            <a th:href="@{/exercises}" class="module-card mc-cyan">
+            <a href="#" class="module-card mc-cyan disabled">
                 <div class="module-icon icon-cyan">🏋️</div>
-                <div class="module-title">Catálogo de Ejercicios</div>
+                <div class="module-title">Catálogo de Ejercicios <span class="soon">Próx.</span></div>
                 <div class="module-desc">Explora todos los ejercicios disponibles en la plataforma.</div>
                 <div class="module-tag">Ejercicios</div>
             </a>
-            <a th:href="@{/events}" class="module-card mc-yellow">
+            <a href="#" class="module-card mc-yellow disabled">
                 <div class="module-icon icon-yellow">📅</div>
-                <div class="module-title">Eventos y Espacios</div>
+                <div class="module-title">Eventos y Espacios <span class="soon">Próx.</span></div>
                 <div class="module-desc">Consulta horarios del gimnasio, clases de yoga, torneos y más.</div>
                 <div class="module-tag">Eventos</div>
             </a>
@@ -145,15 +142,15 @@
     <!-- ALL ROLES -->
     <div class="dash-section">🌐 Recursos para todos</div>
     <div class="grid-auto-lg">
-        <a th:href="@{/exercises}" class="module-card mc-green">
+        <a href="#" class="module-card mc-green disabled">
             <div class="module-icon icon-green">🏋️</div>
-            <div class="module-title">Catálogo de Ejercicios</div>
+            <div class="module-title">Catálogo de Ejercicios <span class="soon">Próx.</span></div>
             <div class="module-desc">Cardio, fuerza, movilidad y más con videos demostrativos.</div>
             <div class="module-tag">Cardio · Fuerza · Movilidad</div>
         </a>
-        <a th:href="@{/events}" class="module-card mc-yellow">
+        <a href="#" class="module-card mc-yellow disabled">
             <div class="module-icon icon-yellow">📅</div>
-            <div class="module-title">Eventos y Espacios</div>
+            <div class="module-title">Eventos y Espacios <span class="soon">Próx.</span></div>
             <div class="module-desc">Mantente al día con todos los eventos y espacios disponibles.</div>
             <div class="module-tag">Eventos · Notificaciones</div>
         </a>
