@@ -16,7 +16,13 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Rutinas", description = "Rutinas de entrenamiento personales y plantillas prediseñadas")
 @RestController
 @RequestMapping("/api/routines")
 @RequiredArgsConstructor
@@ -26,18 +32,21 @@ public class RoutineRestController {
     private final IExerciseService exerciseService;
     private final RoutineMapper    routineMapper;
 
+    @Operation(summary = "Mis rutinas activas", description = "Devuelve las rutinas del usuario autenticado.")
     @GetMapping
     public ResponseEntity<List<RoutineResponseDto>> getMine(Authentication auth) {
         Long uid = ((CustomUserDetails) auth.getPrincipal()).getId();
         return ResponseEntity.ok(routineMapper.toDtoList(routineService.findActiveByOwner(uid)));
     }
 
+    @Operation(summary = "Listar todas las rutinas", description = "Solo ADMIN y TRAINER.")
     @GetMapping("/all")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<RoutineResponseDto>> getAll() {
         return ResponseEntity.ok(routineMapper.toDtoList(routineService.findAll()));
     }
 
+    @Operation(summary = "Obtener rutina por ID")
     @GetMapping("/{id}")
     public ResponseEntity<RoutineResponseDto> getById(@PathVariable Long id) {
         Routine r = routineService.findById(id)
@@ -45,17 +54,20 @@ public class RoutineRestController {
         return ResponseEntity.ok(routineMapper.toDto(r));
     }
 
+    @Operation(summary = "Listar plantillas de rutinas prediseñadas")
     @GetMapping("/templates")
     public ResponseEntity<List<RoutineResponseDto>> getTemplates() {
         return ResponseEntity.ok(routineMapper.toDtoList(routineService.findTemplates()));
     }
 
+    @Operation(summary = "Listar rutinas de un usuario específico")
     @GetMapping("/user/{userId}")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<RoutineResponseDto>> getByUser(@PathVariable Long userId) {
         return ResponseEntity.ok(routineMapper.toDtoList(routineService.findByOwner(userId)));
     }
 
+    @Operation(summary = "Crear rutina")
     @PostMapping
     public ResponseEntity<RoutineResponseDto> create(@Valid @RequestBody RoutineCreateDto dto,
                                                      Authentication auth) {
@@ -65,6 +77,7 @@ public class RoutineRestController {
         return ResponseEntity.status(HttpStatus.CREATED).body(routineMapper.toDto(saved));
     }
 
+    @Operation(summary = "Actualizar rutina")
     @PutMapping("/{id}")
     public ResponseEntity<RoutineResponseDto> update(@PathVariable Long id,
                                                      @RequestBody RoutineUpdateDto dto) {
@@ -83,12 +96,14 @@ public class RoutineRestController {
         return ResponseEntity.ok(routineMapper.toDto(routineService.update(id, existing)));
     }
 
+    @Operation(summary = "Eliminar rutina")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         routineService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "Obtener ejercicios de una rutina")
     @GetMapping("/{id}/details")
     public ResponseEntity<List<RoutineDetailDto>> getDetails(@PathVariable Long id) {
         return ResponseEntity.ok(
@@ -96,6 +111,7 @@ public class RoutineRestController {
                         .map(routineMapper::detailToDto).toList());
     }
 
+    @Operation(summary = "Añadir ejercicio a rutina")
     @PostMapping("/{id}/exercises")
     public ResponseEntity<RoutineResponseDto> addExercise(@PathVariable Long id,
                                                           @Valid @RequestBody RoutineDetailCreateDto dto) {
@@ -114,6 +130,7 @@ public class RoutineRestController {
         return ResponseEntity.ok(routineMapper.toDto(updated));
     }
 
+    @Operation(summary = "Quitar ejercicio de rutina")
     @DeleteMapping("/{routineId}/exercises/{detailId}")
     public ResponseEntity<Void> removeExercise(@PathVariable Long routineId,
                                                @PathVariable Long detailId) {
@@ -121,6 +138,7 @@ public class RoutineRestController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "Adoptar plantilla como rutina propia")
     @PostMapping("/{templateId}/adopt")
     public ResponseEntity<RoutineResponseDto> adopt(@PathVariable Long templateId,
                                                     Authentication auth) {

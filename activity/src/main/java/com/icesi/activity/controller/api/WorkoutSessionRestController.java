@@ -17,7 +17,13 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Sesiones", description = "Sesiones de entrenamiento — inicio, fin y estadísticas")
 @RestController
 @RequestMapping("/api/sessions")
 @RequiredArgsConstructor
@@ -27,6 +33,7 @@ public class WorkoutSessionRestController {
     private final WorkoutSessionMapper   mapper;
 
     /** GET /api/sessions — ADMIN only: all sessions */
+    @Operation(summary = "Listar todas las sesiones", description = "Solo ADMIN.")
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<WorkoutSessionResponseDto>> getAll() {
@@ -34,6 +41,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/{id} */
+    @Operation(summary = "Obtener sesión por ID")
     @GetMapping("/{id}")
     public ResponseEntity<WorkoutSessionResponseDto> getById(@PathVariable Long id) {
         WorkoutSession s = sessionService.findById(id)
@@ -42,6 +50,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/my */
+    @Operation(summary = "Mis sesiones de entrenamiento")
     @GetMapping("/my")
     public ResponseEntity<List<WorkoutSessionResponseDto>> getMine(Authentication auth) {
         Long uid = ((CustomUserDetails) auth.getPrincipal()).getId();
@@ -49,6 +58,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/my/recent?limit=5 */
+    @Operation(summary = "Mis sesiones recientes", description = "Parámetro ?limit=N (default 5).")
     @GetMapping("/my/recent")
     public ResponseEntity<List<WorkoutSessionResponseDto>> getRecent(
             Authentication auth,
@@ -58,6 +68,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/my/stats */
+    @Operation(summary = "Estadísticas de mis sesiones")
     @GetMapping("/my/stats")
     public ResponseEntity<Map<String, Object>> getMyStats(Authentication auth) {
         Long uid = ((CustomUserDetails) auth.getPrincipal()).getId();
@@ -65,6 +76,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/user/{userId} — ADMIN / TRAINER */
+    @Operation(summary = "Sesiones de un usuario específico")
     @GetMapping("/user/{userId}")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<WorkoutSessionResponseDto>> getByUser(@PathVariable Long userId) {
@@ -72,6 +84,7 @@ public class WorkoutSessionRestController {
     }
 
     /** GET /api/sessions/user/{userId}/range?from=&to= */
+    @Operation(summary = "Sesiones de usuario en rango de fechas", description = "Parámetros ?from=YYYY-MM-DD&to=YYYY-MM-DD.")
     @GetMapping("/user/{userId}/range")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<WorkoutSessionResponseDto>> getByUserRange(
@@ -82,6 +95,7 @@ public class WorkoutSessionRestController {
     }
 
     /** POST /api/sessions/start */
+    @Operation(summary = "Iniciar sesión de entrenamiento")
     @PostMapping("/start")
     public ResponseEntity<WorkoutSessionResponseDto> start(
             @RequestBody(required = false) WorkoutSessionCreateDto dto,
@@ -93,12 +107,14 @@ public class WorkoutSessionRestController {
     }
 
     /** POST /api/sessions/{id}/end */
+    @Operation(summary = "Finalizar sesión de entrenamiento")
     @PostMapping("/{id}/end")
     public ResponseEntity<WorkoutSessionResponseDto> end(@PathVariable Long id) {
         return ResponseEntity.ok(mapper.toDto(sessionService.endSession(id)));
     }
 
     /** PUT /api/sessions/{id} */
+    @Operation(summary = "Actualizar notas de sesión")
     @PutMapping("/{id}")
     public ResponseEntity<WorkoutSessionResponseDto> update(
             @PathVariable Long id,
@@ -109,6 +125,7 @@ public class WorkoutSessionRestController {
     }
 
     /** DELETE /api/sessions/{id} */
+    @Operation(summary = "Eliminar sesión", description = "Solo ADMIN.")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
