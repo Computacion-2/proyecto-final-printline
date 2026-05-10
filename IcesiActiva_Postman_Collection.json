@@ -6,1005 +6,2759 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl",          "value": "http://localhost:8080" },
-    { "key": "adminToken",       "value": "" },
-    { "key": "trainerToken",     "value": "" },
-    { "key": "studentToken",     "value": "" },
-    { "key": "lauraToken",       "value": "" },
-    { "key": "adminEmail",       "value": "admin@icesi.edu.co" },
-    { "key": "trainerEmail",     "value": "entrenador@icesi.edu.co" },
-    { "key": "studentEmail",     "value": "estudiante@icesi.edu.co" },
-    { "key": "lauraEmail",       "value": "laura@icesi.edu.co" },
-    { "key": "password",         "value": "password123" },
-    { "key": "adminUserId",      "value": "" },
-    { "key": "trainerUserId",    "value": "" },
-    { "key": "studentUserId",    "value": "" },
-    { "key": "lauraUserId",      "value": "" },
-    { "key": "firstPermId",      "value": "" },
-    { "key": "createdPermId",    "value": "" },
-    { "key": "createdRoleId",    "value": "" },
-    { "key": "createdUserId",    "value": "" },
-    { "key": "createdSpaceId",   "value": "" },
-    { "key": "createdExerciseId","value": "" },
-    { "key": "firstExerciseId",  "value": "" },
-    { "key": "createdRoutineId", "value": "" },
-    { "key": "createdEventId",   "value": "" },
-    { "key": "createdSessionId", "value": "" },
-    { "key": "createdProgressId","value": "" },
-    { "key": "createdAssignId",  "value": "" },
-    { "key": "createdRecommId",  "value": "" },
-    { "key": "createdMessageId", "value": "" },
-    { "key": "createdNotifId",   "value": "" },
-    { "key": "createdReportId",  "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "trainerToken",
+      "value": ""
+    },
+    {
+      "key": "studentToken",
+      "value": ""
+    },
+    {
+      "key": "lauraToken",
+      "value": ""
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@icesi.edu.co"
+    },
+    {
+      "key": "trainerEmail",
+      "value": "entrenador@icesi.edu.co"
+    },
+    {
+      "key": "studentEmail",
+      "value": "estudiante@icesi.edu.co"
+    },
+    {
+      "key": "lauraEmail",
+      "value": "laura@icesi.edu.co"
+    },
+    {
+      "key": "password",
+      "value": "password123"
+    },
+    {
+      "key": "adminUserId",
+      "value": ""
+    },
+    {
+      "key": "trainerUserId",
+      "value": ""
+    },
+    {
+      "key": "studentUserId",
+      "value": ""
+    },
+    {
+      "key": "lauraUserId",
+      "value": ""
+    },
+    {
+      "key": "firstPermId",
+      "value": ""
+    },
+    {
+      "key": "createdPermId",
+      "value": ""
+    },
+    {
+      "key": "createdRoleId",
+      "value": ""
+    },
+    {
+      "key": "createdUserId",
+      "value": ""
+    },
+    {
+      "key": "createdSpaceId",
+      "value": ""
+    },
+    {
+      "key": "createdExerciseId",
+      "value": ""
+    },
+    {
+      "key": "firstExerciseId",
+      "value": ""
+    },
+    {
+      "key": "createdRoutineId",
+      "value": ""
+    },
+    {
+      "key": "createdEventId",
+      "value": ""
+    },
+    {
+      "key": "createdSessionId",
+      "value": ""
+    },
+    {
+      "key": "createdProgressId",
+      "value": ""
+    },
+    {
+      "key": "createdAssignId",
+      "value": ""
+    },
+    {
+      "key": "createdRecommId",
+      "value": ""
+    },
+    {
+      "key": "createdMessageId",
+      "value": ""
+    },
+    {
+      "key": "createdNotifId",
+      "value": ""
+    },
+    {
+      "key": "createdReportId",
+      "value": ""
+    }
   ],
   "item": [
-
     {
       "name": "01 - AUTH",
       "item": [
         {
           "name": "Login ADMIN",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.test('Has token', () => pm.expect(j.token).to.be.a('string'));",
-            "pm.test('Type Bearer', () => pm.expect(j.type).to.eql('Bearer'));",
-            "pm.test('Has ROLE_ADMIN', () => pm.expect(j.roles).to.include('ROLE_ADMIN'));",
-            "pm.collectionVariables.set('adminToken', j.token);",
-            "pm.collectionVariables.set('adminUserId', String(j.id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"{{adminEmail}}\",\"password\":\"{{password}}\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Has token', () => pm.expect(j.token).to.be.a('string'));",
+                  "pm.test('Type Bearer', () => pm.expect(j.type).to.eql('Bearer'));",
+                  "pm.test('Has ROLE_ADMIN', () => pm.expect(j.roles).to.include('ROLE_ADMIN'));",
+                  "pm.collectionVariables.set('adminToken', j.token);",
+                  "pm.collectionVariables.set('adminUserId', String(j.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{password}}\"}"
+            }
+          }
         },
         {
           "name": "Login TRAINER",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('trainerToken', j.token);",
-            "pm.collectionVariables.set('trainerUserId', String(j.id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"{{trainerEmail}}\",\"password\":\"{{password}}\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('trainerToken', j.token);",
+                  "pm.collectionVariables.set('trainerUserId', String(j.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{trainerEmail}}\",\"password\":\"{{password}}\"}"
+            }
+          }
         },
         {
           "name": "Login STUDENT",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('studentToken', j.token);",
-            "pm.collectionVariables.set('studentUserId', String(j.id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"{{studentEmail}}\",\"password\":\"{{password}}\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('studentToken', j.token);",
+                  "pm.collectionVariables.set('studentUserId', String(j.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{studentEmail}}\",\"password\":\"{{password}}\"}"
+            }
+          }
         },
         {
           "name": "Login LAURA (employee sin trainer asignado)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('lauraToken', j.token);",
-            "pm.collectionVariables.set('lauraUserId', String(j.id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"{{lauraEmail}}\",\"password\":\"{{password}}\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('lauraToken', j.token);",
+                  "pm.collectionVariables.set('lauraUserId', String(j.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{lauraEmail}}\",\"password\":\"{{password}}\"}"
+            }
+          }
         },
         {
           "name": "GET /api/auth/me",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.test('Email matches admin', () => pm.expect(j.email).to.eql(pm.collectionVariables.get('adminEmail')));",
-            "pm.test('Has roles array', () => pm.expect(j.roles).to.be.an('array'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Email matches admin', () => pm.expect(j.email).to.eql(pm.collectionVariables.get('adminEmail')));",
+                  "pm.test('Has roles array', () => pm.expect(j.roles).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/auth/register — nuevo usuario",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.test('Has token', () => pm.expect(pm.response.json().token).to.be.a('string'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/register",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"test.register@icesi.edu.co\",\"password\":\"pass1234\",\"name\":\"Test Register\",\"roleName\":\"STUDENT\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Has token', () => pm.expect(pm.response.json().token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test.register@icesi.edu.co\",\"password\":\"pass1234\",\"name\":\"Test Register\",\"roleName\":\"STUDENT\"}"
+            }
+          }
         },
         {
           "name": "Login credenciales inválidas — espera 401",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 401', () => pm.expect([401,403]).to.include(pm.response.code));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login",
-            "header": [{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"admin@icesi.edu.co\",\"password\":\"wrong\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', () => pm.expect([401,403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@icesi.edu.co\",\"password\":\"wrong\"}"
+            }
+          }
         },
         {
           "name": "Acceso sin token — espera 401",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 401', () => pm.response.to.have.status(401));",
-            "pm.test('Has message', () => pm.expect(pm.response.json().message).to.be.a('string'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/users" }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Has message', () => pm.expect(pm.response.json().message).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
         }
       ]
     },
-
     {
       "name": "02 - PERMISSIONS",
       "item": [
         {
           "name": "GET /api/permissions — list (guarda firstPermId)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const arr = pm.response.json();",
-            "pm.test('Is array with items', () => pm.expect(arr.length).to.be.above(0));",
-            "pm.collectionVariables.set('firstPermId', String(arr[0].id));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/permissions",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const arr = pm.response.json();",
+                  "pm.test('Is array with items', () => pm.expect(arr.length).to.be.above(0));",
+                  "pm.collectionVariables.set('firstPermId', String(arr[0].id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/permissions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/permissions — create",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdPermId', String(j.id));",
-            "pm.test('Name matches', () => pm.expect(j.permissionName).to.eql('TEST_READ'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/permissions",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"permissionName\":\"TEST_READ\",\"resourceName\":\"TEST\",\"actionName\":\"READ\",\"descriptionText\":\"Permiso de prueba\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdPermId', String(j.id));",
+                  "pm.test('Name matches', () => pm.expect(j.permissionName).to.eql('TEST_READ'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/permissions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"permissionName\":\"TEST_READ\",\"resourceName\":\"TEST\",\"actionName\":\"READ\",\"descriptionText\":\"Permiso de prueba\"}"
+            }
+          }
         },
         {
           "name": "GET /api/permissions/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdPermId')));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdPermId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/permissions/{id} — update",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Description updated', () => pm.expect(pm.response.json().descriptionText).to.eql('Descripción actualizada'));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"permissionName\":\"TEST_READ\",\"resourceName\":\"TEST\",\"actionName\":\"READ\",\"descriptionText\":\"Descripción actualizada\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Description updated', () => pm.expect(pm.response.json().descriptionText).to.eql('Descripción actualizada'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"permissionName\":\"TEST_READ\",\"resourceName\":\"TEST\",\"actionName\":\"READ\",\"descriptionText\":\"Descripción actualizada\"}"
+            }
+          }
         },
         {
           "name": "TRAINER no puede listar permisos — espera 403",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 403 — TRAINER bloqueado en /api/permissions', () => pm.response.to.have.status(403));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/permissions",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 — TRAINER bloqueado en /api/permissions', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/permissions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "DELETE /api/permissions/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/permissions/{{createdPermId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "03 - ROLES",
       "item": [
         {
           "name": "GET /api/roles — list all (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/roles",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/roles",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/roles — create (usa firstPermId del folder 02)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdRoleId', String(j.id));",
-            "pm.test('Name is TEST_ROLE', () => pm.expect(j.name).to.eql('TEST_ROLE'));",
-            "// FIX: the server may return permissions array — just check it exists (array)",
-            "pm.test('Permissions is an array', () => pm.expect(j.permissions).to.be.an('array'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/roles",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"name\":\"TEST_ROLE\",\"description\":\"Rol de prueba\",\"permissionIds\":[{{firstPermId}}]}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdRoleId', String(j.id));",
+                  "pm.test('Name is TEST_ROLE', () => pm.expect(j.name).to.eql('TEST_ROLE'));",
+                  "// FIX: the server may return permissions array — just check it exists (array)",
+                  "pm.test('Permissions is an array', () => pm.expect(j.permissions).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/roles",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"TEST_ROLE\",\"description\":\"Rol de prueba\",\"permissionIds\":[{{firstPermId}}]}"
+            }
+          }
         },
         {
           "name": "GET /api/roles/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdRoleId')));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdRoleId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/roles/{id} — update description",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"description\":\"Descripción actualizada del rol de prueba\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\":\"Descripción actualizada del rol de prueba\"}"
+            }
+          }
         },
         {
           "name": "TRAINER no puede acceder a roles — espera 403",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 403 — TRAINER bloqueado en /api/roles', () => pm.response.to.have.status(403));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/roles",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 — TRAINER bloqueado en /api/roles', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/roles",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "DELETE /api/roles/{id} — deactivate",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/roles/{{createdRoleId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "04 - USERS",
       "item": [
         {
           "name": "GET /api/users — ADMIN lista usuarios",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/users",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/users — create user (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdUserId', String(j.id));",
-            "pm.test('Email matches', () => pm.expect(j.email).to.eql('testuser@icesi.edu.co'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/users",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"email\":\"testuser@icesi.edu.co\",\"password\":\"pass1234\",\"name\":\"Test User\",\"roleName\":\"STUDENT\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdUserId', String(j.id));",
+                  "pm.test('Email matches', () => pm.expect(j.email).to.eql('testuser@icesi.edu.co'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"testuser@icesi.edu.co\",\"password\":\"pass1234\",\"name\":\"Test User\",\"roleName\":\"STUDENT\"}"
+            }
+          }
         },
         {
           "name": "GET /api/users/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdUserId')));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/users/{{createdUserId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdUserId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/{{createdUserId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/users — TRAINER puede listar (200)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200 — TRAINER tiene acceso GET /api/users', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/users",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 — TRAINER tiene acceso GET /api/users', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/users/{id} — update name (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Name updated', () => pm.expect(pm.response.json().name).to.eql('Test User Updated'));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/users/{{createdUserId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"name\":\"Test User Updated\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Name updated', () => pm.expect(pm.response.json().name).to.eql('Test User Updated'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/{{createdUserId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Test User Updated\"}"
+            }
+          }
         },
         {
           "name": "STUDENT no puede listar usuarios — espera 403",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 403 — STUDENT bloqueado en GET /api/users', () => pm.response.to.have.status(403));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/users",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 — STUDENT bloqueado en GET /api/users', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "DELETE /api/users/{id} — deactivate (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/{{createdUserId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/users/{{createdUserId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "05 - SPACES",
       "item": [
         {
           "name": "GET /api/spaces — público sin token",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200 sin token', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/spaces" }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 sin token', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/spaces"
+          }
         },
         {
           "name": "POST /api/spaces (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdSpaceId', String(pm.response.json().id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/spaces",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"spaceName\":\"Sala Test\",\"spaceType\":\"SALON\",\"spaceLocation\":\"Bloque Z\",\"capacityNum\":25,\"requiresBooking\":false}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdSpaceId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/spaces",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"spaceName\":\"Sala Test\",\"spaceType\":\"SALON\",\"spaceLocation\":\"Bloque Z\",\"capacityNum\":25,\"requiresBooking\":false}"
+            }
+          }
         },
         {
           "name": "GET /api/spaces/{id} — público",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}" }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}"
+          }
         },
         {
           "name": "PUT /api/spaces/{id} (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"spaceName\":\"Sala Actualizada\",\"spaceType\":\"SALON\",\"spaceLocation\":\"Bloque Z\",\"capacityNum\":30}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"spaceName\":\"Sala Actualizada\",\"spaceType\":\"SALON\",\"spaceLocation\":\"Bloque Z\",\"capacityNum\":30}"
+            }
+          }
         },
         {
           "name": "DELETE /api/spaces/{id} (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/spaces/{{createdSpaceId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "06 - EXERCISES",
       "item": [
         {
           "name": "GET /api/exercises — activos (guarda firstExerciseId)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const arr = pm.response.json();",
-            "pm.test('Has exercises', () => pm.expect(arr.length).to.be.above(0));",
-            "pm.collectionVariables.set('firstExerciseId', String(arr[0].id));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/exercises",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const arr = pm.response.json();",
+                  "pm.test('Has exercises', () => pm.expect(arr.length).to.be.above(0));",
+                  "pm.collectionVariables.set('firstExerciseId', String(arr[0].id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/exercises",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/exercises (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdExerciseId', String(pm.response.json().id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/exercises",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"exerciseName\":\"Plancha Test\",\"exerciseType\":\"FUNCIONAL\",\"exerciseDesc\":\"Ejercicio de core\",\"estimatedDuration\":20,\"difficultyLevel\":\"INTERMEDIO\",\"isPredefined\":false}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdExerciseId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/exercises",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exerciseName\":\"Plancha Test\",\"exerciseType\":\"FUNCIONAL\",\"exerciseDesc\":\"Ejercicio de core\",\"estimatedDuration\":20,\"difficultyLevel\":\"INTERMEDIO\",\"isPredefined\":false}"
+            }
+          }
         },
         {
           "name": "GET /api/exercises/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/exercises/{id} (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"exerciseName\":\"Plancha V2\",\"exerciseType\":\"FUNCIONAL\",\"exerciseDesc\":\"Core actualizado\",\"difficultyLevel\":\"AVANZADO\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exerciseName\":\"Plancha V2\",\"exerciseType\":\"FUNCIONAL\",\"exerciseDesc\":\"Core actualizado\",\"difficultyLevel\":\"AVANZADO\"}"
+            }
+          }
         },
         {
           "name": "STUDENT no puede crear ejercicio — espera 403",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 403', () => pm.response.to.have.status(403));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/exercises",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"exerciseName\":\"X\",\"exerciseType\":\"CARDIO\",\"exerciseDesc\":\"X\",\"difficultyLevel\":\"PRINCIPIANTE\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/exercises",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exerciseName\":\"X\",\"exerciseType\":\"CARDIO\",\"exerciseDesc\":\"X\",\"difficultyLevel\":\"PRINCIPIANTE\"}"
+            }
+          }
         },
         {
           "name": "DELETE /api/exercises/{id} (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/exercises/{{createdExerciseId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "07 - ROUTINES",
       "item": [
         {
           "name": "GET /api/routines/templates",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/routines/templates",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routines/templates",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/routines — create (STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdRoutineId', String(j.id));",
-            "pm.test('Name matches', () => pm.expect(j.routineName).to.eql('Mi Rutina Test'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/routines",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"routineName\":\"Mi Rutina Test\",\"routineDesc\":\"Rutina de prueba\",\"weeklyFrequency\":3,\"isTemplate\":false,\"startDate\":\"2025-01-01\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdRoutineId', String(j.id));",
+                  "pm.test('Name matches', () => pm.expect(j.routineName).to.eql('Mi Rutina Test'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/routines",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"routineName\":\"Mi Rutina Test\",\"routineDesc\":\"Rutina de prueba\",\"weeklyFrequency\":3,\"isTemplate\":false,\"startDate\":\"2025-01-01\"}"
+            }
+          }
         },
         {
           "name": "GET /api/routines — mis rutinas",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Contains created routine', () => {",
-            "  const ids = pm.response.json().map(r => String(r.id));",
-            "  pm.expect(ids).to.include(pm.collectionVariables.get('createdRoutineId'));",
-            "});"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/routines",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contains created routine', () => {",
+                  "  const ids = pm.response.json().map(r => String(r.id));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get('createdRoutineId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routines",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/routines/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/routines/{id} — update (incluye startDate para evitar nullable constraint)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Name updated', () => pm.expect(pm.response.json().routineName).to.eql('Mi Rutina Actualizada'));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"routineName\":\"Mi Rutina Actualizada\",\"weeklyFrequency\":4,\"startDate\":\"2025-01-01\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Name updated', () => pm.expect(pm.response.json().routineName).to.eql('Mi Rutina Actualizada'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"routineName\":\"Mi Rutina Actualizada\",\"weeklyFrequency\":4,\"startDate\":\"2025-01-01\"}"
+            }
+          }
         },
         {
           "name": "DELETE /api/routines/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/routines/{{createdRoutineId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "08 - EVENTS",
       "item": [
         {
           "name": "GET /api/events — próximos",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/events",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/events (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdEventId', String(pm.response.json().id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/events",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"eventName\":\"Clase Yoga Test\",\"eventDesc\":\"Clase de prueba\",\"eventType\":\"CLASE\",\"eventDate\":\"2025-12-31T10:00:00\",\"durationMinutes\":60,\"maxCapacity\":20,\"requiresRegistration\":true}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdEventId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/events",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"eventName\":\"Clase Yoga Test\",\"eventDesc\":\"Clase de prueba\",\"eventType\":\"CLASE\",\"eventDate\":\"2025-12-31T10:00:00\",\"durationMinutes\":60,\"maxCapacity\":20,\"requiresRegistration\":true}"
+            }
+          }
         },
         {
           "name": "GET /api/events/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/events/{{createdEventId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/events/{id}/register",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.test('Has registrationId', () => pm.expect(pm.response.json()).to.have.property('registrationId'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Has registrationId', () => pm.expect(pm.response.json()).to.have.property('registrationId'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "Registro duplicado — espera 4xx",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 4xx', () => pm.expect([400,409]).to.include(pm.response.code));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 4xx', () => pm.expect([400,409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "DELETE /api/events/{id}/register — cancelar",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}/register",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/events/{id} — update (sin eventDate para evitar Jackson issue)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Name updated', () => pm.expect(pm.response.json().eventName).to.eql('Clase Yoga Actualizada'));"
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/events/{{createdEventId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"eventName\":\"Clase Yoga Actualizada\",\"eventDesc\":\"Actualizada\",\"eventType\":\"CLASE\",\"durationMinutes\":90}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Name updated', () => pm.expect(pm.response.json().eventName).to.eql('Clase Yoga Actualizada'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"eventName\":\"Clase Yoga Actualizada\",\"eventDesc\":\"Actualizada\",\"eventType\":\"CLASE\",\"durationMinutes\":90}"
+            }
+          }
         },
         {
           "name": "DELETE /api/events/{id} (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204));"
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/events/{{createdEventId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/events/{{createdEventId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "09 - WORKOUT SESSIONS",
       "item": [
         {
           "name": "POST /api/sessions/start",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdSessionId', String(j.id));",
-            "pm.test('endTime is null', () => pm.expect(j.endTime).to.be.null);"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/sessions/start",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdSessionId', String(j.id));",
+                  "pm.test('endTime is null', () => pm.expect(j.endTime).to.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/sessions/start",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
         },
         {
           "name": "GET /api/sessions/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/sessions/{{createdSessionId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sessions/{{createdSessionId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/sessions/my",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/sessions/my",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sessions/my",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/sessions/my/recent",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/sessions/my/recent?limit=3",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sessions/my/recent?limit=3",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/sessions/my/stats",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Has totalSessions', () => pm.expect(pm.response.json()).to.have.property('totalSessions'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/sessions/my/stats",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has totalSessions', () => pm.expect(pm.response.json()).to.have.property('totalSessions'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sessions/my/stats",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/sessions/{id}/end",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('endTime set', () => pm.expect(pm.response.json().endTime).to.be.a('string'));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/sessions/{{createdSessionId}}/end",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('endTime set', () => pm.expect(pm.response.json().endTime).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/sessions/{{createdSessionId}}/end",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "10 - PROGRESS",
       "item": [
         {
           "name": "POST /api/progress — registrar progreso",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdProgressId', String(pm.response.json().id));"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/progress",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"exerciseId\":{{firstExerciseId}},\"workoutSessionId\":{{createdSessionId}},\"completedSets\":3,\"completedReps\":12,\"effortLevel\":7,\"isCompleted\":true}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdProgressId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/progress",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exerciseId\":{{firstExerciseId}},\"workoutSessionId\":{{createdSessionId}},\"completedSets\":3,\"completedReps\":12,\"effortLevel\":7,\"isCompleted\":true}"
+            }
+          }
         },
         {
           "name": "GET /api/progress/my",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/my",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/progress/my",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/progress/my/stats",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "const j = pm.response.json();",
-            "pm.test('Has totalSessions', () => pm.expect(j).to.have.property('totalSessions'));",
-            "pm.test('Has completedExercises', () => pm.expect(j).to.have.property('completedExercises'));",
-            "pm.test('Has avgEffortLevel', () => pm.expect(j).to.have.property('avgEffortLevel'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/my/stats",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Has totalSessions', () => pm.expect(j).to.have.property('totalSessions'));",
+                  "pm.test('Has completedExercises', () => pm.expect(j).to.have.property('completedExercises'));",
+                  "pm.test('Has avgEffortLevel', () => pm.expect(j).to.have.property('avgEffortLevel'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/progress/my/stats",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/progress/my/weekly",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Has byDayOfWeek', () => pm.expect(pm.response.json()).to.have.property('byDayOfWeek'));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/my/weekly",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has byDayOfWeek', () => pm.expect(pm.response.json()).to.have.property('byDayOfWeek'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/progress/my/weekly",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/progress/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/{{createdProgressId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/progress/{{createdProgressId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/progress/{id} — update",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Sets updated', () => pm.expect(pm.response.json().completedSets).to.eql(4))."
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/progress/{{createdProgressId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"completedSets\":4,\"completedReps\":15,\"effortLevel\":8,\"isCompleted\":true}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Sets updated', () => pm.expect(pm.response.json().completedSets).to.eql(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/progress/{{createdProgressId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"completedSets\":4,\"completedReps\":15,\"effortLevel\":8,\"isCompleted\":true}"
+            }
+          }
         }
       ]
     },
-
     {
       "name": "11 - TRAINER ASSIGNMENTS",
       "item": [
         {
           "name": "POST /api/assignments — asignar entrenador a LAURA (sin trainer en seed)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdAssignId', String(j.id));",
-            "pm.test('isActive is true', () => pm.expect(j.isActive).to.be.true);"
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/assignments",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"trainerId\":{{trainerUserId}},\"userId\":{{lauraUserId}},\"notesText\":\"Asignación de prueba\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdAssignId', String(j.id));",
+                  "pm.test('isActive is true', () => pm.expect(j.isActive).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/assignments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"trainerId\":{{trainerUserId}},\"userId\":{{lauraUserId}},\"notesText\":\"Asignación de prueba\"}"
+            }
+          }
         },
         {
           "name": "GET /api/assignments/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdAssignId')));"
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/assignments/{{createdAssignId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ID matches', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('createdAssignId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/assignments/{{createdAssignId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/assignments/trainer/{trainerId}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/assignments/trainer/{{trainerUserId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/assignments/trainer/{{trainerUserId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/assignments/check — trainer+laura",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('assigned is true', () => pm.expect(pm.response.json().assigned).to.be.true)."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/assignments/check?trainerId={{trainerUserId}}&userId={{lauraUserId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('assigned is true', () => pm.expect(pm.response.json().assigned).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/assignments/check?trainerId={{trainerUserId}}&userId={{lauraUserId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "DELETE /api/assignments/{id} — unassign",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204))."
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/assignments/{{createdAssignId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/assignments/{{createdAssignId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "12 - RECOMMENDATIONS",
       "item": [
         {
           "name": "POST /api/recommendations (TRAINER → STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdRecommId', String(pm.response.json().id));",
-            "pm.test('readFlag false', () => pm.expect(pm.response.json().readFlag).to.be.false)."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/recommendations",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"userId\":{{studentUserId}},\"recommendationTitle\":\"Mejorar cardio\",\"recommendationContent\":\"Aumentar 10 min\",\"recommendationType\":\"CARDIO\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdRecommId', String(pm.response.json().id));",
+                  "pm.test('readFlag false', () => pm.expect(pm.response.json().readFlag).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/recommendations",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\":{{studentUserId}},\"recommendationTitle\":\"Mejorar cardio\",\"recommendationContent\":\"Aumentar 10 min\",\"recommendationType\":\"CARDIO\"}"
+            }
+          }
         },
         {
           "name": "GET /api/recommendations/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/recommendations/my",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Contains recommendation', () => {",
-            "  const ids = pm.response.json().map(r => String(r.id));",
-            "  pm.expect(ids).to.include(pm.collectionVariables.get('createdRecommId'));",
-            "})."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/my",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contains recommendation', () => {",
+                  "  const ids = pm.response.json().map(r => String(r.id));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get('createdRecommId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recommendations/my",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/recommendations/my/unread/count",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Has unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/my/unread/count",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recommendations/my/unread/count",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/recommendations/{id}/read",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('readFlag is true', () => pm.expect(pm.response.json().readFlag).to.be.true)."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}/read",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('readFlag is true', () => pm.expect(pm.response.json().readFlag).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}/read",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "PUT /api/recommendations/{id} (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "PUT", "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"userId\":{{studentUserId}},\"recommendationTitle\":\"Mejorar cardio V2\",\"recommendationContent\":\"Aumentar 15 min\",\"recommendationType\":\"CARDIO\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\":{{studentUserId}},\"recommendationTitle\":\"Mejorar cardio V2\",\"recommendationContent\":\"Aumentar 15 min\",\"recommendationType\":\"CARDIO\"}"
+            }
+          }
         },
         {
           "name": "DELETE /api/recommendations/{id} (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204))."
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/recommendations/{{createdRecommId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "13 - MESSAGES",
       "item": [
         {
           "name": "POST /api/messages (TRAINER → STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdMessageId', String(pm.response.json().id))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/messages",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"receiverId\":{{studentUserId}},\"messageContent\":\"Hola, ¿cómo va tu entrenamiento?\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdMessageId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/messages",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"receiverId\":{{studentUserId}},\"messageContent\":\"Hola, ¿cómo va tu entrenamiento?\"}"
+            }
+          }
         },
         {
           "name": "GET /api/messages/inbox (STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Contains message', () => {",
-            "  const ids = pm.response.json().map(m => String(m.id));",
-            "  pm.expect(ids).to.include(pm.collectionVariables.get('createdMessageId'));",
-            "})."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/messages/inbox",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contains message', () => {",
+                  "  const ids = pm.response.json().map(m => String(m.id));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get('createdMessageId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/messages/inbox",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/messages/sent (TRAINER)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/messages/sent",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/messages/sent",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/messages/unread/count",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Has unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/messages/unread/count",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/messages/unread/count",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/messages/{id}/reply (STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.test('parentMessageId set', () => pm.expect(String(pm.response.json().parentMessageId)).to.eql(pm.collectionVariables.get('createdMessageId')))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/messages/{{createdMessageId}}/reply",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"content\":\"¡Todo bien, gracias!\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('parentMessageId set', () => pm.expect(String(pm.response.json().parentMessageId)).to.eql(pm.collectionVariables.get('createdMessageId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/messages/{{createdMessageId}}/reply",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\":\"¡Todo bien, gracias!\"}"
+            }
+          }
         },
         {
           "name": "POST /api/messages/{id}/read",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('readFlag true', () => pm.expect(pm.response.json().readFlag).to.be.true)."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/messages/{{createdMessageId}}/read",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('readFlag true', () => pm.expect(pm.response.json().readFlag).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/messages/{{createdMessageId}}/read",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "14 - NOTIFICATIONS",
       "item": [
         {
           "name": "POST /api/notifications (TRAINER → STUDENT)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.collectionVariables.set('createdNotifId', String(pm.response.json().id))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/notifications",
-            "header": [{"key":"Authorization","value":"Bearer {{trainerToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"recipientId\":{{studentUserId}},\"notificationTitle\":\"Recordatorio\",\"notificationContent\":\"Sesión mañana\",\"notificationType\":\"ALERT\",\"priorityLevel\":\"HIGH\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('createdNotifId', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{trainerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"recipientId\":{{studentUserId}},\"notificationTitle\":\"Recordatorio\",\"notificationContent\":\"Sesión mañana\",\"notificationType\":\"ALERT\",\"priorityLevel\":\"HIGH\"}"
+            }
+          }
         },
         {
           "name": "GET /api/notifications/my",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/my",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications/my",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/notifications/my/unread/count",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/my/unread/count",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('unread >= 1', () => pm.expect(pm.response.json().unread).to.be.at.least(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications/my/unread/count",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/notifications/{id}/read",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('readFlag true', () => pm.expect(pm.response.json().readFlag).to.be.true)."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/notifications/{{createdNotifId}}/read",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('readFlag true', () => pm.expect(pm.response.json().readFlag).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/{{createdNotifId}}/read",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "POST /api/notifications/broadcast (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "pm.test('Has message', () => pm.expect(pm.response.json()).to.have.property('message'))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/notifications/broadcast",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"notificationTitle\":\"Aviso\",\"notificationContent\":\"Gimnasio cierra 8pm\",\"notificationType\":\"EVENT\",\"priorityLevel\":\"HIGH\"}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Has message', () => pm.expect(pm.response.json()).to.have.property('message'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/broadcast",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"notificationTitle\":\"Aviso\",\"notificationContent\":\"Gimnasio cierra 8pm\",\"notificationType\":\"EVENT\",\"priorityLevel\":\"HIGH\"}"
+            }
+          }
         },
         {
           "name": "POST /api/notifications/my/read-all",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/notifications/my/read-all",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/notifications/my/read-all",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         }
       ]
     },
-
     {
       "name": "15 - REPORTS",
       "item": [
         {
           "name": "POST /api/reports/generate",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 201', () => pm.response.to.have.status(201));",
-            "const j = pm.response.json();",
-            "pm.collectionVariables.set('createdReportId', String(j.id));",
-            "pm.test('reportType WEEKLY', () => pm.expect(j.reportType).to.eql('WEEKLY'));",
-            "pm.test('Has fileUrl', () => pm.expect(j.fileUrl).to.be.a('string').and.not.be.empty)."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/reports/generate",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"reportType\":\"WEEKLY\",\"startDate\":\"2025-01-01\",\"endDate\":\"2025-01-07\",\"includeCharts\":true}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdReportId', String(j.id));",
+                  "pm.test('reportType WEEKLY', () => pm.expect(j.reportType).to.eql('WEEKLY'));",
+                  "pm.test('Has fileUrl', () => pm.expect(j.fileUrl).to.be.a('string').and.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports/generate",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reportType\":\"WEEKLY\",\"startDate\":\"2025-01-01\",\"endDate\":\"2025-01-07\",\"includeCharts\":true}"
+            }
+          }
         },
         {
           "name": "GET /api/reports/my",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200));",
-            "pm.test('Contains report', () => {",
-            "  const ids = pm.response.json().map(r => String(r.id));",
-            "  pm.expect(ids).to.include(pm.collectionVariables.get('createdReportId'));",
-            "})."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/my",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contains report', () => {",
+                  "  const ids = pm.response.json().map(r => String(r.id));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get('createdReportId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/my",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "GET /api/reports/{id}",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 200', () => pm.response.to.have.status(200))."
-          ]}}],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/{{createdReportId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/{{createdReportId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ]
+          }
         },
         {
           "name": "Rango de fechas inválido — espera 400",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 400', () => pm.response.to.have.status(400))."
-          ]}}],
-          "request": { "method": "POST", "url": "{{baseUrl}}/api/reports/generate",
-            "header": [{"key":"Authorization","value":"Bearer {{studentToken}}"},{"key":"Content-Type","value":"application/json"}],
-            "body": {"mode":"raw","raw":"{\"reportType\":\"PROGRESS\",\"startDate\":\"2025-12-31\",\"endDate\":\"2025-01-01\",\"includeCharts\":false}"} }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/reports/generate",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reportType\":\"PROGRESS\",\"startDate\":\"2025-12-31\",\"endDate\":\"2025-01-01\",\"includeCharts\":false}"
+            }
+          }
         },
         {
           "name": "DELETE /api/reports/{id} (ADMIN)",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-            "pm.test('Status 204', () => pm.response.to.have.status(204))."
-          ]}}],
-          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/reports/{{createdReportId}}",
-            "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] }
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/reports/{{createdReportId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
         }
       ]
     }
-
   ]
 }
