@@ -2,13 +2,29 @@
 
 ### Samuel Rengifo A00404150
 
-> Aplicación web desarrollada con **Spring Boot + Spring MVC + Thymeleaf** para la Universidad Icesi, orientada al fomento de hábitos saludables mediante la gestión de rutinas de ejercicio, seguimiento de progreso y comunicación entre estudiantes y entrenadores certificados.
+> Aplicación web desarrollada con **Spring Boot + Spring MVC + Thymeleaf + REST API JWT** para la Universidad Icesi, orientada al fomento de hábitos saludables mediante la gestión de rutinas de ejercicio, seguimiento de progreso y comunicación entre estudiantes y entrenadores certificados.
 
 ---
 
-## 🎬 Demo — Despliegue en Apache Tomcat (IAsLab)
+## 🌐 Despliegue en Producción (AWS)
 
-> Demostración en vivo del despliegue de la aplicación en un PC del lab de IAsLab corriendo en Apache Tomcat.
+La aplicación está desplegada en **AWS Free Tier** (EC2 t2.micro + RDS MySQL):
+
+| Recurso | URL |
+|---------|-----|
+| App web (MVC) | http://3.137.151.58:8080/activity |
+| Login MVC | http://3.137.151.58:8080/activity/auth/login |
+| REST API login | `POST` http://3.137.151.58:8080/activity/api/auth/login |
+| Swagger UI | http://3.137.151.58:8080/activity/swagger-ui/index.html |
+| OpenAPI JSON | http://3.137.151.58:8080/activity/v3/api-docs |
+
+> Ver guía completa de despliegue en [`DEPLOY_AWS.md`](./DEPLOY_AWS.md).
+
+---
+
+## 🎬 Demo — Despliegue en Apache Tomcat (AWS)
+
+> Demostración en vivo del despliegue de la aplicación en una instancia EC2.
 
 **📺 Ver video en YouTube:**
 
@@ -20,84 +36,6 @@ El video cubre:
 - Demostración de flujos principales: login, rutinas, ejercicios y eventos
 - Acceso con distintos roles
 
-##  Detalles de Despliegue en Apache Tomcat
-
-Aqui detallo el empaquetado, transferencia y despliegue de la aplicación en un servidor con Apache Tomcat 10.
-
----
-
-## 📦 1. Empaquetado de la aplicación
-
-Se genera el archivo `.war` desde Maven:
-
-```bash
-mvn clean package
-````
-
-El artefacto resultante se encuentra en:
-
-```bash
-target/activity-0.0.1-SNAPSHOT.war
-```
-
----
-
-## 📤 2. Transferencia al servidor (SSH)
-
-El archivo se transfiere al servidor mediante `scp`:
-
-```bash
-scp target/activity-0.0.1-SNAPSHOT.war computacion2@192.168.131.38:/home/computacion2/apache-tomcat-10.1.54/webapps/activity.war
-```
-
----
-
-## 🗂️ 3. Despliegue automático en Tomcat
-
-Tomcat 10 detecta el archivo `.war` automáticamente y realiza:
-
-* Descompresión del archivo
-* Creación del contexto `/activity`
-* Inicialización de Spring Boot dentro del contenedor
-
-### 📁 Estructura generada:
-
-```bash
-webapps/
- ├── activity.war
- └── activity/
-      ├── WEB-INF/
-      ├── META-INF/
-      └── clases compiladas
-```
-
----
-
-## ▶️ 4. Inicio del servidor
-
-Tomcat se inicia con:
-
-```bash
-cd apache-tomcat-10.1.54/bin
-./startup.sh
-```
-
----
-
-## 🌐 5. Acceso a la aplicación
-
-La aplicación queda disponible en:
-
-```text
-http://192.168.131.38:8080/activity
-```
-
-### Endpoint de login:
-
-```text
-http://192.168.131.38:8080/activity/auth/login
-```
----
 
 ## Usuarios de Prueba
 
@@ -114,67 +52,12 @@ Contraseña para todos: **`password123`**
 | `andres@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
 | `sofia@icesi.edu.co` | STUDENT | Rutinas, ejercicios, eventos |
 
----
-
-## ⚠️ Troubleshooting básico
-
-### ❌ 1. La aplicación no responde (404 o no carga)
-
-Verifica que Tomcat esté corriendo:
-
-```bash
-ps aux | grep java
-```
-
-o revisa el puerto:
-
-```bash
-netstat -tlnp | grep 8080
-```
-
----
-
-### ❌ 2. Tomcat no está iniciado
-
-Inicia el servidor:
-
-```bash
-cd apache-tomcat-10.1.54/bin
-./startup.sh
-```
-
----
-
-### ❌ 3. El WAR no se despliega
-
-Revisa logs de Tomcat:
-
-```bash
-tail -f ../logs/catalina.out
-```
-
-Busca errores de Spring Boot o despliegue.
-
----
-
-### ❌ 4. El contexto /activity no existe
-
-Verifica que el archivo esté en:
-
-```bash
-webapps/activity.war
-```
-
-y que Tomcat haya creado la carpeta:
-
-```bash
-webapps/activity/
-```
 
 ---
 
 ## 📋 Tabla de Contenidos
 
+- [Despliegue en Producción (AWS)](#-despliegue-en-producción-aws)
 - [Descripción General](#descripción-general)
 - [Tecnologías Utilizadas](#tecnologías-utilizadas)
 - [Arquitectura del Proyecto](#arquitectura-del-proyecto)
@@ -182,10 +65,12 @@ webapps/activity/
 - [Modelos de Datos](#modelos-de-datos)
 - [Roles y Control de Acceso](#roles-y-control-de-acceso)
 - [API REST — Endpoints Completos](#api-rest--endpoints-completos)
+- [Documentación de API (Swagger UI)](#-documentación-de-api-swagger-ui)
+- [Pruebas con Postman](#-pruebas-con-postman)
 - [Módulos MVC — Vistas Thymeleaf](#módulos-mvc--vistas-thymeleaf)
 - [Servicios — Cobertura Completa](#servicios--cobertura-completa)
 - [Arquitectura CSS](#arquitectura-css)
-- [Seguridad con Spring Security](#seguridad-con-spring-security)
+- [Seguridad con Spring Security + JWT](#seguridad-con-spring-security--jwt)
 - [Pruebas Unitarias y Cobertura JaCoCo](#pruebas-unitarias-y-cobertura-jacoco)
 - [Datos de Prueba (Seed)](#datos-de-prueba-seed)
 - [Instalación y Ejecución](#instalación-y-ejecución)
@@ -209,21 +94,26 @@ El proyecto está completamente implementado en su **capa backend**, incluyendo:
 
 ## Tecnologías Utilizadas
 
-| Categoría | Tecnología                                      |
-|---|-------------------------------------------------|
-| Lenguaje | Java 21                                         |
-| Framework principal | Spring Boot 4.0.3                               |
-| Capa web MVC | Spring MVC + Thymeleaf 3.1.3                    |
-| Seguridad | Spring Security 7.0.3                           |
-| Persistencia | Spring Data JPA + Hibernate 7.2.4                    |
-| Base de datos | H2 (en memoria, desarrollo) 2.4.240                    |
-| Build | Maven 3.8+                                          |
-| Pruebas | JUnit 5 + Mockito 6.0.3 / 5.20.0                              |
-| Cobertura | JaCoCo 0.8.10                                   |
-| Servidor de despliegue | Apache Tomcat 10                                |
-| Tipografías | Google Fonts — Syne + DM Sans                   |
+| Categoría | Tecnología |
+|---|---|
+| Lenguaje | Java 17 |
+| Framework principal | Spring Boot 4.0.3 |
+| Capa web MVC | Spring MVC + Thymeleaf 3.1.3 |
+| Seguridad | Spring Security 7.0.3 + JWT (jjwt 0.12.6) |
+| Autenticación REST | JWT Bearer Token — dual SecurityFilterChain |
+| Persistencia | Spring Data JPA + Hibernate 7.2.4 |
+| Base de datos (dev) | H2 en memoria 2.4.240 |
+| Base de datos (prod) | MySQL 8.4 en AWS RDS |
+| Mapeo DTO ↔ Entidad | MapStruct 1.6.3 |
+| Documentación API | springdoc-openapi 2.8.6 (Swagger UI) |
+| Build | Maven 3.8+ |
+| Pruebas | JUnit 5 + Mockito 6.0.3 / 5.20.0 |
+| Pruebas API | Postman + Newman CLI (93 requests, 144 assertions) |
+| Cobertura | JaCoCo 0.8.10 |
+| Servidor de despliegue | Apache Tomcat 10 |
+| Tipografías | Google Fonts — Syne + DM Sans |
 | Estilos | CSS externo modular (dark theme, variables CSS) |
-| Lombok | Reducción de boilerplate 1.18.42                       |
+| Lombok | Reducción de boilerplate 1.18.42 |
 
 ---
 
@@ -647,9 +537,24 @@ erDiagram
 
 ## API REST — Endpoints Completos
 
-Todos los endpoints REST están disponibles bajo el prefijo `/api/` y retornan JSON. Están diseñados para ser consumidos por cualquier cliente frontend.
+Todos los endpoints REST están bajo `/api/`, retornan JSON y requieren autenticación JWT Bearer excepto donde se indique como **público**.
 
-### Autenticación y Usuarios existentes
+### Autenticación JWT
+
+```bash
+# 1. Obtener token
+curl -X POST http://3.137.151.58:8080/activity/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@icesi.edu.co","password":"password123"}'
+
+# Respuesta: {"token":"eyJhbGci...", "type":"Bearer", "email":"...", ...}
+
+# 2. Usar token en requests subsiguientes
+curl http://3.137.151.58:8080/activity/api/users \
+  -H "Authorization: Bearer eyJhbGci..."
+```
+
+### Auth y Usuarios
 | Ruta | Métodos | Descripción |
 |---|---|---|
 | `/api/users` | GET, POST | Listar / crear usuarios |
@@ -755,6 +660,54 @@ Todos los endpoints REST están disponibles bajo el prefijo `/api/` y retornan J
 
 ---
 
+## 📖 Documentación de API (Swagger UI)
+
+La API está completamente documentada con **springdoc-openapi 2.8.6** (compatible con Spring Boot 4.x). Cada uno de los 15 controladores REST tiene anotaciones `@Tag`, `@Operation` y `@ApiResponse`.
+
+| Recurso | URL |
+|---------|-----|
+| Swagger UI interactivo | http://3.137.151.58:8080/activity/swagger-ui/index.html |
+| OpenAPI JSON | http://3.137.151.58:8080/activity/v3/api-docs |
+| OpenAPI YAML | http://3.137.151.58:8080/activity/v3/api-docs.yaml |
+
+Para autenticarse en Swagger UI:
+1. Hacer `POST /api/auth/login` desde la interfaz y copiar el `token` de la respuesta.
+2. Clic en **Authorize** (candado superior derecho).
+3. Pegar el token **sin** el prefijo `Bearer `.
+
+Tags documentados: **Auth · Usuarios · Roles · Permisos · Ejercicios · Rutinas · Eventos · Espacios · Sesiones · Progreso · Asignaciones · Recomendaciones · Mensajes · Notificaciones · Reportes**
+
+---
+
+## 🧪 Pruebas con Postman
+
+La colección `IcesiActiva_Postman_Collection.json` en la raíz del repositorio cubre todos los endpoints REST:
+
+| Métrica | Valor |
+|---------|-------|
+| Requests | 93 |
+| Assertions | 144 |
+| Tiempo total | ~4 segundos |
+| Ejecución | Secuencial (un request depende del anterior) |
+
+Incluye variables de entorno y scripts post-respuesta para capturar automáticamente el JWT y los IDs creados.
+
+**Ejecutar con Newman (CLI):**
+
+```bash
+# Instalar Newman
+npm install -g newman
+
+# Ejecutar contra producción
+npx newman run IcesiActiva_Postman_Collection.json \
+  --env-var "baseUrl=http://3.137.151.58:8080/activity"
+
+# O contra localhost
+npx newman run IcesiActiva_Postman_Collection.json
+```
+
+---
+
 ## Módulos MVC — Vistas Thymeleaf
 
 | Módulo | Rutas | Descripción |
@@ -814,39 +767,72 @@ Cada HTML carga únicamente los CSS que necesita:
 
 ---
 
-## Seguridad con Spring Security
+## Seguridad con Spring Security + JWT
 
-### Configuración (`SecurityConfig.java`)
+### Arquitectura de autenticación dual
 
-Dos `SecurityFilterChain` con `@Order`:
+La aplicación mantiene **dos sistemas de autenticación paralelos** sobre el mismo service layer:
 
-1. **Cadena H2** (`@Order(1)`) — acceso libre a `/h2-console/**` solo en desarrollo.
-2. **Cadena principal** (`@Order(2)`) — control de acceso completo:
-
-```java
-.requestMatchers("/admin/**").hasRole("ADMIN")
-.requestMatchers("/trainer/**").hasRole("TRAINER")
-.requestMatchers("/users/**").hasAnyRole("ADMIN", "TRAINER")
-.requestMatchers("/roles/**", "/permissions/**").hasRole("ADMIN")
-.requestMatchers("/api/sessions/**").authenticated()
-.requestMatchers("/api/progress/**").authenticated()
-.requestMatchers("/api/assignments/**").hasAnyRole("ADMIN","TRAINER")
-.requestMatchers("/api/recommendations/**").authenticated()
-.requestMatchers("/api/messages/**").authenticated()
-.requestMatchers("/api/notifications/**").authenticated()
-.requestMatchers("/api/spaces/**").authenticated()
-.requestMatchers("/api/reports/**").authenticated()
-.requestMatchers("/exercises/**", "/routines/**", "/events/**").authenticated()
 ```
+┌──────┬────────────────────┬────────────────────────────────────────┐
+│Order │ Matcher            │ Estrategia                             │
+├──────┼────────────────────┼────────────────────────────────────────┤
+│  1   │ /h2-console/**     │ Abierta (solo desarrollo)              │
+│  2   │ /api/**            │ JWT stateless — sin sesión, sin CSRF   │
+│  3   │ /**                │ Form-login Thymeleaf — sesión stateful │
+└──────┴────────────────────┴────────────────────────────────────────┘
+```
+
+### Flujo REST (JWT)
+
+```
+POST /api/auth/login  →  JwtUtils.generateToken()  →  Bearer token (HS512, 24h)
+                                                              │
+GET /api/users  ──→  JwtAuthenticationFilter  ──→  validateToken()  ──→  SecurityContext
+                                                              │
+                                              403 (JwtAccessDeniedHandler)
+                                              401 (JwtAuthEntryPoint)
+```
+
+### Claims del token JWT
+
+```json
+{
+  "sub": "admin@icesi.edu.co",
+  "id": 4,
+  "name": "Ana Administradora",
+  "roles": ["ROLE_ADMIN"],
+  "permissions": ["CREATE_ROUTINE", "VIEW_USERS", ...],
+  "iat": 1778388454,
+  "exp": 1778474854
+}
+```
+
+### Reglas de autorización REST (`/api/**`)
+
+| Endpoints | Acceso requerido |
+|-----------|-----------------|
+| `/api/auth/login`, `/api/auth/register` | Público |
+| `GET /api/spaces`, `GET /api/spaces/{id}` | Público |
+| `/api/roles/**`, `/api/permissions/**` | ADMIN |
+| `POST/PUT/DELETE /api/users/**` | ADMIN |
+| `POST/PUT/DELETE /api/spaces/**` | ADMIN |
+| `POST/PUT/DELETE /api/assignments/**` | ADMIN |
+| `GET /api/users/**`, `GET /api/assignments/**` | ADMIN o TRAINER |
+| Resto de `/api/**` | Cualquier usuario autenticado |
 
 ### Componentes de seguridad
 
 | Componente | Descripción |
 |---|---|
-| `CustomUserDetailsService` | Carga el usuario por email, rechaza usuarios inactivos |
-| `CustomUserDetails` | Expone email, hash, `isEnabled`, y construye authorities combinando roles (`ROLE_X`) y permisos atómicos |
-| `DaoAuthenticationProvider` | Valida credenciales con BCrypt |
-| `BCryptPasswordEncoder(strength=12)` | Encriptación de contraseñas |
+| `JwtUtils` | Genera y valida tokens JWT (HS512, 24h). Clave leída de `app.jwt.secret`. |
+| `JwtAuthenticationFilter` | `OncePerRequestFilter` — extrae Bearer token, valida y puebla `SecurityContext`. Usa `getServletPath()` para compatibilidad con Tomcat context path. |
+| `JwtAuthEntryPoint` | Responde 401 JSON para peticiones sin token o con token inválido. |
+| `JwtAccessDeniedHandler` | Responde 403 JSON para usuarios autenticados sin el rol requerido. |
+| `CustomUserDetailsService` | Carga el usuario por email, rechaza usuarios inactivos. |
+| `CustomUserDetails` | Expone email, hash, `isEnabled`, y construye authorities combinando roles (`ROLE_X`) y permisos atómicos. |
+| `DaoAuthenticationProvider` | Valida credenciales con BCrypt para el flujo MVC. |
+| `BCryptPasswordEncoder(strength=12)` | Encriptación de contraseñas. |
 
 ---
 
@@ -965,6 +951,7 @@ mvn spring-boot:run
 ### Dependencias Maven clave
 
 ```xml
+<!-- Web + Thymeleaf MVC -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-web</artifactId>
@@ -977,10 +964,33 @@ mvn spring-boot:run
     <groupId>org.thymeleaf.extras</groupId>
     <artifactId>thymeleaf-extras-springsecurity6</artifactId>
 </dependency>
+
+<!-- Seguridad -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-security</artifactId>
 </dependency>
+
+<!-- JWT -->
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-api</artifactId>
+    <version>0.12.6</version>
+</dependency>
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-impl</artifactId>
+    <version>0.12.6</version>
+    <scope>runtime</scope>
+</dependency>
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-jackson</artifactId>
+    <version>0.12.6</version>
+    <scope>runtime</scope>
+</dependency>
+
+<!-- Persistencia -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -990,13 +1000,27 @@ mvn spring-boot:run
     <artifactId>h2</artifactId>
     <scope>runtime</scope>
 </dependency>
+
+<!-- MapStruct (DTO ↔ Entidad) -->
+<dependency>
+    <groupId>org.mapstruct</groupId>
+    <artifactId>mapstruct</artifactId>
+    <version>1.6.3</version>
+</dependency>
+
+<!-- Swagger / OpenAPI -->
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.8.6</version>
+</dependency>
 ```
 
 ---
 
 ## Requerimientos Cubiertos
 
-### Implementados ✅
+### Requerimientos de aplicación ✅
 
 | RF | Descripción | Capa |
 |---|---|---|
