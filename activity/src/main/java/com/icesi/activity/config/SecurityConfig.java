@@ -1,6 +1,7 @@
 package com.icesi.activity.config;
 
 import com.icesi.activity.security.CustomUserDetailsService;
+import com.icesi.activity.security.jwt.JwtAccessDeniedHandler;
 import com.icesi.activity.security.jwt.JwtAuthEntryPoint;
 import com.icesi.activity.security.jwt.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
@@ -57,6 +58,7 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
     private final JwtAuthenticationFilter  jwtAuthFilter;
     private final JwtAuthEntryPoint        jwtAuthEntryPoint;
+    private final JwtAccessDeniedHandler   jwtAccessDeniedHandler;
 
     // ── 1. H2 Console ────────────────────────────────────────────────────
     @Bean @Order(1)
@@ -74,7 +76,9 @@ public class SecurityConfig {
         http
                 .securityMatcher("/api/**")
                 .csrf(AbstractHttpConfigurer::disable)
-                .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthEntryPoint))
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(jwtAuthEntryPoint)
+                        .accessDeniedHandler(jwtAccessDeniedHandler))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
 
