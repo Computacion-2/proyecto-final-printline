@@ -29,12 +29,12 @@ La aplicación está desplegada en **AWS Free Tier** (EC2 t2.micro + RDS MySQL):
 **📺 Ver video en YouTube:**
 
 ```
-https://youtu.be/L9sOJW3-GYQ
+https://youtu.be/T8uCPD-GVuE
 ```
 
 El video cubre:
 - Demostración de flujos principales: login, rutinas, ejercicios y eventos
-- Acceso con distintos roles
+- Explicacion de la implementacion, REST, DTOs, Mappers, Postman Collections, JWT y Deployment
 
 
 ## Usuarios de Prueba
