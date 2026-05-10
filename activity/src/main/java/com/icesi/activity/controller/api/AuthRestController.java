@@ -19,7 +19,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Auth", description = "Autenticación JWT y registro de usuarios")
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
@@ -34,6 +40,7 @@ public class AuthRestController {
      * POST /api/auth/login
      * Returns a JWT token on successful authentication.
      */
+    @Operation(summary = "Iniciar sesión", description = "Devuelve un token JWT Bearer.", security = {})
     @PostMapping("/login")
     public ResponseEntity<JwtResponseDto> login(@Valid @RequestBody LoginRequestDto dto) {
         Authentication auth = authManager.authenticate(
@@ -61,6 +68,7 @@ public class AuthRestController {
      * POST /api/auth/register
      * Registers a new user and returns JWT immediately.
      */
+    @Operation(summary = "Registrar usuario", description = "Crea una cuenta y devuelve un token JWT.", security = {})
     @PostMapping("/register")
     public ResponseEntity<JwtResponseDto> register(@Valid @RequestBody RegisterRequestDto dto) {
         // Delegate to existing service (reuses AuthServiceImpl logic)
@@ -93,6 +101,7 @@ public class AuthRestController {
      * GET /api/auth/me
      * Returns the current authenticated user profile.
      */
+    @Operation(summary = "Perfil del usuario autenticado", description = "Requiere token JWT válido.")
     @GetMapping("/me")
     public ResponseEntity<UserResponseDto> me(Authentication authentication) {
         CustomUserDetails principal = (CustomUserDetails) authentication.getPrincipal();

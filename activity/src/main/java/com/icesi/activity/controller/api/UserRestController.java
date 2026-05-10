@@ -15,7 +15,13 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Usuarios", description = "Gestión de usuarios — solo ADMIN y TRAINER")
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
@@ -26,6 +32,7 @@ public class UserRestController {
     private final PasswordEncoder passwordEncoder;
 
     /** GET /api/users — list all */
+    @Operation(summary = "Listar todos los usuarios")
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<UserResponseDto>> getAll() {
@@ -33,6 +40,7 @@ public class UserRestController {
     }
 
     /** GET /api/users/{id} */
+    @Operation(summary = "Obtener usuario por ID")
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<UserResponseDto> getById(@PathVariable Long id) {
@@ -42,6 +50,7 @@ public class UserRestController {
     }
 
     /** GET /api/users/email/{email} */
+    @Operation(summary = "Obtener usuario por email")
     @GetMapping("/email/{email}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> getByEmail(@PathVariable String email) {
@@ -51,6 +60,7 @@ public class UserRestController {
     }
 
     /** POST /api/users */
+    @Operation(summary = "Crear usuario")
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> create(@Valid @RequestBody UserCreateDto dto) {
@@ -63,6 +73,7 @@ public class UserRestController {
     }
 
     /** PUT /api/users/{id} */
+    @Operation(summary = "Actualizar datos del usuario")
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> update(@PathVariable Long id,
@@ -74,6 +85,7 @@ public class UserRestController {
     }
 
     /** DELETE /api/users/{id} — soft deactivate */
+    @Operation(summary = "Desactivar usuario (soft delete)")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
@@ -82,6 +94,7 @@ public class UserRestController {
     }
 
     /** POST /api/users/{id}/activate */
+    @Operation(summary = "Reactivar usuario")
     @PostMapping("/{id}/activate")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> activate(@PathVariable Long id) {
@@ -89,6 +102,7 @@ public class UserRestController {
     }
 
     /** PATCH /api/users/{id}/password */
+    @Operation(summary = "Cambiar contraseña de usuario")
     @PatchMapping("/{id}/password")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Map<String, String>> updatePassword(@PathVariable Long id,
@@ -102,6 +116,7 @@ public class UserRestController {
     }
 
     /** POST /api/users/{userId}/roles/{roleId} */
+    @Operation(summary = "Asignar rol a usuario")
     @PostMapping("/{userId}/roles/{roleId}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> assignRole(@PathVariable Long userId,
@@ -110,6 +125,7 @@ public class UserRestController {
     }
 
     /** DELETE /api/users/{userId}/roles/{roleId} */
+    @Operation(summary = "Quitar rol de usuario")
     @DeleteMapping("/{userId}/roles/{roleId}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> removeRole(@PathVariable Long userId, @PathVariable Long roleId) {
@@ -118,6 +134,7 @@ public class UserRestController {
     }
 
     /** GET /api/users/role/{roleName} */
+    @Operation(summary = "Listar usuarios por nombre de rol")
     @GetMapping("/role/{roleName}")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<UserResponseDto>> getByRole(@PathVariable String roleName) {
@@ -125,6 +142,7 @@ public class UserRestController {
     }
 
     /** GET /api/users/active */
+    @Operation(summary = "Listar usuarios activos")
     @GetMapping("/active")
     @PreAuthorize("hasAnyRole('ADMIN','TRAINER')")
     public ResponseEntity<List<UserResponseDto>> getActive() {
