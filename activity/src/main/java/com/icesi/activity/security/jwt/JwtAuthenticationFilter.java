@@ -87,6 +87,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     /** Skip this filter for MVC/Thymeleaf routes — they use Spring Session */
     @Override
     protected boolean shouldNotFilter(HttpServletRequest req) {
-        return !req.getRequestURI().startsWith("/api/");
+        // Use getServletPath() (context-path-stripped) so this works both
+        // standalone (path=/api/...) and deployed under a context (path=/activity/api/...).
+        return !req.getServletPath().startsWith("/api/");
     }
 }
